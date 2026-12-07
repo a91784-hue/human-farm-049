@@ -124,7 +124,13 @@ function applyLighting(){
   if(world.windowSpill)world.windowSpill.intensity=opened*5;
   renderer.shadowMap.needsUpdate=true;dirty=true;
 }
-function resize(){if(!pipeline)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();diagnostic.rendering=pipeline.resize(innerWidth,innerHeight,devicePixelRatio,'1080',prefs.quality==='medium'?'off':'half');dirty=true;}
+function resize(){
+  if(!pipeline)return;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  // Never supersample the desktop canvas. Medium additionally caps color at 720p.
+  const budget=prefs.quality==='medium'?1280*720:1920*1080;
+  const ratio=Math.min(devicePixelRatio,1,Math.sqrt(budget/(Math.max(1,innerWidth)*Math.max(1,innerHeight))));
+  diagnostic.rendering=pipeline.resize(innerWidth,innerHeight,ratio,'1080',prefs.quality==='medium'?'off':'half');dirty=true;
+}
 function savePrefs(){try{storage.setItem(SETTINGS_KEY,JSON.stringify(prefs));}catch{}audio.setVolume(prefs.volume);applyLighting();resize();}
 function targetAt(point,range,cos=.78){const delta=point.clone().sub(camera.position),d=delta.length();camera.getWorldDirection(forward);return d<range&&forward.dot(delta.normalize())>cos;}
 function updatePrompt(){
@@ -132,7 +138,7 @@ function updatePrompt(){
   $('reticle').hidden=false;$('control-hint').hidden=gameTime>hintUntil;
   if(story.phase==='explore'&&targetAt(phonePosition,1.65,.72))interactable='phone';
   else if(story.phase==='explore'&&story.windowReady&&targetAt(windowPosition,1.6,.75))interactable='curtain';
-  else if(targetAt(doorPosition,1.55,.65))interactable=story.phase==='revealed'?'door':'locked';
+  else if(targetAt(new THREE.Vector3(doorPosition.x,THREE.MathUtils.clamp(camera.position.y,.25,1.9),doorPosition.z),1.55,.65))interactable=story.phase==='revealed'?'door':'locked';
   $('interaction-prompt').hidden=!interactable;
   $('interaction-label').textContent=({phone:'휴대폰 확인',curtain:'커튼 열기',door:world.door.open?'문 닫기':'문 열기',locked:'문 열기'})[interactable]||'';
 }
@@ -182,7 +188,7 @@ function processEvents(events){for(const event of events){
 }}
 function frame(time){
   if(stopped)return;requestAnimationFrame(frame);const raw=last?(time-last)/1000:0;last=time;if(document.hidden)return;
-  const dt=Math.min(.05,raw),active=running&&!currentScreen;
+  const dt=Math.min(.1,raw),active=running&&!currentScreen;
   if(active){gameTime+=dt;processEvents(story.advance(dt));if(story.phase==='waking')waking();else updateMovement(dt);
     if(curtain.update(dt))applyLighting();if(world.door.update(dt))renderer.shadowMap.needsUpdate=true;
     facility.update(dt,camera);audio.update(dt);camera.getWorldDirection(forward);audio.setListener(camera.position.toArray(),forward.toArray());
@@ -224,7 +230,7 @@ async function boot(){try{
   renderer=new THREE.WebGLRenderer({canvas:$('canvas'),antialias:false,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
   scene=new THREE.Scene();scene.background=new THREE.Color(0x06090b);camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.055,100);RectAreaLightUniformsLib.init();
   const materials=await makeMaterials();world=buildArchitecture(scene,materials);colliders.push(...world.colliders);world.group.traverse(o=>{for(const m of (Array.isArray(o.material)?o.material:[o.material]).filter(Boolean))if(m.name==='ceiling_diffuser')m.emissiveIntensity=0;});
-  const pmrem=new THREE.PMREMGenerator(renderer),envScene=new RoomEnvironment(),env=pmrem.fromScene(envScene,.05);scene.environment=env.texture;envScene.dispose();pmrem.dispose();
+  const pmrem=new THREE.PMREMGenerator(renderer),envScene=new RoomEnvironment(),env=pmrem.fromScene(envScene,.04);scene.environment=env.texture;envScene.dispose();pmrem.dispose();
   await loadModels();curtain=createCurtainController(models.get('curtain').group,scene);buildPhone();
   $('load-detail').textContent='관찰시설을 준비하고 있습니다.';
   facility=await createFacility(scene,{materials,pigeonUrl:new URL('../assets/pigeon.glb',import.meta.url).href,renderer});diagnostic.facility=facility.diagnostics;
