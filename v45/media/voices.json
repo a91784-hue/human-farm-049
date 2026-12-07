@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "description": "Empty URLs intentionally retain existing temporary PA or caption-only Yoonseo lines. Supply actor recordings relative to this voices.json folder (v45/media/), for example voices/YoonseoWake.wav. Absolute URLs are also supported. A unique key must contain one exact line only.",
+  "voices": {
+    "observer1": "",
+    "help": "",
+    "feeding": "",
+    "deviation": "",
+    "YoonseoWake": "",
+    "YoonseoDoor": "",
+    "YoonseoPhone": "",
+    "YoonseoEscape": "",
+    "YoonseoRecords": "",
+    "YoonseoThreat": "",
+    "YoonseoKeepMoving": "",
+    "YoonseoEscapeNow": ""
+  }
+}
