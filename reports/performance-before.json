@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "label": "CHAPTER 01 V3.1 preserved baseline — observation facility open",
+  "recordedDate": "2026-12-07",
+  "source": "Actual browser capture on the preserved benchmark.html route; figures transcribed from the capture summary.",
+  "hardware": {
+    "renderer": "Intel UHD A788 D3D11",
+    "targetRenderer": "NVIDIA RTX 4060",
+    "targetHardwareMatched": false,
+    "targetCertified": false
+  },
+  "viewport": { "width": 1920, "height": 1080 },
+  "scenario": {
+    "scene": "Observation facility with curtains fully open and reveal animation settled",
+    "cameraPosition": [0, 1.6, 5.12],
+    "cameraFov": 62,
+    "warmupSecondsPerStage": 3,
+    "measurementSecondsPerStage": 8,
+    "method": "Fixed camera; actual requestAnimationFrame intervals and asynchronous WebGL GPU elapsed queries. Each diagnostic stage changes one setting from baseline."
+  },
+  "results": [
+    {
+      "stage": "baseline",
+      "fps": 12.528,
+      "frameMs": { "mean": 79.82, "p95": 91.7 },
+      "gpuMs": { "mean": 68.59 },
+      "cpuSubmissionMs": { "mean": 3.4 },
+      "passGpuMeanMs": { "scene": 56.09, "ambientOcclusion": 9.20, "toneMapping": 1.30, "edgeAntialias": 2.00 },
+      "drawCalls": 77,
+      "submittedTriangles": 1256652
+    },
+    {
+      "stage": "AO off",
+      "fps": 14.664,
+      "gpuMs": { "mean": 58.28 },
+      "passGpuMeanMs": { "scene": 55.04 },
+      "drawCalls": 45,
+      "submittedTriangles": 1077274
+    },
+    {
+      "stage": "shadows off",
+      "fps": 13.782,
+      "gpuMs": { "mean": 64.60 }
+    },
+    {
+      "stage": "post off",
+      "fps": 15.216,
+      "gpuMs": { "mean": 55.68 }
+    }
+  ],
+  "findings": [
+    "GPU scene rendering dominates: 56.09 ms of the 68.59 ms baseline GPU time, while measured JS update/render submission averages 3.4 ms.",
+    "Ambient occlusion costs approximately 9.2 ms in the baseline pass measurement. Turning it off removes 32 draw calls and 179378 submitted triangles in this view.",
+    "Removing all postprocessing improves FPS, but scene rendering alone still takes approximately 55.68 ms on this Intel GPU; postprocessing is not the only bottleneck.",
+    "Source inspection found many RectAreaLight shader loops, including zero-intensity fixtures, plus unnecessary realtime shadow casters and repeated pigeon geometry. Lighting and geometry changes require a measured follow-up; this capture does not isolate their individual contributions."
+  ],
+  "limitations": [
+    "This is not an RTX 4060 capture and cannot certify the requested 1080p 60 FPS target.",
+    "GPU elapsed queries exclude browser composition and presentation. CPU submission time is not total browser CPU time.",
+    "Only supplied summary statistics are retained here. Missing stage percentiles or counters are intentionally not estimated.",
+    "Pass means and whole-frame GPU means may use different completed-query sample counts, so their sums need not match exactly."
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "file": "help-048.wav",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bits": 16,
+    "duration": 5.495,
+    "rms": 0.06917,
+    "peak": 0.55411
+  },
+  {
+    "file": "observer-049.wav",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bits": 16,
+    "duration": 3.5379,
+    "rms": 0.07583,
+    "peak": 0.57913
+  },
+  {
+    "file": "observer-start.wav",
+    "sampleRate": 16000,
+    "channels": 1,
+    "bits": 16,
+    "duration": 2.5603,
+    "rms": 0.06758,
+    "peak": 0.48642
+  }
+]

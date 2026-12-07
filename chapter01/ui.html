@@ -6,7 +6,7 @@
 
 <section id="title-screen" class="screen title-screen" aria-labelledby="game-title" hidden>
   <div class="title-content">
-    <p class="chapter-kicker">CHAPTER 01 <span aria-hidden="true">/</span> 기상</p>
+    <p class="chapter-kicker">CHAPTER 01 — 02</p>
     <h1 id="game-title">인간 사육장</h1>
     <nav class="game-menu" aria-label="메인 메뉴">
       <button id="new-game" type="button">새로운 게임</button>
@@ -59,7 +59,12 @@
 <div id="chapter-card" class="chapter-card" aria-live="polite" hidden><span>CHAPTER 01</span><p>기상</p></div>
 
 <section id="end-screen" class="screen end-screen" aria-labelledby="end-title" hidden>
-  <div class="end-content"><p class="chapter-kicker">CHAPTER 01</p><h2 id="end-title">기상</h2><p class="end-complete">완료</p><div class="end-rule" aria-hidden="true"></div><nav class="game-menu" aria-label="챕터 완료 메뉴"><button id="end-title-return" type="button">타이틀로</button><button id="replay-game" type="button">다시 플레이</button></nav></div>
+  <div class="end-content">
+    <p class="chapter-kicker">CHAPTER 02</p><h2 id="end-title">존재하지 않는 복도</h2><p class="end-complete">완료</p>
+    <div class="end-rule" aria-hidden="true"></div>
+    <p class="next-chapter">CHAPTER 03 <span aria-hidden="true">/</span> 관제실</p><p class="next-chapter-note">다음 챕터는 아직 제작되지 않았습니다.</p>
+    <nav class="game-menu" aria-label="챕터 완료 메뉴"><button id="end-title-return" type="button">타이틀로</button><button id="replay-game" type="button">처음부터 다시 플레이</button></nav>
+  </div>
 </section>
 
 <section id="pointer-screen" class="screen veil-screen" role="dialog" aria-modal="true" aria-labelledby="pointer-title" hidden>
@@ -68,5 +73,23 @@
 
 <section id="fatal" class="screen fatal-screen" role="alert" hidden><div class="menu-content"><h2>게임을 시작하지 못했습니다.</h2><p id="fatal-message" class="quiet-copy"></p><button id="fatal-retry" class="back-button" type="button">다시 시도</button></div></section>
 
-<aside id="dev-panel" aria-label="개발자 검수 도구" hidden><h2>CHAPTER 01 · 검수</h2><div class="dev-actions"><button id="dev-window" type="button">관찰창 시점</button><button id="dev-start-reveal" type="button">공개 연출</button><button id="dev-corridor" type="button">복도 시점</button></div><label for="dev-drag"><input id="dev-drag" type="checkbox"> 드래그 시점 · 검수 전용</label><pre id="dev-readout"></pre></aside>
+<aside id="dev-panel" aria-label="개발자 검수 도구" hidden>
+  <h2>CHAPTER 01 — 02 · 검수</h2>
+  <div class="dev-actions" aria-label="챕터 01 장면 이동">
+    <button id="dev-room" type="button">원룸 성능</button><button id="dev-window" type="button">관찰창 시점</button><button id="dev-start-reveal" type="button">공개 연출</button><button id="dev-corridor" type="button">복도 입구</button>
+  </div>
+  <div class="dev-actions" aria-label="챕터 02 장면 이동">
+    <button id="dev-chapter02" type="button">CH02 시작</button><button id="dev-048" type="button">048호</button><button id="dev-cctv" type="button">CCTV</button><button id="dev-control" type="button">관제실</button>
+  </div>
+  <div class="dev-settings">
+    <label for="dev-drag"><input id="dev-drag" type="checkbox"> 드래그 시점 · 검수 전용</label>
+    <label for="dev-fov">시야각 비교 <select id="dev-fov"><option value="58" selected>58°</option><option value="62">62°</option></select></label>
+    <label for="dev-ao"><input id="dev-ao" type="checkbox" checked> 화면 공간 음영 (AO)</label>
+  </div>
+  <div class="dev-actions perf-actions" aria-label="성능 측정">
+    <button id="perf-capture" type="button">현재 장면 12초 측정</button><button id="perf-compare" type="button">후처리 비교</button><button id="perf-download" type="button">측정 결과 저장</button>
+  </div>
+  <pre id="perf-result" aria-live="polite" hidden></pre>
+  <pre id="dev-readout"></pre>
+</aside>
 <div id="dev-banner" hidden>개발자 검수 화면</div>

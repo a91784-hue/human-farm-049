@@ -1,12 +1,12 @@
 /**
- * Chapter 01 positional audio. Pigeon, wings, city and room tone are licensed
+ * Shared chapter positional audio. Pigeon, wings, city and room tone are licensed
  * field recordings; remaining effects are temporary procedural sound design.
  * Supply licensed recordings through { clips: { step: '...', observer1: '...',
  * observer2: '...' } }. See assets/audio/CREDITS.md for recording provenance.
  */
 export const AUDIO_STATUS = Object.freeze({
   effects: 'recorded pigeon, wings, city and room tone; procedural temporary interaction effects',
-  observerVoice: 'recording required',
+  observerVoice: 'temporary Microsoft Heami system synthesis; fixed local audio clips',
   observerLines: ['실험체 049번. 기상 확인.', '관찰을 시작합니다.'],
 });
 
@@ -15,6 +15,9 @@ export const DEFAULT_AUDIO_CLIPS = Object.freeze({
   flutter: new URL('./assets/audio/pigeon-flap.ogg', import.meta.url).href,
   city: new URL('./assets/audio/city-loop.ogg', import.meta.url).href,
   roomTone: new URL('./assets/audio/room-tone.ogg', import.meta.url).href,
+  observer1: new URL('./assets/audio/observer-049.wav', import.meta.url).href,
+  observer2: new URL('./assets/audio/observer-start.wav', import.meta.url).href,
+  help: new URL('./assets/audio/help-048.wav', import.meta.url).href,
 });
 
 const clamp = (n, low, high) => Math.max(low, Math.min(high, Number(n) || 0));
@@ -23,14 +26,17 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
   let ctx, master, ambience, effects, voice, reverbSend, reverbReturn, convolver;
   let paused = false, disposed = false, zone = 'room', mode = 'normal';
   let level = clamp(volume, 0, 1), elapsed = 0, nextLoop = Infinity, nextCoo = 5;
-  let noiseBuffer, ambientNodes = [], speech = null, sequence = 0, recordedRoom = null;
+  let noiseBuffer, ambientNodes = [], speech = null, helpSpeech = null, sequence = 0, recordedRoom = null;
+  let nextCorridorTick = 8.7, silenceEnd = Infinity;
   let cityPosition = [0, 1.4, 7];
-  const buffers = new Map(), loads = new Map(), active = new Set();
+  const buffers = new Map(), loads = new Map(), active = new Set(), impulseCache = new Map();
   const listenerPosition = [0, 1.6, 3], listenerForward = [0, 0, -1];
   const sourceURLs = { ...DEFAULT_AUDIO_CLIPS, ...clips };
   const status = {
     supported: typeof globalThis.AudioContext === 'function' || typeof globalThis.webkitAudioContext === 'function',
-    unlocked: false, recordedObserver: false, recordedEffects: [], failedClips: [], ...AUDIO_STATUS,
+    unlocked: false, recordedObserver: false, observerAvailable: false, helpAvailable: false,
+    voiceKind: clips.observer1 || clips.help ? 'supplied audio' : 'temporary system synthesis',
+    recordedEffects: [], loadedClips: [], failedClips: [], ...AUDIO_STATUS,
   };
 
   function ramp(param, target, duration = 0.12) {
@@ -66,9 +72,16 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
 
   function updateRoom() {
     if (!ctx) return;
-    const settings = zone === 'corridor' ? [2.1, 2.8, 0.24] : zone === 'facility' ? [3.6, 2.5, 0.3] : [0.48, 3.7, 0.09];
-    convolver.buffer = impulse(settings[0], settings[1]);
+    const settings = zone === 'corridor' ? [1.5, 3.3, 0.17] : zone === 'facility' ? [3.1, 2.8, 0.21] : [0.48, 3.7, 0.09];
+    if (!impulseCache.has(zone)) impulseCache.set(zone, impulse(settings[0], settings[1]));
+    convolver.buffer = impulseCache.get(zone);
     ramp(reverbSend.gain, settings[2]);
+    const motor = ambientNodes[2]?.nodes.find(node => 'panningModel' in node);
+    if (motor) {
+      const position = zone === 'corridor' ? [0,2.2,-8] : [0,4,18];
+      if (motor.positionX) { motor.positionX.value=position[0];motor.positionY.value=position[1];motor.positionZ.value=position[2]; }
+      else motor.setPosition(...position);
+    }
   }
 
   function spatialOutput(bus, position) {
@@ -165,16 +178,16 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
 
   function syncMode() {
     if (!ctx) return;
-    ramp(ambience.gain, mode === 'silent' ? 0 : 0.8, 0.18);
+    ramp(ambience.gain, mode === 'silent' ? 0 : 0.8, mode === 'silent' ? 0.035 : 0.35);
     ramp(effects.gain, mode === 'silent' ? 0 : 1, 0.08);
     ramp(reverbReturn.gain, mode === 'silent' ? 0 : 1, 0.08);
     if (ambientNodes.length) {
-      ramp(ambientNodes[0].gain.gain, mode === 'facility' ? 0.009 : recordedRoom ? 0.012 : 0.055, 1.5);
+      ramp(ambientNodes[0].gain.gain, mode === 'facility' ? 0.006 : recordedRoom ? 0.012 : 0.055, 1.5);
       ramp(ambientNodes[1].gain.gain, 0, 0.25);
-      ramp(ambientNodes[2].gain.gain, mode === 'facility' ? 0.065 : 0, 1.5);
+      ramp(ambientNodes[2].gain.gain, zone === 'corridor' ? 0.018 : mode === 'facility' ? 0.035 : 0, 1.5);
       ramp(ambientNodes[3].gain.gain, mode === 'facility' ? 0.003 : 0.009, 1.5);
     }
-    if (recordedRoom) ramp(recordedRoom.gain.gain, mode === 'facility' ? 0.035 : 0.16, 1.2);
+    if (recordedRoom) ramp(recordedRoom.gain.gain, zone === 'corridor' ? 0.045 : mode === 'facility' ? 0.018 : 0.16, 1.2);
   }
 
   async function loadClip(name) {
@@ -188,7 +201,10 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
         const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
         if (!disposed) {
           buffers.set(name, buffer);
-          status.recordedEffects.push(name);
+          status.loadedClips.push(name);
+          if (['pigeon','flutter','city','roomTone'].includes(name)) status.recordedEffects.push(name);
+          status.observerAvailable = buffers.has('observer1') && buffers.has('observer2');
+          status.helpAvailable = buffers.has('help');
           if (name === 'roomTone') startRecordedRoom(buffer);
         }
         return buffer;
@@ -227,7 +243,7 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
     source.buffer = buffer; source.playbackRate.value = clamp(options.rate ?? 1, 0.5, 2);
     const gain = clamp(options.gain ?? (name === 'city' ? 0.2 : name === 'pigeon' ? 0.42 : 0.65), 0, 1);
     const output = spatialOutput(options.voice ? voice : effects, position);
-    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = name === 'city' ? 1300 : 18000;
+    const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = options.lowpass || (name === 'city' ? 1300 : name === 'help' ? 1150 : name.startsWith('observer') ? 4200 : 18000);
     source.connect(filter); filter.connect(fade); fade.connect(output.input);
     const start = ctx.currentTime + Math.max(0, options.at || 0);
     const offset = Math.max(0, options.offset || 0);
@@ -244,7 +260,7 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
   }
 
   function play(name, position, options = {}) {
-    if (!ctx || paused || disposed || (mode === 'silent' && !options.voice)) return null;
+    if (!ctx || paused || disposed || (mode === 'silent' && !options.voice && name !== 'curtain')) return null;
     if (buffers.has(name)) return recorded(name, position, options);
     const handles = [], offset = Math.max(0, options.at || 0), strength = clamp(options.gain ?? 1, 0, 2);
     const n = config => handles.push(noise({ ...config, at: offset + (config.at || 0), gain: (config.gain || 0.05) * strength, position }));
@@ -294,6 +310,24 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
           n({ at: i * 0.105, duration: 0.11, gain: 0.11 - i * 0.009, frequency: 1200 + i * 100, type: 'bandpass', q: 0.6 });
           t({ at: i * 0.105, duration: 0.075, gain: 0.02, frequency: 80 });
         } break;
+      case 'door-knock':
+        for (const at of [0, .34, .71]) {
+          n({ at, duration: .072, gain: .13, frequency: 680, type: 'bandpass', q: .85 });
+          t({ at, duration: .19, gain: .062, frequency: 132, endFrequency: 73 });
+          t({ at: at + .018, duration: .08, gain: .012, frequency: 327, endFrequency: 300 });
+        } break;
+      case 'servo':
+        n({ duration: .62, gain: .035, frequency: 640, type: 'bandpass', q: 2.5, attack: .12 });
+        t({ duration: .56, gain: .012, frequency: 157, endFrequency: 191, type: 'triangle', attack: .11 }); break;
+      case 'light-flicker':
+        for (const at of [0, .12, .43]) {
+          n({ at, duration: .028, gain: .025, frequency: 3200, type: 'highpass' });
+          t({ at, duration: .045, gain: .008, frequency: 98 });
+        } break;
+      case 'control-door':
+        n({ duration: .095, gain: .14, frequency: 1050 });
+        t({ duration: .23, gain: .05, frequency: 78, endFrequency: 51 });
+        n({ at: .18, duration: 1.5, gain: .048, frequency: 480, type: 'bandpass', q: 1.5, attack: .3 }); break;
       case 'door':
         n({ duration: 0.08, gain: 0.12, frequency: 1900 });
         n({ at: 0.14, duration: 1.1, gain: 0.065, frequency: 380, type: 'bandpass', q: 1.5, attack: 0.2 });
@@ -326,7 +360,7 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
     if (!speech) return;
     for (const handle of speech.handles) handle.stop();
     speech.caption('');
-    speech.resolve({ recorded: speech.recorded, cancelled: true });
+    speech.resolve({ recorded: speech.recorded, synthetic:speech.synthetic, source:status.observerVoice, cancelled: true });
     speech = null;
   }
 
@@ -338,14 +372,14 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
     if (disposed || token !== sequence) return { recorded: false, cancelled: true };
     const recordedVoice = recordings.every(Boolean);
     status.recordedObserver = recordedVoice;
-    status.observerVoice = recordedVoice ? 'supplied recordings' : 'recording required; caption timing only';
+    status.observerVoice = recordedVoice ? (clips.observer1 ? 'supplied voice audio' : 'temporary Microsoft Heami system synthesis') : 'voice clip unavailable; caption timing only';
     if (!ctx) return { recorded: false, unavailable: true };
     const start = ctx.currentTime + 0.22;
     const firstDuration = recordings[0]?.duration || 3.2;
     const secondStart = start + firstDuration + 1.25;
     const end = secondStart + (recordings[1]?.duration || 2.5) + 0.5;
     return new Promise(resolve => {
-      speech = { resolve, recorded: recordedVoice, handles: [], caption: onCaption, events: [
+      speech = { resolve, recorded: recordedVoice, synthetic: !clips.observer1, handles: [], caption: onCaption, events: [
         { time: start, text: AUDIO_STATUS.observerLines[0] },
         { time: start + firstDuration, text: '' },
         { time: secondStart, text: AUDIO_STATUS.observerLines[1] },
@@ -353,15 +387,52 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
       ] };
       if (recordedVoice) {
         reverbReturn.gain.setValueAtTime(1, start);
-        speech.handles.push(recorded('observer1', [0, 3.8, 10], { voice: true, gain: 0.9, at: start - ctx.currentTime }));
-        speech.handles.push(recorded('observer2', [0, 3.8, 10], { voice: true, gain: 0.9, at: secondStart - ctx.currentTime }));
+        speech.handles.push(recorded('observer1', [0, 2.2, 6.2], { voice: true, gain: 0.78, at: start - ctx.currentTime }));
+        speech.handles.push(recorded('observer2', [0, 2.2, 6.2], { voice: true, gain: 0.78, at: secondStart - ctx.currentTime }));
       }
     });
+  }
+
+  function cancelHelp() {
+    for (const handle of [...active]) if (handle.clipName === 'door-knock' || handle.clipName === 'help') handle.stop();
+    if (!helpSpeech) return;
+    for (const handle of helpSpeech.handles) handle.stop();
+    helpSpeech.caption('');
+    helpSpeech.resolve({recorded:helpSpeech.recorded, synthetic:!clips.help, cancelled:true});
+    helpSpeech = null;
+  }
+
+  function speakHelp(position = [1.1,1.1,-4], onCaption = () => {}) {
+    cancelHelp();
+    if (!ctx || disposed) return Promise.resolve({recorded:false,unavailable:true});
+    const available = buffers.has('help'), start = ctx.currentTime + .15;
+    const duration = buffers.get('help')?.duration || 3.7;
+    return new Promise(resolve => {
+      const handle = available ? recorded('help', position, {voice:true,gain:.68,at:.15,lowpass:1150}) : null;
+      helpSpeech = {resolve,recorded:available,handles:handle?[handle]:[],caption:onCaption,events:[
+        {time:start,text:'저기요. 밖에 누구 있어요? 문 좀 열어 주세요.'},
+        {time:start+duration+.08,text:'',done:true},
+      ]};
+    });
+  }
+
+  function beginCurtainReveal({silentSeconds = 1.1} = {}) {
+    cancelHelp(); cancelSpeech(); nextLoop = Infinity;
+    for (const handle of [...active]) if (handle.clipName !== 'curtain') handle.stop();
+    mode = 'silent'; syncMode();
+    // Nearby cloth remains audible while the false exterior soundscape cuts out.
+    ramp(effects.gain, 1, .01);
+    // This deadline uses the audio clock, so ESC cannot consume the silence.
+    silenceEnd = ctx ? ctx.currentTime + clamp(silentSeconds,.35,3) : Infinity;
   }
 
   function update(dt) {
     if (!ctx || paused || disposed || ctx.state !== 'running') return;
     elapsed += clamp(dt, 0, 0.1);
+    if (ctx.currentTime >= silenceEnd) {
+      silenceEnd = Infinity; mode = 'facility'; syncMode();
+      play('facility', [0,3,8], {gain:.42});
+    }
     if (mode === 'normal' && ctx.currentTime + 0.1 >= nextLoop) {
       const at = Math.max(0, nextLoop - ctx.currentTime);
       // One eight-second excerpt, identical offset/gain/filter, every eleven
@@ -369,24 +440,32 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
       play('city', cityPosition, { at, offset: 0, duration: 8, gain: 0.2 });
       nextLoop += 11;
     }
-    if (mode === 'facility' && elapsed >= nextCoo) {
+    if (mode === 'facility' && zone === 'facility' && elapsed >= nextCoo) {
       nextCoo = elapsed + 4.5 + Math.random() * 3;
       play('pigeon', [(Math.random() - 0.5) * 12, 2 + Math.random() * 3, 9 + Math.random() * 10], { gain: 0.6 });
+    }
+    if (zone === 'corridor' && mode !== 'silent' && elapsed >= nextCorridorTick) {
+      nextCorridorTick = elapsed + 8.3 + Math.random() * 9.2;
+      play('light-flicker', [listenerPosition[0]+1,2.15,listenerPosition[2]-3], {gain:.45});
     }
     while (speech?.events.length && ctx.currentTime >= speech.events[0].time) {
       const event = speech.events.shift();
       speech.caption(event.text);
       if (event.done) {
         const finished = speech; speech = null;
-        finished.resolve({ recorded: finished.recorded, cancelled: false });
+        finished.resolve({ recorded: finished.recorded, synthetic:finished.synthetic, source:status.observerVoice, cancelled: false });
       }
+    }
+    while (helpSpeech?.events.length && ctx.currentTime >= helpSpeech.events[0].time) {
+      const event = helpSpeech.events.shift(); helpSpeech.caption(event.text);
+      if(event.done){const finished=helpSpeech;helpSpeech=null;finished.resolve({recorded:finished.recorded,synthetic:!clips.help,cancelled:false});}
     }
   }
 
   function reset() {
-    cancelSpeech();
+    cancelSpeech(); cancelHelp();
     for (const handle of [...active]) handle.stop();
-    elapsed = 0; nextLoop = Infinity; nextCoo = 5;
+    elapsed = 0; nextLoop = Infinity; nextCoo = 5; nextCorridorTick = 8.7; silenceEnd = Infinity;
     zone = 'room'; mode = 'normal'; updateRoom(); syncMode();
   }
 
@@ -396,12 +475,12 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
       try { item.source.stop(); } catch {}
       for (const node of item.nodes) try { node.disconnect(); } catch {}
     }
-    ambientNodes = []; recordedRoom = null; buffers.clear(); loads.clear();
+    ambientNodes = []; recordedRoom = null; buffers.clear(); loads.clear(); impulseCache.clear();
     if (ctx && ctx.state !== 'closed') void ctx.close().catch(() => {});
   }
 
   return {
-    status, unlock, play, update, setListener, speakObserver, cancelSpeech, reset, dispose,
+    status, unlock, play, update, setListener, speakObserver, cancelSpeech, speakHelp, cancelHelp, beginCurtainReveal, reset, dispose,
     startCityLoop(position = [0, 1.4, 7]) {
       if (!ctx || disposed || Number.isFinite(nextLoop)) return;
       cityPosition = [...position]; nextLoop = ctx.currentTime;
@@ -413,10 +492,11 @@ export function createChapterAudio({ clips = {}, volume = 0.65 } = {}) {
       if (!ctx || ctx.state === 'closed') return;
       void (paused ? ctx.suspend() : ctx.resume()).catch(() => {});
     },
-    setZone(value) { if (!['room', 'facility', 'corridor'].includes(value) || value === zone) return; zone = value; updateRoom(); },
+    setZone(value) { if (!['room', 'facility', 'corridor'].includes(value) || value === zone) return; zone = value; updateRoom(); syncMode(); },
     setAmbientMode(value) {
       if (!['normal', 'silent', 'facility'].includes(value)) return;
       mode = value;
+      silenceEnd = Infinity;
       if (value !== 'normal') {
         nextLoop = Infinity;
         for (const handle of [...active]) if (handle.clipName === 'city') handle.stop();

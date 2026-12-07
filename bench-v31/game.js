@@ -218,7 +218,7 @@ function controls(){
   $('phone-close').onclick=closePhone;$('phone-call').onclick=()=>{$('call-failed').hidden=false;};
   for(const id of ['volume','sensitivity','brightness','quality','subtitles']){const e=$(id);if(id==='subtitles')e.checked=prefs[id];else e.value=prefs[id];e.oninput=()=>{prefs[id]=id==='subtitles'?e.checked:id==='quality'?e.value:Number(e.value);savePrefs();};}
   document.addEventListener('pointerlockchange',()=>{if(document.pointerLockElement===$('canvas'))return;if(ignoreLockLoss){ignoreLockLoss=false;return;}if(running&&!currentScreen)pause();});
-  document.addEventListener('mousemove',e=>{if(!running||currentScreen||story.phase==='waking'||(document.pointerLockElement!==$('canvas')&&!(dev&&drag&&$('dev-drag').checked)))return;yaw-=e.movementX*.0017*prefs.sensitivity;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0017*prefs.sensitivity,-1.35,1.35);camera.rotation.set(pitch,yaw,0,'YXZ');});
+  document.addEventListener('mousemove',e=>{if(benchmarkFrozen||!running||currentScreen||story.phase==='waking'||(document.pointerLockElement!==$('canvas')&&!(dev&&drag&&$('dev-drag').checked)))return;yaw-=e.movementX*.0017*prefs.sensitivity;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.0017*prefs.sensitivity,-1.35,1.35);camera.rotation.set(pitch,yaw,0,'YXZ');});
   $('canvas').onpointerdown=()=>{if(dev&&$('dev-drag').checked)drag=true;};window.addEventListener('pointerup',()=>drag=false);
   document.addEventListener('keydown',e=>{
     if(e.code==='Escape'){e.preventDefault();if(currentScreen==='phone-screen'){setScreen('pause-screen');return;}if(['settings-screen','credits-screen','confirm-screen'].includes(currentScreen)){setScreen(currentScreen==='settings-screen'?returnScreen:'title-screen');return;}if(!currentScreen)pause();return;}
@@ -240,10 +240,31 @@ async function boot(){try{
   facility=await createFacility(scene,{materials,pigeonUrl:new URL('../assets/pigeon.glb',import.meta.url).href,renderer});diagnostic.facility=facility.diagnostics;
   if(!facility.ready)throw Error('비둘기 모델을 읽지 못했습니다. 핵심 장면을 대신할 임시 모델은 사용하지 않습니다.');
   pipeline=createRoomPipeline(renderer,scene,camera,null);pipeline.refreshExclusions();facility.group.traverse(o=>{if(o.isInstancedMesh&&o.name.startsWith('adult_pigeons_rank_'))pipeline.ao.excluded.push(o);});resize();controls();applyLighting();
-  profiler=createSceneProfiler({renderer,scene,camera,pipeline,onFreeze:value=>{benchmarkFrozen=value;keys.clear();},onFinish:report=>{$('perf-result').textContent=JSON.stringify(report,null,2);$('perf-result').hidden=false;}});
+  let restoreIsolatedLights=null,lightIsolation=null;
+  profiler=createSceneProfiler({renderer,scene,camera,pipeline,onFreeze:value=>{benchmarkFrozen=value;keys.clear();for(const id of ['perf-capture','perf-compare','perf-lights'])$(id).disabled=value;},onFinish:report=>{
+    const isolated=report.label==='v31-lights-isolated';
+    if(isolated)report.lightIsolation=lightIsolation;
+    restoreIsolatedLights?.();restoreIsolatedLights=null;lightIsolation=null;
+    const result=$(isolated?'perf-lights-result':'perf-result');result.textContent=JSON.stringify(report,null,2);result.hidden=false;
+  }});
   const prepare=()=>{reviewSession=true;running=true;story.finishReview();openCurtainInstant();facility.group.visible=true;facility.revealInstant();world.door.reset();world.setCorridorLit(false);setCamera([0,1.6,5.12],[0,3.5,16]);$('blackout').style.opacity='0';$('dev-drag').checked=true;setScreen(null);applyLighting();};
   $('perf-compare').onclick=()=>{prepare();profiler.startComparison({label:'v31-before-facility-1080p',warmup:3,seconds:8});};
   $('perf-capture').onclick=()=>{prepare();profiler.startCapture({label:'v31-before-facility-1080p',warmup:3,seconds:12});};
+  $('perf-lights').onclick=()=>{
+    if(profiler.active)return;
+    prepare();prefs.quality='high';$('quality').value='high';resize();camera.fov=62;camera.updateProjectionMatrix();
+    const saved=[],kept=[],removed=[];
+    scene.traverse(light=>{if(!light.isLight)return;
+      saved.push({light,visible:light.visible,castShadow:light.castShadow});
+      const keep=light.name==='facility_ceiling_bank_0'||light.name==='facility_window_spill'||light.name==='desk_practical';
+      (keep?kept:removed).push({name:light.name,type:light.type,originalVisible:light.visible,originalShadow:light.castShadow});
+      light.visible=keep;light.castShadow=keep&&light.name==='desk_practical';
+    });
+    renderer.shadowMap.needsUpdate=true;
+    lightIsolation={kept,removed,changed:'Visible light pool reduced to one RectAreaLight and two SpotLights; only the desk light retains cached shadows. Geometry, materials, AO, postprocessing and camera remain baseline.',warmupSeconds:3,measurementSeconds:12};
+    restoreIsolatedLights=()=>{for(const state of saved){state.light.visible=state.visible;state.light.castShadow=state.castShadow;}renderer.shadowMap.needsUpdate=true;dirty=true;};
+    if(!profiler.startCapture({label:'v31-lights-isolated',warmup:3,seconds:12})){restoreIsolatedLights();restoreIsolatedLights=null;lightIsolation=null;}
+  };
   $('perf-download').onclick=()=>profiler.download();
   $('load-detail').textContent='시작을 준비하고 있습니다.';await renderer.compileAsync(scene,camera);pipeline.render(1/60);
   ready=true;diagnostic.stage='ready';$('loading').hidden=true;toTitle();

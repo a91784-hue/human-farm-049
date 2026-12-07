@@ -1,0 +1,26 @@
+Pigeon distant LOD for HUMAN FARM V3.2 (2026-12-07)
+
+Source: Pigeon by kenchoo, Creative Commons Attribution 4.0 International.
+https://sketchfab.com/3d-models/pigeon-ddd5ef4a94eb4159937a9de25c45697c
+https://sketchfab.com/kenchoo
+https://creativecommons.org/licenses/by/4.0/
+The author credits the underlying Pigeon #1 model: https://skfb.ly/oQsJv
+See pigeon-license.txt for the original source and full attribution chain.
+
+Changes: posed original mesh normalized to 0.31 metre adult height; geometry
+reduced with the official Three.js r180 SimplifyModifier edge collapses.
+Original mesh UVs and photographic feather baseColor are retained. No generated
+bird, billboard, replacement texture, or modification to the original GLB.
+This additional LOD does not overwrite the V3.1 medium/far derived assets.
+
+Original: 6,928 triangles. New distant LOD: 1,182 triangles / 1,025 vertices.
+Use: instanced stands beyond 16 metres, with 0.5 metre LOD hysteresis.
+8-view 128px silhouette IoU: minimum 0.94892. This is an offline shape check,
+not a claim of final visual acceptance or of measured runtime frame rate.
+Generator: pigeon-lod-distant-v32-generator.mjs
+Metrics: pigeon-lod-distant-v32-report.json
+
+The close observer retains the original 6,928-triangle geometry, original
+skeleton and PBR textures, including the original eye-area blink morph target.
+At runtime only 1 close skeleton updates; distant instances stop uploading
+matrices once their collective attention turn has finished.

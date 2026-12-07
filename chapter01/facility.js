@@ -33,14 +33,19 @@ function textMaterial(text, width = 1024, height = 128) {
 
 export async function createFacility(scene, options = {}) {
   const group = new THREE.Group(); group.name = 'observation_facility_ch01'; scene.add(group);
+  // Keep the analytic light count stable when the curtains/geometry are hidden.
+  // Switching visibility on a light's ancestor changes every PBR shader variant.
+  const lightGroup = new THREE.Group(); lightGroup.name = 'facility_fixed_light_pool'; scene.add(lightGroup);
   const staticRoot = new THREE.Group(); staticRoot.name = 'facility_structure'; group.add(staticRoot);
   const lights = [], fixtures = [], batches = new Map(), nearBirds = [], flocks = [];
-  let running = false, elapsed = 0, reveal = 0, idle = 0;
+  let running = false, elapsed = 0, reveal = 0, idle = 0, lightingActive = true;
   const diagnostics = {
     status: 'structure-review', visualApproval: false, dimensionsMeters: [44, 18, 44],
     realParallax: true, architectureDrawCalls: 0, pigeonCount: 0,
     sourceTriangles: 0, birdDrawCalls: 0, bakedFarPose: true,
-    nearRigHeadTurn: false, note: 'Runtime technical validation is not visual acceptance.'
+    nearRigHeadTurn: false, activeSkeletons: 0, distantMatrixUploads: 0,
+    hiddenUpdatesSkipped: 0, flockSettled: false,
+    note: 'Geometry budgets are not measured FPS. Runtime technical validation is not visual acceptance.'
   };
 
   const concrete = options.materials?.wallMaterial?.clone() || new THREE.MeshStandardMaterial({ roughness: .93 });
@@ -154,6 +159,12 @@ export async function createFacility(scene, options = {}) {
     bevelBox([.27, .31, .11], [x, .42, 8.09], metal);
     for (let i = 0; i < 5; i++) box([.22, .012, .018], [x, .33 + i * .04, 8.025], black);
   }
+  // A small maintenance perch stands immediately outside the glass. The adult
+  // stays its real 31 cm size; raising the perch puts its eye near human height.
+  bevelBox([.6, .035, .4], [.48, 1.2225, 6.21], metal, undefined, .005);
+  bevelBox([.588, .008, .388], [.48, 1.243, 6.21], stone, undefined, .003);
+  for (const x of [.3, .66]) rod([x, -1.4, 6.33], [x, 1.21, 6.33], .019, metal);
+  rod([.3, .47, 6.33], [.66, 1.18, 6.33], .012, metal);
 
   // Steel roof trusses and service galleries remain visibly three-dimensional
   // when the player moves sideways along the window.
@@ -186,8 +197,8 @@ export async function createFacility(scene, options = {}) {
     for (const x of [-3.6, 3.6]) for (let i = 0; i < 9; i++) box([.25, .008, .025], [x, -1.444, z + i * .045], black);
   }
 
-  // Five emissive banks, with only three actual analytic sources. Each source
-  // is aimed into the facility to prevent illumination of the closed curtains.
+  // Five sequential emissive banks share one broad analytic ceiling source.
+  // A dark bank and the more distant terraces intentionally remain subdued.
   for (let bank = 0; bank < 5; bank++) {
     const z = 11 + bank * 7.1;
     for (const x of [-13, -6.5, 0, 6.5, 13]) {
@@ -196,18 +207,14 @@ export async function createFacility(scene, options = {}) {
       rod([x, 15.71, z], [x, 16.45, z], .012, metal);
     }
   }
-  for (let i = 0; i < 3; i++) {
-    const light = new THREE.RectAreaLight('#b7d1df', 0, 25, 2.5);
-    light.position.set(0, 14.7, 14 + i * 11); light.rotation.x = -Math.PI / 2;
-    light.name = 'facility_ceiling_bank_' + i; light.userData.facility = true;
-    group.add(light); lights.push(light); fixtures.push({ light, delay: 1.5 + i * 1.75, level: [11, 16, 19][i] });
-  }
+  const ceiling = new THREE.RectAreaLight('#b7d1df', 0, 24, 16);
+  ceiling.position.set(0, 14.7, 21); ceiling.rotation.x = -Math.PI / 2;
+  ceiling.name = 'facility_ceiling_pool'; ceiling.userData.facility = true;
+  lightGroup.add(ceiling); lights.push(ceiling); fixtures.push({ light: ceiling, delay: 1.5, level: 5.8 });
   const spill = new THREE.SpotLight('#a8c6e2', 0, 10, .8, .7, 2);
   spill.position.set(0, 3.2, 8.1); spill.target.position.set(0, .8, 3.3);
-  spill.name = 'facility_window_spill'; spill.castShadow = true;
-  spill.shadow.mapSize.set(512, 512); spill.shadow.camera.near = .2; spill.shadow.camera.far = 10;
-  spill.shadow.bias = -.00008; spill.shadow.normalBias = .003;
-  group.add(spill, spill.target); lights.push(spill);
+  spill.name = 'facility_window_spill'; spill.castShadow = false;
+  lightGroup.add(spill, spill.target); lights.push(spill);
   fixtures.push({ light: spill, delay: .65, level: 24 });
 
   for (const [mat, list] of batches) {
@@ -220,6 +227,9 @@ export async function createFacility(scene, options = {}) {
   diagnostics.architectureDrawCalls = staticRoot.children.length;
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), textMaterial('OBSERVATION / 049'));
   sign.position.set(0, 13.1, 49.55); sign.rotation.y = Math.PI; staticRoot.add(sign);
+  staticRoot.traverse(n => { n.updateMatrix(); n.matrixAutoUpdate = false; });
+  staticRoot.updateMatrixWorld(true);
+  diagnostics.architectureDrawCalls = staticRoot.children.length;
 
   // Each row is separately culled; a single giant instanced bounding box would
   // submit the entire flock when only a narrow window is visible.
@@ -260,14 +270,23 @@ export async function createFacility(scene, options = {}) {
       geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(normalize, node.matrixWorld));
       // Original PBR maps and authored mesh topology remain unchanged.
       geometry.morphAttributes = {};
-      primitives.push({ geometry, material: node.material });
+      const distantMaterial = material => {
+        const copy = material.clone(); copy.name = material.name + '_distant_feathers';
+        // Sub-pixel roughness detail cannot be resolved in the stands. Keep
+        // the original feather albedo, but remove the extra texture samples.
+        copy.roughnessMap = null; copy.metalnessMap = null; copy.normalMap = null;
+        copy.roughness = .94; copy.metalness = 0; copy.emissiveMap = null;
+        return copy;
+      };
+      primitives.push({ geometry, material: node.material,
+        distantMaterial: Array.isArray(node.material) ? node.material.map(distantMaterial) : distantMaterial(node.material) });
       diagnostics.sourceTriangles += (geometry.index?.count || geometry.attributes.position.count) / 3;
     });
     if (!primitives.length) throw new Error('Pigeon asset has no usable meshes.');
     let lodGeometries = null;
     if (primitives.length === 1) {
       try {
-        const reduced = await Promise.all(['medium','far'].map(async level => {
+        const reduced = await Promise.all(['medium', 'far', 'distant-v32'].map(async level => {
           const response = await fetch(new URL('../assets/pigeon-lod-' + level + '.json', import.meta.url));
           if (!response.ok) throw Error('LOD '+level+' HTTP '+response.status);
           const data = await response.json();
@@ -278,56 +297,93 @@ export async function createFacility(scene, options = {}) {
           for (const name of ['uv1','uv2','uv3']) geometry.setAttribute(name, geometry.attributes.uv);
           geometry.computeBoundingSphere(); geometry.computeBoundingBox(); return geometry;
         }));
-        lodGeometries = [primitives[0].geometry, ...reduced];
+        // Full authored topology is reserved for the single close observer.
+        lodGeometries = reduced;
         diagnostics.lodTriangles = lodGeometries.map(g => (g.index?.count || g.attributes.position.count) / 3);
-        diagnostics.lodStatus = 'source-derived offline edge collapses; original textures; 10m / 17m row distance thresholds';
+        diagnostics.lodStatus = 'Source-derived edge collapses; original albedo; 8m / 16m row distance thresholds, 0.5m hysteresis.';
       } catch(error) { diagnostics.lodStatus = 'full source fallback: '+String(error.message || error); }
     }
     const dummy = new THREE.Object3D();
     for (let row = 0; row < rows.length; row++) {
-      const { radius, y } = rows[row], count = 11 + row * 3, birds = [];
+      const { radius, y } = rows[row], count = 10 + row * 2, birds = [];
       for (let i = 0; i < count; i++) {
         const a = -.625 + (i + .5) / count * 1.25;
         const r = radius + .18 + Math.sin(i * 9.19 + row) * .05;
         const x = Math.sin(a) * r, z = 6.8 + Math.cos(a) * r;
         const face = Math.atan2(WINDOW.x - x, WINDOW.z - z) + authoredFacingYaw;
-        birds.push({ x, y: y + .1, z, base: face + Math.sin(i * 1.83 + row * 2.7) * 1.8, face, phase: i * 2.1 + row * 3.4, scale: .91 + ((i * 13 + row * 7) % 11) / 65 });
+        const base = face + Math.sin(i * 1.83 + row * 2.7) * 1.8;
+        birds.push({ x, y: y + .1, z, base, face: base + Math.atan2(Math.sin(face - base), Math.cos(face - base)), phase: i * 2.1 + row * 3.4, scale: .91 + ((i * 13 + row * 7) % 11) / 65 });
       }
       const meshes = primitives.map(primitive => {
-        const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.material, count);
+        const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.distantMaterial, count);
         mesh.name = 'adult_pigeons_rank_' + row; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
         mesh.castShadow = false; mesh.receiveShadow = true; mesh.userData.excludeRoomAO = true;
         for (let i = 0; i < count; i++) {
           const b = birds[i]; dummy.position.set(b.x, b.y, b.z); dummy.rotation.set(0, b.base, 0); dummy.scale.setScalar(b.scale); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
         }
-        mesh.computeBoundingSphere(); mesh.computeBoundingBox(); group.add(mesh); return mesh;
+        mesh.computeBoundingSphere(); mesh.computeBoundingBox(); mesh.updateMatrix(); mesh.matrixAutoUpdate = false;
+        group.add(mesh); return mesh;
       });
-      const initialLod = lodGeometries ? row < 2 ? 0 : row < 5 ? 1 : 2 : 0;
+      const initialLod = lodGeometries ? row < 1 ? 0 : row < 5 ? 1 : 2 : 0;
       if(lodGeometries) meshes[0].geometry = lodGeometries[initialLod];
       flocks.push({ birds, meshes, row, lodGeometries, lod: initialLod, center: new THREE.Vector3(0, y, 6.8 + radius) }); diagnostics.pigeonCount += count; diagnostics.birdDrawCalls += meshes.length;
     }
-    for (let i = 0; i < 7; i++) {
-      const pivot = new THREE.Group(); pivot.name = 'near_pigeon_' + i;
-      const rig = cloneRig(original); rig.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale); rig.scale.setScalar(scale); pivot.add(rig);
-      pivot.position.set(-1.92 + i * .64, .699, 8.25 + Math.sin(i * 5) * .07);
-      pivot.rotation.y = Math.PI + authoredFacingYaw + Math.sin(i * 1.7) * 1.4;
-      const base = pivot.rotation.y, neck = rig.getObjectByName('Chicken_Neck_01_02SHJnt_49') || rig.getObjectByName('Chicken_Neck_01_01SHJnt_50');
-      const neckRotation = neck?.quaternion.clone();
-      rig.traverse(n => { if (n.isMesh) { n.castShadow = false; n.receiveShadow = true; n.frustumCulled = false; } });
-      const targetYaw = Math.atan2(-pivot.position.x, 5.8 - pivot.position.z) + authoredFacingYaw;
-      // atan2 wraps at PI; interpolate the shortest arc instead of spinning a
-      // near bird almost one full revolution at the center of the window.
-      const face = base + Math.atan2(Math.sin(targetYaw - base), Math.cos(targetYaw - base));
-      group.add(pivot); nearBirds.push({ pivot, rig, base, face, neck, neckRotation, phase: i * 2.73 });
-      diagnostics.pigeonCount++;
+    // Six birds on the original service rail are instanced, not six extra
+    // skeletons. All close-up animation belongs to the observer at the glass.
+    const railBirds = [];
+    for (let i = 0; i < 6; i++) {
+      const x = -1.9 + i * .76, z = 8.25 + Math.sin(i * 5) * .07;
+      const face = Math.atan2(-x, 5.8 - z) + authoredFacingYaw;
+      const base = face + Math.sin(i * 1.7) * .9;
+      railBirds.push({ x, y: .699, z, base, face, phase: i * 2.73, scale: 1 });
     }
+    const railMeshes = primitives.map((primitive, index) => {
+      const geometry = index === 0 && lodGeometries ? lodGeometries[0] : primitive.geometry;
+      const mesh = new THREE.InstancedMesh(geometry, primitive.material, railBirds.length);
+      mesh.name = 'adult_pigeons_service_rail'; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.castShadow = false; mesh.receiveShadow = true; mesh.userData.excludeRoomAO = true;
+      for (let i = 0; i < railBirds.length; i++) {
+        const b = railBirds[i]; dummy.position.set(b.x, b.y, b.z); dummy.rotation.set(0, b.base, 0);
+        dummy.scale.setScalar(1); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+      }
+      mesh.computeBoundingSphere(); mesh.computeBoundingBox(); mesh.updateMatrix(); mesh.matrixAutoUpdate = false;
+      group.add(mesh); return mesh;
+    });
+    flocks.push({ birds: railBirds, meshes: railMeshes, row: -1, lodGeometries: null, lod: 0 });
+    diagnostics.pigeonCount += railBirds.length; diagnostics.birdDrawCalls += railMeshes.length;
+
+    const pivot = new THREE.Group(); pivot.name = 'observer_pigeon_at_glass';
+    const rig = cloneRig(original); rig.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale);
+    rig.scale.setScalar(scale); pivot.add(rig); pivot.position.set(.48, 1.247, 6.12);
+    pivot.rotation.y = Math.PI + authoredFacingYaw + .1;
+    const neck = rig.getObjectByName('Chicken_Neck_01_02SHJnt_49');
+    const head = rig.getObjectByName('Chicken_Neck_01_03SHJnt_48');
+    const chest = rig.getObjectByName('Chicken_Chest_01_02SHJnt_52') || rig.getObjectByName('Chicken_Chest_01_01SHJnt_53');
+    const blinkMeshes = [];
+    rig.traverse(n => {
+      if (!n.isMesh) return;
+      n.castShadow = false; n.receiveShadow = true; n.frustumCulled = false;
+      if (n.morphTargetInfluences?.length) blinkMeshes.push(n);
+    });
+    group.add(pivot); pivot.updateMatrixWorld(true);
+    nearBirds.push({ pivot, rig, base: pivot.rotation.y, neck, head, chest, blinkMeshes,
+      neckRotation: neck?.quaternion.clone(), headRotation: head?.quaternion.clone(), chestScale: chest?.scale.clone(),
+      yaw: 0, pitch: 0, nextBlink: 2.7, blinkStart: -10, blinks: 0 });
+    diagnostics.pigeonCount++; diagnostics.birdDrawCalls += primitives.length;
+    diagnostics.activeSkeletons = 1;
     diagnostics.nearRigHeadTurn = nearBirds.some(b => b.neck);
     diagnostics.pigeonSizeMeters = size.multiplyScalar(scale).toArray();
     diagnostics.animationsAvailable = gltf.animations.map(a => a.name);
-    diagnostics.nearAnimation = 'Original neck rig leads the short body turn; world-vertical yaw preserves bind rotation. No walking clip played on a stationary perch.';
-    diagnostics.farAnimation = 'Source-derived static pose instancing; body orientation only, not skeletal head animation.';
-    diagnostics.materialAdaptation = 'Original source emissive contribution disabled; original feather baseColor and roughness maps retained.';
-    diagnostics.pigeonTriangleBudget = 7 * diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
+    diagnostics.nearAnimation = 'One original adult rig: damped camera-relative neck/head tracking, subtle chest breathing, authored eye morph. Feet remain planted.';
+    diagnostics.observer = {
+      position: pivot.position.toArray(), heightMeters: .31, headBone: head?.name || null,
+      neckBone: neck?.name || null, chestBone: chest?.name || null,
+      blink: { source: 'Original GLB weights animation', target: 0, affectedEyeVertices: 379, vertexDeltaThreshold: .00001, durationSeconds: .208333, available: blinkMeshes.length > 0 },
+      yawRadians: 0, pitchRadians: 0, blinkAmount: 0, cameraDistanceMeters: null
+    };
+    diagnostics.farAnimation = '15 instanced batches at 4 Hz during the attention turn, frozen afterwards; no distant skeletons.';
+    diagnostics.materialAdaptation = 'Original emissive contribution disabled. Hero/rail retain original PBR maps; distant stands retain feather albedo with constant roughness.';
+    diagnostics.pigeonTriangleBudget = diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
     pigeonStatus = { state: 'loaded', error: null, source: url, needsVisualApproval: true };
     diagnostics.status = 'awaiting-visual-review';
   } catch (error) {
@@ -335,79 +391,127 @@ export async function createFacility(scene, options = {}) {
     diagnostics.status = 'blocked-missing-pigeon';
   }
 
-  let birdAccumulator = 0;
-  function animateBirds(dt) {
+  let birdAccumulator = 0, lodAccumulator = .5, flockSettled = false;
+  const worldRotation = new THREE.Quaternion(), boneOffset = new THREE.Quaternion();
+  const yawAxis = new THREE.Vector3(), pitchAxis = new THREE.Vector3(), eye = new THREE.Vector3(), target = new THREE.Vector3();
+  // This pulse is sampled from the source GLB's actual eyelid-weight channel.
+  // No skull scaling, replacement eyeballs, or fabricated closing geometry.
+  const blinkCurve = [0, .259259, .740741, 1, .5, 0];
+  function applyBoneOffset(bone, base, yaw, pitch, heading) {
+    if (!bone || !base) return;
+    bone.parent.getWorldQuaternion(worldRotation).invert();
+    yawAxis.set(0, 1, 0).applyQuaternion(worldRotation).normalize();
+    pitchAxis.set(Math.cos(heading), 0, -Math.sin(heading)).applyQuaternion(worldRotation).normalize();
+    bone.quaternion.copy(base).premultiply(boneOffset.setFromAxisAngle(yawAxis, yaw));
+    bone.quaternion.premultiply(boneOffset.setFromAxisAngle(pitchAxis, -pitch));
+    bone.updateWorldMatrix(false, false);
+  }
+  function animateBirds(dt, camera, forceFlock = false) {
     idle += dt; birdAccumulator += dt;
-    const attention = ease((elapsed - 6.8) / 1.15);
-    const headAttention = ease((elapsed - 6.55) / .7);
-    const worldRotation = new THREE.Quaternion(), neckOffset = new THREE.Quaternion(), yawAxis = new THREE.Vector3();
     for (const bird of nearBirds) {
-      bird.pivot.rotation.y = THREE.MathUtils.lerp(bird.base, bird.face, attention);
-      if (bird.neck && bird.neckRotation) {
-        bird.neck.quaternion.copy(bird.neckRotation);
-        const amplitude = (1 - attention) * .11;
-        bird.pivot.updateMatrixWorld(true);
-        bird.neck.parent.getWorldQuaternion(worldRotation).invert();
-        yawAxis.set(0, 1, 0).applyQuaternion(worldRotation).normalize();
-        const headLead = CLAMP(bird.face - bird.base, -.6, .6) * headAttention * (1 - attention);
-        neckOffset.setFromAxisAngle(yawAxis, headLead + Math.sin(idle * .8 + bird.phase) * amplitude);
-        bird.neck.quaternion.premultiply(neckOffset);
+      if (bird.neck) bird.neck.quaternion.copy(bird.neckRotation);
+      if (bird.head) bird.head.quaternion.copy(bird.headRotation);
+      if (bird.chest) {
+        const breath = Math.sin(idle * 1.63) * .005;
+        bird.chest.scale.copy(bird.chestScale); bird.chest.scale.x *= 1 + breath; bird.chest.scale.z *= 1 + breath;
       }
-      bird.pivot.updateMatrix(); bird.rig.updateMatrixWorld(true);
+      bird.pivot.updateMatrixWorld(true);
+      if (bird.head) bird.head.getWorldPosition(eye); else eye.copy(bird.pivot.position).addScaledVector(THREE.Object3D.DEFAULT_UP, .28);
+      if (camera) camera.getWorldPosition(target); else target.set(0, 1.6, 5.1);
+      target.sub(eye);
+      const heading = Math.atan2(target.x, target.z);
+      const relativeYaw = Math.atan2(Math.sin(heading - bird.base), Math.cos(heading - bird.base));
+      // Small delayed eye-line adjustments, not a whole-body turret rotation.
+      const goalYaw = CLAMP(relativeYaw, -.82, .82) + Math.sin(idle * .71) * .013;
+      const goalPitch = CLAMP(Math.atan2(target.y, Math.hypot(target.x, target.z)), -.24, .3) + Math.sin(idle * .43) * .009;
+      const damping = 1 - Math.exp(-dt * 4.6);
+      bird.yaw = THREE.MathUtils.lerp(bird.yaw, goalYaw, damping);
+      bird.pitch = THREE.MathUtils.lerp(bird.pitch, goalPitch, damping);
+      applyBoneOffset(bird.neck, bird.neckRotation, bird.yaw * .7, bird.pitch * .65, bird.base + bird.yaw);
+      applyBoneOffset(bird.head, bird.headRotation, bird.yaw * .3, bird.pitch * .35, bird.base + bird.yaw);
+      if (idle >= bird.nextBlink) {
+        bird.blinkStart = idle; bird.blinks++;
+        bird.nextBlink = idle + 3.9 + (Math.sin(bird.blinks * 2.37) + 1) * .9;
+      }
+      const blinkFrame = (idle - bird.blinkStart) * 24;
+      let blink = 0;
+      if (blinkFrame >= 0 && blinkFrame < 5) {
+        const frame = Math.floor(blinkFrame);
+        blink = THREE.MathUtils.lerp(blinkCurve[frame], blinkCurve[frame + 1], blinkFrame - frame);
+      }
+      for (const mesh of bird.blinkMeshes) mesh.morphTargetInfluences[0] = blink;
+      bird.rig.updateMatrixWorld(true);
+      if (diagnostics.observer) {
+        diagnostics.observer.yawRadians = +bird.yaw.toFixed(3); diagnostics.observer.pitchRadians = +bird.pitch.toFixed(3);
+        diagnostics.observer.blinkAmount = +blink.toFixed(3); diagnostics.observer.blinks = bird.blinks;
+        diagnostics.observer.cameraDistanceMeters = +target.length().toFixed(3);
+      }
     }
-    // The distant flock updates at 8 Hz; near rig motion remains frame-smooth.
-    if (birdAccumulator < .125) return; birdAccumulator = 0;
+    // Four updates/sec while the distant flock turns. Once all heads/body
+    // silhouettes face the exhibit, instance matrices stop uploading entirely.
+    if (flockSettled && !forceFlock) return;
+    if (birdAccumulator < .25 && !forceFlock) return; birdAccumulator = 0;
     const dummy = scratch;
     for (const flock of flocks) {
+      const turning = ease((elapsed - 6.8 - Math.max(0, flock.row) * .018) / 1.15);
       for (let i = 0; i < flock.birds.length; i++) {
-        const b = flock.birds[i], turning = ease((elapsed - 6.8 - flock.row * .018) / 1.15);
-        dummy.position.set(b.x, b.y + Math.sin(idle * .7 + b.phase) * .003 * (1 - turning), b.z);
-        dummy.rotation.set(0, THREE.MathUtils.lerp(b.base, b.face, turning) + Math.sin(idle * .46 + b.phase) * .035 * (1 - turning), 0);
+        const b = flock.birds[i];
+        dummy.position.set(b.x, b.y + Math.sin(idle * .7 + b.phase) * .002 * (1 - turning), b.z);
+        dummy.rotation.set(0, THREE.MathUtils.lerp(b.base, b.face, turning) + Math.sin(idle * .46 + b.phase) * .025 * (1 - turning), 0);
         dummy.scale.setScalar(b.scale); dummy.updateMatrix();
         for (const mesh of flock.meshes) mesh.setMatrixAt(i, dummy.matrix);
       }
-      for (const mesh of flock.meshes) mesh.instanceMatrix.needsUpdate = true;
+      for (const mesh of flock.meshes) { mesh.instanceMatrix.needsUpdate = true; diagnostics.distantMatrixUploads++; }
     }
+    flockSettled = elapsed >= 8.2; diagnostics.flockSettled = flockSettled;
   }
   function applyReveal() {
-    for (let i = 0; i < lightMats.length; i++) lightMats[i].emissiveIntensity = 2.6 * ease((elapsed - .9 - i * 1.13) / .62);
-    for (const fixture of fixtures) fixture.light.intensity = fixture.level * ease((elapsed - fixture.delay) / 1.1);
+    const bankLevels = [2.1, .09, 1.5, .8, .2];
+    for (let i = 0; i < lightMats.length; i++) lightMats[i].emissiveIntensity = bankLevels[i] * ease((elapsed - .9 - i * 1.13) / .62);
+    for (const fixture of fixtures) fixture.light.intensity = lightingActive ? fixture.level * ease((elapsed - fixture.delay) / 1.1) : 0;
     reveal = ease(elapsed / 7.5);
   }
   function reset() {
-    running = false; elapsed = idle = birdAccumulator = reveal = 0;
+    running = false; elapsed = idle = birdAccumulator = reveal = 0; lodAccumulator = .5; flockSettled = false;
+    lightingActive = true; diagnostics.flockSettled = false; diagnostics.hiddenUpdatesSkipped = 0;
+    for (const bird of nearBirds) {
+      bird.yaw = bird.pitch = bird.blinks = 0; bird.nextBlink = 2.7; bird.blinkStart = -10;
+    }
     for (const mat of lightMats) mat.emissiveIntensity = 0;
     for (const light of lights) light.intensity = 0;
-    animateBirds(.13);
+    animateBirds(0, null, true); diagnostics.distantMatrixUploads = 0;
   }
   reset();
   return {
-    group, ready: pigeonStatus.state === 'loaded', pigeonStatus, diagnostics, lights,
+    group, lightGroup, ready: pigeonStatus.state === 'loaded', pigeonStatus, diagnostics, lights,
     get revealAmount() { return reveal; }, get revealTime() { return elapsed; },
-    startReveal() { running = true; elapsed = 0; },
+    startReveal() { running = true; elapsed = 0; flockSettled = false; lightingActive = true; },
+    setLightingActive(value) { lightingActive = Boolean(value); applyReveal(); },
     update(dt, camera) {
+      if (!group.visible) { diagnostics.hiddenUpdatesSkipped++; return false; }
       const step = CLAMP(dt, 0, .1);
       if (running) {
-        elapsed += step; applyReveal(); animateBirds(step);
-        if(camera) {
+        elapsed += step; applyReveal(); animateBirds(step, camera); lodAccumulator += step;
+        if(camera && lodAccumulator >= .5) {
+          lodAccumulator = 0;
           for(const flock of flocks) {
             if(!flock.lodGeometries) continue;
             const distance = camera.position.distanceTo(flock.center);
             // Hysteresis stops tiny position changes flickering between levels.
-            let desired = distance < 10 ? 0 : distance < 17 ? 1 : 2;
-            if(desired > flock.lod && distance < (flock.lod === 0 ? 10.4 : 17.4)) desired = flock.lod;
-            if(desired < flock.lod && distance > (flock.lod === 1 ? 9.6 : 16.6)) desired = flock.lod;
+            let desired = distance < 8 ? 0 : distance < 16 ? 1 : 2;
+            if(desired > flock.lod && distance < (flock.lod === 0 ? 8.5 : 16.5)) desired = flock.lod;
+            if(desired < flock.lod && distance > (flock.lod === 1 ? 7.5 : 15.5)) desired = flock.lod;
             if(desired !== flock.lod) { flock.lod = desired; flock.meshes[0].geometry = flock.lodGeometries[desired]; }
           }
-          diagnostics.pigeonTriangleBudget = 7 * diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
+          diagnostics.pigeonTriangleBudget = diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
         }
       }
       return running;
     },
     reset,
-    revealInstant() { running = true; elapsed = 12; applyReveal(); animateBirds(.13); },
+    revealInstant() { running = true; elapsed = 12; lightingActive = true; applyReveal(); animateBirds(0, null, true); },
     dispose() {
-      group.removeFromParent();
+      group.removeFromParent(); lightGroup.removeFromParent();
       const geoms = new Set(), mats = new Set();
       group.traverse(n => { if (n.geometry) geoms.add(n.geometry); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(m => mats.add(m)); });
       geoms.forEach(g => g.dispose()); mats.forEach(m => m.dispose());

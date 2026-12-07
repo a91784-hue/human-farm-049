@@ -1,0 +1,44 @@
+{
+  "generated": "2026-12-07",
+  "clips": [
+    {
+      "file": "observer-049.wav",
+      "text": "실험체 사십구 번. 기상 확인.",
+      "voice": "Microsoft Heami",
+      "language": "ko-KR",
+      "method": "Windows.Media.SpeechSynthesis.SpeechSynthesizer.SynthesizeSsmlToStreamAsync",
+      "prosody": {
+        "rate": "-10%",
+        "pitch": "-1st"
+      },
+      "kind": "temporary system synthesis, not human recording",
+      "sha256": "184d6fcd4d473a2ad015267f4cecae957eee2897924aceb37041ba75831cd83a"
+    },
+    {
+      "file": "observer-start.wav",
+      "text": "관찰을 시작합니다.",
+      "voice": "Microsoft Heami",
+      "language": "ko-KR",
+      "method": "Windows.Media.SpeechSynthesis.SpeechSynthesizer.SynthesizeSsmlToStreamAsync",
+      "prosody": {
+        "rate": "-10%",
+        "pitch": "-1st"
+      },
+      "kind": "temporary system synthesis, not human recording",
+      "sha256": "0e293d0a5aef57f5fec2f4c4766196019702314ebb87a41e4b29ecfd97e217fd"
+    },
+    {
+      "file": "help-048.wav",
+      "text": "저기요. 밖에 누구 있어요? 문 좀 열어 주세요.",
+      "voice": "Microsoft Heami",
+      "language": "ko-KR",
+      "method": "Windows.Media.SpeechSynthesis.SpeechSynthesizer.SynthesizeSsmlToStreamAsync",
+      "prosody": {
+        "rate": "-4%",
+        "pitch": "+1st"
+      },
+      "kind": "temporary system synthesis, not human recording",
+      "sha256": "197cfb3e2fde812bfbec4d2ccda6663d7b6ba3d05f3341291c1f08ede633e59e"
+    }
+  ]
+}

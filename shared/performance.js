@@ -41,7 +41,7 @@ export function inspectScene(scene){
   const geometrySet=new Set(),textureSet=new Set(),materials=new Set(),models={},lights=[];
   let geometryBytes=0,textureBytes=0,uniqueTriangles=0;
   scene.traverse(o=>{
-    if(o.isLight){lights.push({name:o.name,type:o.type,visible:o.visible,intensity:o.intensity,shadow:o.castShadow,mapSize:o.shadow?.mapSize?.toArray()});return;}
+    if(o.isLight){let effectiveVisible=true;for(let p=o;p;p=p.parent)effectiveVisible=effectiveVisible&&p.visible;lights.push({name:o.name,type:o.type,visible:o.visible,effectiveVisible,intensity:o.intensity,shadow:o.castShadow,mapSize:o.shadow?.mapSize?.toArray()});return;}
     if(!o.isMesh)return;
     const g=o.geometry,triangles=(g.index?.count??g.attributes.position?.count??0)/3;
     let root=o;while(root.parent&&root.parent!==scene)root=root.parent;
@@ -75,6 +75,7 @@ export function createSceneProfiler({renderer,scene,camera,pipeline,onFreeze=()=
     gpu.poll();const frames=frameMs.summary(),gpuData=gpu.snapshot(),size=pipeline.describe?.()||{};
     const actualSize={width:renderer.domElement.width,height:renderer.domElement.height};
     return {label:session?.label||'live',stage:session?.stages[stageIndex]?.name||phase,active,phase,measuredAt:new Date().toISOString(),renderer:identity,
+      progress:active?{stage:stageIndex+1,total:session.stages.length,elapsedSeconds:Math.max(0,(performance.now()-stageStart)/1000),phaseSeconds:(phase==='warmup'?session.warmup:session.seconds)/1000}:null,
       viewport:{cssWidth:globalThis.innerWidth??null,cssHeight:globalThis.innerHeight??null,devicePixelRatio:globalThis.devicePixelRatio??null,...actualSize},rendering:size,
       camera:{position:camera.position.toArray(),fov:camera.fov},settings:settings(),fps:frames?1000/frames.mean:null,frameMs:frames,cpuSubmissionMs:cpuMs.summary(),...gpuData,
       gpuSupported:gpu.supported,gpuDisjointEvents:gpu.disjoint,drawCalls:draws.summary(),submittedTriangles:triangles.summary(),lastDrawCalls:lastCounters.calls??0,lastTriangles:lastCounters.triangles??0,
@@ -102,13 +103,14 @@ export function createSceneProfiler({renderer,scene,camera,pipeline,onFreeze=()=
   return {
     get enabled(){return enabled;},set enabled(v){enabled=!!v;},get active(){return active;},get phase(){return phase;},get report(){return lastReport;},get reports(){return [...allResults];},
     startCapture(options){return start([{name:'baseline',override:{}}],options);},
-    startComparison(options){return start([{name:'baseline',override:{}},{name:'AO off',override:{ao:false}},{name:'shadows off',override:{shadows:false}},{name:'post off',override:{post:false}}],options);},
+    startComparison(options={}){const baseline=settings();const stages=[{name:'baseline',override:{}},{name:baseline.ao?'AO off':'AO enabled',override:{ao:!baseline.ao}},{name:'shadows off',override:{shadows:false}},{name:'post off',override:{post:false}}];if(options.includeFilm&&pipeline.setFilm)stages.push({name:'film off',override:{film:false}});return start(stages,options);},
     cancel(){finish(true);},reset:resetSamples,
     beforeFrame(intervalMs){
       gpu.poll();frameId++;frameStarted=performance.now();
       if(active&&phase==='warmup'&&frameStarted-stageStart>=session.warmup){resetSamples();measuring=true;phase='measure';stageStart=frameStarted;}
       frameMeasuring=enabled&&(!active||measuring);
-      if(frameMeasuring&&intervalMs>0&&intervalMs<1000)frameMs.add(intervalMs);
+      // Keep real foreground stalls, including >1s shader compilation. Hidden tabs cancel the run separately.
+      if(frameMeasuring&&Number.isFinite(intervalMs)&&intervalMs>0)frameMs.add(intervalMs);
     },
     afterFrame(){
       gpu.closeFrame(frameId);lastCounters={...renderer.info.render};

@@ -21,4 +21,16 @@ Retrieved 2026-12-07. Files are unchanged from the following pinned public distr
 - City recording: https://github.com/rafaelmardojai/blanket/blob/9d229d2be7cb6619135d55ff9e49926e40298686/data/resources/sounds/city.ogg ; https://github.com/rafaelmardojai/blanket/blob/9d229d2be7cb6619135d55ff9e49926e40298686/SOUNDS_LICENSING.md . Freesound source page independently verified CC BY 3.0, author gezortenplotz, New York street field recording. In-game use represents recorded facility playback, not an authentic Korean location recording.
 - Room recording: https://github.com/Barty-Bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/sfx/ambience/fs-426767-apartment-room-tone-wav.ogg ; licensing: https://github.com/Barty-Bart/motion-graphics/blob/3d83d987d658601d8a1269eb691622bdcd427335/skills/sound-effects/LICENSES.md . Freesound source page independently verified CC0, author cMilan, apartment field recording.
 
-No human observer voice recording is included.
+## Temporary spoken dialogue
+
+The following WAV files were rendered locally on 2026-12-07 with the installed **Microsoft Heami (ko-KR)** Windows speech synthesizer. They are synthetic dialogue, not human voice performances. No Microsoft voice-engine files are redistributed. The game applies low-pass filtering, volume, spatial position and room reverb to the output.
+
+| File | Spoken line | Rendering |
+| --- | --- | --- |
+| observer-049.wav | 실험체 사십구 번. 기상 확인. | Heami, rate −10%, pitch −1 semitone |
+| observer-start.wav | 관찰을 시작합니다. | Heami, rate −10%, pitch −1 semitone |
+| help-048.wav | 저기요. 밖에 누구 있어요? 문 좀 열어 주세요. | Heami, rate −4%, pitch +1 semitone |
+
+All three files are mono 16-bit PCM at 16 kHz. `voice-validation.json` records duration and waveform levels. The on-screen specimen number remains **049**. The spoken Korean cardinal number is 49.
+
+These fixed files make dialogue available without depending on which browser speech voices happen to be installed. They are temporary performance assets and can be replaced with directed human recordings by passing `observer1`, `observer2` and `help` URLs to `createChapterAudio({clips})`.
