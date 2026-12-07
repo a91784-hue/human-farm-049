@@ -1,0 +1,12 @@
+{
+  "renderedAt": "2026-12-07",
+  "engine": "Windows.Media.SpeechSynthesis.SpeechSynthesizer",
+  "voice": "Microsoft Heami (ko-KR)",
+  "assetKind": "temporary system-synthesized dialogue; NOT a human recording",
+  "displayedLine": "049번. 기상 확인.",
+  "spokenLine": "공사구 번. 기상 확인.",
+  "rate": "-9%",
+  "pitch": "-1st",
+  "file": "observer-v35-049.wav",
+  "licensingNote": "Locally rendered output only. No voice engine binaries redistributed. Replace with commissioned human performance for final release."
+}

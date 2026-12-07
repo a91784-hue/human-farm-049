@@ -1,0 +1,122 @@
+<main id="view" aria-label="인간 사육장 1인칭 게임"><canvas id="canvas" tabindex="-1" aria-label="게임 화면"></canvas></main>
+
+<div id="loading" class="screen loading-screen" role="status" aria-live="polite">
+  <div class="loading-content"><span class="specimen-mark" aria-hidden="true">049</span><p id="load-detail">방을 불러오는 중</p><progress id="load-progress" aria-label="게임 불러오기"></progress></div>
+</div>
+
+<section id="title-screen" class="screen title-screen" aria-labelledby="game-title" hidden>
+  <div class="title-content">
+    <p class="chapter-kicker">CHAPTER 01 — 03</p>
+    <h1 id="game-title">인간 사육장</h1>
+    <nav class="game-menu" aria-label="메인 메뉴">
+      <button id="new-game" type="button">새로운 게임</button>
+      <button id="continue-game" type="button" disabled>이어하기</button>
+      <button id="settings-open" type="button">환경 설정</button>
+      <button id="credits-open" type="button">제작 정보</button>
+    </nav>
+  </div>
+  <footer>PC <span aria-hidden="true">·</span> 헤드폰 권장</footer>
+</section>
+
+<section id="pause-screen" class="screen veil-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+  <div class="menu-content"><p class="chapter-kicker">인간 사육장</p><h2 id="pause-title">일시정지</h2>
+    <nav class="game-menu" aria-label="일시정지 메뉴"><button id="resume-game" type="button">계속하기</button><button id="pause-settings" type="button">환경 설정</button><button id="title-return" type="button">타이틀로</button></nav>
+  </div>
+</section>
+
+<section id="settings-screen" class="screen veil-screen" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <div class="settings-content"><p class="chapter-kicker">OPTIONS</p><h2 id="settings-title">환경 설정</h2>
+    <div class="setting-row"><label for="volume">전체 음량</label><input id="volume" type="range" min="0" max="1" step="0.05" value="0.65"></div>
+    <div class="setting-row"><label for="sensitivity">마우스 감도</label><input id="sensitivity" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+    <div class="setting-row"><label for="brightness">밝기</label><input id="brightness" type="range" min="0.65" max="1.35" step="0.05" value="1"></div>
+    <div class="setting-row"><label for="quality">그래픽 품질</label><select id="quality"><option value="high">높음</option><option value="medium">보통</option><option value="low">낮음</option></select></div>
+    <div class="setting-row"><label for="fov">시야각 (도)</label><input id="fov" type="range" min="54" max="58" step="1" value="56"></div>
+    <div class="setting-row"><label for="film">영화적 색감</label><input id="film" type="checkbox" checked></div>
+    <div class="setting-row"><label for="vignette">화면 가장자리 음영</label><input id="vignette" type="range" min="0" max="1" step="0.01" value="0.13"></div>
+    <div class="setting-row"><label for="grain">필름 입자</label><input id="grain" type="range" min="0" max="1" step="0.001" value="0.006"></div>
+    <div class="setting-row"><label for="breathing">호흡에 따른 시점 움직임</label><input id="breathing" type="checkbox" checked></div>
+    <div class="setting-row"><label for="subtitles">음성 자막</label><input id="subtitles" type="checkbox" checked></div>
+    <button id="settings-close" class="back-button" type="button">돌아가기</button>
+  </div>
+</section>
+
+<section id="credits-screen" class="screen veil-screen" role="dialog" aria-modal="true" aria-labelledby="credits-title" hidden>
+  <div class="credits-wrap"><p class="chapter-kicker">CREDITS</p><h2 id="credits-title">제작 정보</h2><div id="credits-content" class="credits-content" tabindex="0"></div><button id="credits-close" class="back-button" type="button">돌아가기</button></div>
+</section>
+
+<section id="confirm-screen" class="screen veil-screen" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-description" hidden>
+  <div class="menu-content"><h2 id="confirm-title">처음부터 시작할까요?</h2><p id="confirm-description" class="quiet-copy">현재 챕터의 저장된 진행이 초기화됩니다.</p><div class="choice-buttons"><button id="confirm-new" type="button">새로 시작</button><button id="cancel-new" type="button">돌아가기</button></div></div>
+</section>
+
+<section id="phone-screen" class="screen phone-overlay" role="dialog" aria-modal="true" aria-labelledby="phone-title" hidden>
+  <div class="phone-device"><div class="phone-status"><span>서비스 없음</span><span aria-label="배터리 49퍼센트">49%</span></div>
+    <div class="phone-clock"><time id="phone-title">06:49</time><p>12월 7일 월요일</p></div>
+    <div class="phone-notification"><span class="phone-app-name">전화</span><p>연결된 네트워크가 없습니다.</p><p id="call-failed" class="call-failed" role="status" hidden>통화 연결에 실패했습니다.</p></div>
+    <button id="phone-call" class="phone-call" type="button">전화 걸기</button><button id="phone-close" class="phone-close" type="button">휴대폰 내려놓기 <kbd>E</kbd></button>
+  </div>
+</section>
+
+<section id="device-screen" class="screen device-screen world-overlay" role="dialog" aria-modal="false" aria-labelledby="device-title" hidden>
+  <p class="chapter-kicker">OBSERVATION TERMINAL</p>
+  <h2 id="device-title">관찰 화면</h2>
+  <p id="device-feed" class="terminal-feed" aria-live="polite">채널 대기</p>
+  <img id="device-image" class="terminal-image" width="512" height="288" alt="선택한 실험실의 관찰 카메라 화면" hidden>
+  <p id="device-copy" class="terminal-copy" aria-live="polite"></p>
+  <div class="terminal-actions"><button id="device-next" type="button">다른 실험실</button><button id="device-close" type="button">화면에서 물러나기</button></div>
+</section>
+
+<section id="archive-screen" class="screen archive-screen world-overlay" role="dialog" aria-modal="false" aria-labelledby="archive-title" hidden>
+  <p class="chapter-kicker">SUBJECT RECORD / 049</p>
+  <h2 id="archive-title">관찰 기록</h2>
+  <img id="archive-image" class="terminal-image" width="512" height="288" alt="보관된 049번 실험실의 관찰 화면" hidden>
+  <p id="archive-copy" class="terminal-copy" aria-live="polite"></p>
+  <div class="terminal-actions"><button id="archive-close" type="button">기록 내려놓기</button></div>
+</section>
+
+<div id="reticle" class="reticle" aria-hidden="true" hidden></div>
+<div id="interaction-prompt" class="interaction-prompt" hidden><kbd>E</kbd><span id="interaction-label"></span></div>
+<div id="control-hint" class="control-hint" hidden><span><kbd>W A S D</kbd> 이동</span><span>마우스 시점</span><span><kbd>E</kbd> 상호작용</span><span><kbd>ESC</kbd> 일시정지</span></div>
+<p id="caption" class="caption" role="status" aria-live="polite" aria-atomic="true"></p>
+<div id="blackout" aria-hidden="true"></div>
+<div id="chapter-card" class="chapter-card" aria-live="polite" hidden><span>CHAPTER 01</span><p>기상</p></div>
+
+<section id="end-screen" class="screen end-screen" aria-labelledby="end-title" hidden>
+  <div class="end-content">
+    <p class="chapter-kicker">CHAPTER 03</p><h2 id="end-title">관찰 기록</h2><p class="end-complete">완료</p>
+    <div class="end-rule" aria-hidden="true"></div>
+    <p class="next-chapter">CHAPTER 04</p><p class="next-chapter-note">다음 챕터는 아직 제작되지 않았습니다.</p>
+    <nav class="game-menu" aria-label="챕터 완료 메뉴"><button id="end-title-return" type="button">타이틀로</button><button id="replay-game" type="button">처음부터 다시 플레이</button></nav>
+  </div>
+</section>
+
+<section id="pointer-screen" class="screen veil-screen" role="dialog" aria-modal="true" aria-labelledby="pointer-title" hidden>
+  <div class="menu-content"><h2 id="pointer-title">게임으로 돌아가기</h2><p id="pointer-message" class="quiet-copy">버튼을 누르면 마우스로 시점을 조작합니다.</p><button id="retry-pointer" class="back-button" type="button">계속하기</button></div>
+</section>
+
+<section id="fatal" class="screen fatal-screen" role="alert" hidden><div class="menu-content"><h2>게임을 시작하지 못했습니다.</h2><p id="fatal-message" class="quiet-copy"></p><button id="fatal-retry" class="back-button" type="button">다시 시도</button></div></section>
+
+<details id="dev-panel" aria-label="개발자 검수 도구" hidden>
+  <summary>CHAPTER 01 — 03 · 검수</summary>
+  <div class="dev-body">
+  <div class="dev-actions" aria-label="챕터 01 장면 이동">
+    <button id="dev-room" type="button">원룸 성능</button><button id="dev-window" type="button">관찰창 시점</button><button id="dev-start-reveal" type="button">공개 연출</button><button id="dev-corridor" type="button">복도 입구</button>
+  </div>
+  <div class="dev-actions" aria-label="챕터 02 장면 이동">
+    <button id="dev-chapter02" type="button">CH02 시작</button><button id="dev-048" type="button">048호</button><button id="dev-cctv" type="button">CCTV</button><button id="dev-control" type="button">관제실</button>
+  </div>
+  <div class="dev-actions" aria-label="챕터 03 장면 이동">
+    <button id="dev-chapter03" type="button">CH03 시작</button><button id="dev-monitor" type="button">모니터</button><button id="dev-archive" type="button">관찰 기록</button><button id="dev-unlock" type="button">잠금 해제 장치</button><button id="dev-exit" type="button">출구 통로</button>
+  </div>
+  <div class="dev-settings">
+    <label for="dev-drag"><input id="dev-drag" type="checkbox"> 드래그 시점 · 검수 전용</label>
+    <label for="dev-fov">시야각 비교 <select id="dev-fov"><option value="54">54°</option><option value="56" selected>56°</option><option value="58">58°</option></select></label>
+    <label for="dev-ao"><input id="dev-ao" type="checkbox"> 화면 공간 음영 (AO)</label>
+  </div>
+  <div class="dev-actions perf-actions" aria-label="성능 측정">
+    <button id="perf-capture" type="button">현재 장면 12초 측정</button><button id="perf-route" type="button">실제 플레이 20초 측정</button><button id="perf-compare" type="button">후처리 비교</button><button id="perf-download" type="button">측정 결과 저장</button>
+  </div>
+  <pre id="perf-result" aria-live="polite" hidden></pre>
+  <pre id="dev-readout"></pre>
+  </div>
+</details>
+<div id="dev-banner" hidden>개발자 검수 화면</div>
