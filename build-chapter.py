@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 root = Path(__file__).resolve().parent
-version = '20261207.33'
+version = '20261207.34'
 imports = {f'room-module-{i}': f'./src/room-module-{i}.js' for i in range(2, 27)}
 fragment = (root / 'chapter01/ui.html').read_text(encoding='utf-8')
 importmap = json.dumps({'imports': imports})

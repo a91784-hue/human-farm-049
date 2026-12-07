@@ -38,14 +38,14 @@ function fixture({deferPointer = false} = {}) {
     scene=new THREE.Scene();camera=new THREE.PerspectiveCamera();
     renderer={shadowMap:{needsUpdate:false},info:{reset(){},render:{calls:0,triangles:0}}};
     world={door:testDoor(),group:new THREE.Group(),lights:[],lighting:{fixtures:{}},floorZones:[{minX:-2,maxX:2,minZ:-20,maxZ:6}],floorHeightAt:()=>-.13};
-    facility={group:new THREE.Group(),lightingActive:false,reset(){},setLightingActive(v){this.lightingActive=v;},update(){},revealInstant(){},startReveal(){},ready:true,diagnostics:{}};
+    facility={group:new THREE.Group(),lightingActive:false,revealed:false,reset(){this.revealed=false;},setLightingActive(v){this.lightingActive=v;},update(){},revealInstant(){this.revealed=true;},startReveal(){},ready:true,diagnostics:{}};
     curtain={right:new THREE.Group(),open:false,amount:0,toggle(){this.open=!this.open;},update(){this.amount=this.open?1:0;return false;}};
     phone=new THREE.Group();cameraMotion={reset(){},update(){}};facilityLightPose=[];models.set('test-furniture',{group:new THREE.Group()});
     corridor={group:new THREE.Group(),active:false,controlDoor:testDoor(),tracking:false,anchors:{door048:new THREE.Vector3(-1.06,1,-4.15),cctv:new THREE.Vector3(-.86,2.24,-9.15),controlDoor:new THREE.Vector3(0,1,-15.2)},reset(){this.controlDoor.reset();this.tracking=false;},setActive(v){this.active=v;},setCCTVTracking(v){this.tracking=v;},triggerDoorKnock(){},triggerFlicker(){},update(){this.controlDoor.update();},diagnostics:{}};
     pipeline={render(){}};profiler={active:false,beforeFrame(){},afterFrame(){},summary(){return {};}};
     globalThis.testRuntime={startGame,toTitle,pause,capturePointer,frame,story,corridorStory,setCamera,restoreCorridor,processCorridorEvents,updateZones,
       get snapshot(){return {activeChapter,running,currentScreen,reviewSession,phase:story.phase,chapter2Stage:corridorStory.stage,gameTime,chapter2Time:corridorStory.elapsed,events:[...corridorEventLog],position:camera.position.toArray(),door:world.door.amount,controlDoor:corridor.controlDoor.amount,tracking:corridor.tracking,curtain:curtain.amount,chapter1Paused:story.paused,chapter2Paused:corridorStory.paused};},
-      get zones(){return {lightZone,roomLit:facility.lightingActive,corridorLit:corridor.active,room:world.group.visible,furniture:models.get('test-furniture').group.visible,curtain:curtain.right.visible,phone:phone.visible,facility:facility.group.visible};},
+      get zones(){return {lightZone,roomLit:facility.lightingActive,corridorLit:corridor.active,room:world.group.visible,furniture:models.get('test-furniture').group.visible,curtain:curtain.right.visible,phone:phone.visible,facility:facility.group.visible,facilityRevealed:facility.revealed};},
       crossThreshold(){story.restore('revealed');world.door.setOpen(true);camera.position.set(0,1.47,-1.1);},
       position(z){camera.position.set(0,1.47,z);},review(){reviewSession=true;}
     };
@@ -85,6 +85,9 @@ test('Continue restores Chapter 02 poses, doors and CCTV without replaying finis
     const f=fixture();writeProgress(f.storage,2,checkpoint);const writes=f.writes.length;
     await f.runtime.startGame(true);const s=f.runtime.snapshot;
     assert.equal(s.activeChapter,2);assert.equal(s.position[2],z);assert.equal(s.tracking,tracking);assert.equal(s.controlDoor>0,open);assert.equal(s.door,1);assert.equal(s.currentScreen,null);
+    assert.equal(f.runtime.zones.facilityRevealed,true,'Chapter 02 continuation retains the completed observation-facility reveal');
+    assert.equal(f.runtime.zones.roomLit,false,'Restored facility does not take over the corridor lighting');
+    assert.equal(f.runtime.zones.corridorLit,true);
     assert.equal(f.writes.length,writes,'Loading alone must not overwrite a valid checkpoint');
     assert.equal(s.events.length,0);assert.equal(f.calls.some(c=>c.name==='play'&&c.args[0]==='door-knock'),false);
   }

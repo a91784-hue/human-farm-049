@@ -77,7 +77,8 @@ function resetWorld(){
 function restoreCorridor(cp){
   activeChapter=2;story.finishReview();corridorStory.restore(cp);changeLightZone('corridor');
   world.door.setOpen(true);for(let i=0;i<100;i++)world.door.update(.1);
-  openCurtainInstant();facility.group.visible=false;audio.setAmbientMode('facility');audio.setZone('corridor');
+  openCurtainInstant();facility.revealInstant();facility.setLightingActive(false);corridor.setActive(true);
+  facility.group.visible=false;audio.setAmbientMode('facility');audio.setZone('corridor');
   const positions={'corridor-enter':[.12,1.47,-1.1],'door048-silent':[0,1.47,-4.3],'cctv-seen':[0,1.47,-10.1],'control-open':[0,1.47,-13.3],'chapter02-complete':[0,1.47,-17.2]};
   setCamera(positions[cp]||positions['corridor-enter'],[0,1.47,-20]);
   if(['cctv-seen','control-open','chapter02-complete'].includes(cp))corridor.setCCTVTracking(true);
