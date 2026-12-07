@@ -1,0 +1,1836 @@
+{
+  "schemaVersion": 1,
+  "scope": "Offline source geometry/scene inventory, not rendered FPS or GPU timing",
+  "source": "Actual GLB positions, indices, skins and material identities; texture references removed from in-memory parsing copies to permit headless Node loading. Files on disk unchanged. Studio mergeStaticModel matches host.",
+  "sourceAssets": [
+    {
+      "id": "bed",
+      "file": "single-bed.glb",
+      "merge": {
+        "before": 5,
+        "after": 2,
+        "reduced": 3
+      }
+    },
+    {
+      "id": "desk",
+      "file": "furniture/office-desk.glb",
+      "merge": {
+        "before": 4,
+        "after": 4,
+        "reduced": 0
+      }
+    },
+    {
+      "id": "chair",
+      "file": "furniture/modern_arm_chair_01.glb",
+      "merge": {
+        "before": 2,
+        "after": 2,
+        "reduced": 0
+      }
+    },
+    {
+      "id": "wardrobe",
+      "file": "furniture/wardrobe-saintkastiell-main.glb",
+      "merge": {
+        "before": 5,
+        "after": 5,
+        "reduced": 0
+      }
+    },
+    {
+      "id": "fridge",
+      "file": "furniture/fridge-exterior-nokillnando.glb",
+      "merge": {
+        "before": 9,
+        "after": 5,
+        "reduced": 4
+      }
+    },
+    {
+      "id": "notebook",
+      "file": "furniture/props-binder-notebook.glb",
+      "merge": {
+        "before": 1,
+        "after": 1,
+        "reduced": 0
+      }
+    },
+    {
+      "id": "mug",
+      "file": "furniture/props-mug.glb",
+      "merge": {
+        "before": 3,
+        "after": 3,
+        "reduced": 0
+      }
+    },
+    {
+      "id": "kitchen",
+      "file": "furniture/kitchen-unit.glb",
+      "merge": {
+        "before": 5,
+        "after": 5,
+        "reduced": 0
+      }
+    }
+  ],
+  "interiorGateChecks": [
+    {
+      "position": [
+        -5.05,
+        1.47,
+        -30.4
+      ],
+      "visibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": true
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": true
+        }
+      ],
+      "costs": {
+        "visibleMeshes": 81,
+        "drawCandidates": 81,
+        "triangleUpperBound": 324802,
+        "instances": 898,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transparentDrawCandidates": 2,
+        "uniqueVisibleGeometries": 69,
+        "uniqueVisibleMaterials": 55,
+        "nodes": 138,
+        "matrixAutoUpdateNodes": 17,
+        "matrixWorldAutoUpdateNodes": 35,
+        "largestMeshes": [
+          {
+            "name": "Kitchen_Unit",
+            "triangles": 82432,
+            "sourceTriangles": 82432,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_40_instanced_adult_pigeons",
+            "triangles": 47280,
+            "sourceTriangles": 1182,
+            "instances": 40,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_batch",
+            "triangles": 11872,
+            "sourceTriangles": 11872,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "binder_notebook_closed",
+            "triangles": 9056,
+            "sourceTriangles": 9056,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_instanced",
+            "triangles": 7488,
+            "sourceTriangles": 104,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_instrument_enamel_instanced",
+            "triangles": 6624,
+            "sourceTriangles": 92,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Kitchen_Unit_4",
+            "triangles": 4822,
+            "sourceTriangles": 4822,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Body",
+            "triangles": 4736,
+            "sourceTriangles": 4736,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          }
+        ]
+      }
+    },
+    {
+      "position": [
+        0,
+        1.47,
+        -48
+      ],
+      "visibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": false
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": false
+        }
+      ],
+      "costs": {
+        "visibleMeshes": 45,
+        "drawCandidates": 45,
+        "triangleUpperBound": 94944,
+        "instances": 862,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transparentDrawCandidates": 2,
+        "uniqueVisibleGeometries": 42,
+        "uniqueVisibleMaterials": 19,
+        "nodes": 138,
+        "matrixAutoUpdateNodes": 17,
+        "matrixWorldAutoUpdateNodes": 35,
+        "largestMeshes": [
+          {
+            "name": "farm_40_instanced_adult_pigeons",
+            "triangles": 47280,
+            "sourceTriangles": 1182,
+            "instances": 40,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_batch",
+            "triangles": 11872,
+            "sourceTriangles": 11872,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_instanced",
+            "triangles": 7488,
+            "sourceTriangles": 104,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_instrument_enamel_instanced",
+            "triangles": 6624,
+            "sourceTriangles": 92,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_pipe_oxidation_instanced",
+            "triangles": 4608,
+            "sourceTriangles": 64,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_scanned_concrete_instanced",
+            "triangles": 3456,
+            "sourceTriangles": 48,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_cell_aged_paint_instanced",
+            "triangles": 2592,
+            "sourceTriangles": 36,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_recesses_and_cables_batch",
+            "triangles": 1844,
+            "sourceTriangles": 1844,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_rubber_gaskets_instanced",
+            "triangles": 1728,
+            "sourceTriangles": 24,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_pipe_oxidation_batch",
+            "triangles": 1152,
+            "sourceTriangles": 1152,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_worn_epoxy_instanced",
+            "triangles": 864,
+            "sourceTriangles": 12,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_lower_green_paint_instanced",
+            "triangles": 864,
+            "sourceTriangles": 12,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          }
+        ]
+      }
+    },
+    {
+      "position": [
+        -5.05,
+        1.47,
+        -30.4
+      ],
+      "visibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": true
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": true
+        }
+      ],
+      "costs": {
+        "visibleMeshes": 81,
+        "drawCandidates": 81,
+        "triangleUpperBound": 324802,
+        "instances": 898,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transparentDrawCandidates": 2,
+        "uniqueVisibleGeometries": 69,
+        "uniqueVisibleMaterials": 55,
+        "nodes": 138,
+        "matrixAutoUpdateNodes": 17,
+        "matrixWorldAutoUpdateNodes": 35,
+        "largestMeshes": [
+          {
+            "name": "Kitchen_Unit",
+            "triangles": 82432,
+            "sourceTriangles": 82432,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_40_instanced_adult_pigeons",
+            "triangles": 47280,
+            "sourceTriangles": 1182,
+            "instances": 40,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_batch",
+            "triangles": 11872,
+            "sourceTriangles": 11872,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "binder_notebook_closed",
+            "triangles": 9056,
+            "sourceTriangles": 9056,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_instanced",
+            "triangles": 7488,
+            "sourceTriangles": 104,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_instrument_enamel_instanced",
+            "triangles": 6624,
+            "sourceTriangles": 92,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Kitchen_Unit_4",
+            "triangles": 4822,
+            "sourceTriangles": 4822,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Body",
+            "triangles": 4736,
+            "sourceTriangles": 4736,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          }
+        ]
+      }
+    }
+  ],
+  "diagnostics": {
+    "unitCount": 72,
+    "levels": 3,
+    "authoredTriangles": 47664,
+    "staticDrawCalls": 30,
+    "instancedDrawCalls": 15,
+    "furnitureTriangles": 229858,
+    "furnitureDrawCalls": 36,
+    "actualFurniture": [
+      "bed",
+      "desk",
+      "chair",
+      "wardrobe",
+      "notebook",
+      "mug",
+      "fridge",
+      "kitchen",
+      "bed",
+      "chair",
+      "wardrobe"
+    ],
+    "pigeonCount": 40,
+    "pigeonTriangles": 47280,
+    "pigeonMatrixUploads": 7,
+    "newLights": 0,
+    "sharedLights": 1,
+    "humanProxies": 0,
+    "videoMounts": 2,
+    "humanMediaStatus": "empty review build; valid footage required",
+    "graphicalApproval": false,
+    "layoutMeters": {
+      "width": 31.6,
+      "length": 39.7,
+      "height": 12.4
+    },
+    "hiddenUpdatesSkipped": 60,
+    "darkUnits": 14,
+    "lightingBanks": [
+      0.6,
+      0.46,
+      0.32
+    ],
+    "nearInteriorVisibility": {
+      "unit049": true,
+      "unit050": true
+    },
+    "nearInteriorCullDistances": {
+      "show": 11,
+      "hide": 12
+    },
+    "nearInteriorCullingChecks": 49,
+    "pigeonAssetStatus": "shared actual adult LOD geometry"
+  },
+  "sourcePigeonLodTriangles": 1182,
+  "all": {
+    "visibleMeshes": 81,
+    "drawCandidates": 81,
+    "triangleUpperBound": 324802,
+    "instances": 898,
+    "skinnedMeshes": 0,
+    "skeletons": 0,
+    "bones": 0,
+    "transparentDrawCandidates": 2,
+    "uniqueVisibleGeometries": 69,
+    "uniqueVisibleMaterials": 55,
+    "nodes": 138,
+    "matrixAutoUpdateNodes": 17,
+    "matrixWorldAutoUpdateNodes": 35,
+    "largestMeshes": [
+      {
+        "name": "Kitchen_Unit",
+        "triangles": 82432,
+        "sourceTriangles": 82432,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_40_instanced_adult_pigeons",
+        "triangles": 47280,
+        "sourceTriangles": 1182,
+        "instances": 40,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "batched_Nordli_Fabrics",
+        "triangles": 34823,
+        "sourceTriangles": 34823,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "batched_Nordli_Fabrics",
+        "triangles": 34823,
+        "sourceTriangles": 34823,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_galvanized_steel_batch",
+        "triangles": 11872,
+        "sourceTriangles": 11872,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "binder_notebook_closed",
+        "triangles": 9056,
+        "sourceTriangles": 9056,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_galvanized_steel_instanced",
+        "triangles": 7488,
+        "sourceTriangles": 104,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_instrument_enamel_instanced",
+        "triangles": 6624,
+        "sourceTriangles": 92,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Cube007",
+        "triangles": 5608,
+        "sourceTriangles": 5608,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Cube007",
+        "triangles": 5608,
+        "sourceTriangles": 5608,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Kitchen_Unit_4",
+        "triangles": 4822,
+        "sourceTriangles": 4822,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Body",
+        "triangles": 4736,
+        "sourceTriangles": 4736,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      }
+    ]
+  },
+  "structural": {
+    "visibleMeshes": 26,
+    "drawCandidates": 26,
+    "triangleUpperBound": 46124,
+    "instances": 804,
+    "skinnedMeshes": 0,
+    "skeletons": 0,
+    "bones": 0,
+    "transparentDrawCandidates": 1,
+    "uniqueVisibleGeometries": 23,
+    "uniqueVisibleMaterials": 17,
+    "nodes": 27,
+    "matrixAutoUpdateNodes": 0,
+    "matrixWorldAutoUpdateNodes": 0,
+    "largestMeshes": [
+      {
+        "name": "farm_galvanized_steel_batch",
+        "triangles": 11872,
+        "sourceTriangles": 11872,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_galvanized_steel_instanced",
+        "triangles": 7488,
+        "sourceTriangles": 104,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_instrument_enamel_instanced",
+        "triangles": 6624,
+        "sourceTriangles": 92,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_pipe_oxidation_instanced",
+        "triangles": 4608,
+        "sourceTriangles": 64,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_scanned_concrete_instanced",
+        "triangles": 3456,
+        "sourceTriangles": 48,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_cell_aged_paint_instanced",
+        "triangles": 2592,
+        "sourceTriangles": 36,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_recesses_and_cables_batch",
+        "triangles": 1844,
+        "sourceTriangles": 1844,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_rubber_gaskets_instanced",
+        "triangles": 1728,
+        "sourceTriangles": 24,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_pipe_oxidation_batch",
+        "triangles": 1152,
+        "sourceTriangles": 1152,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_worn_epoxy_instanced",
+        "triangles": 864,
+        "sourceTriangles": 12,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_lower_green_paint_instanced",
+        "triangles": 864,
+        "sourceTriangles": 12,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "farm_recesses_and_cables_instanced",
+        "triangles": 864,
+        "sourceTriangles": 12,
+        "instances": 72,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      }
+    ]
+  },
+  "interiors": {
+    "visibleMeshes": 36,
+    "drawCandidates": 36,
+    "triangleUpperBound": 229858,
+    "instances": 36,
+    "skinnedMeshes": 0,
+    "skeletons": 0,
+    "bones": 0,
+    "transparentDrawCandidates": 0,
+    "uniqueVisibleGeometries": 27,
+    "uniqueVisibleMaterials": 36,
+    "nodes": 74,
+    "matrixAutoUpdateNodes": 0,
+    "matrixWorldAutoUpdateNodes": 0,
+    "largestMeshes": [
+      {
+        "name": "Kitchen_Unit",
+        "triangles": 82432,
+        "sourceTriangles": 82432,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "batched_Nordli_Fabrics",
+        "triangles": 34823,
+        "sourceTriangles": 34823,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "batched_Nordli_Fabrics",
+        "triangles": 34823,
+        "sourceTriangles": 34823,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "binder_notebook_closed",
+        "triangles": 9056,
+        "sourceTriangles": 9056,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Cube007",
+        "triangles": 5608,
+        "sourceTriangles": 5608,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Cube007",
+        "triangles": 5608,
+        "sourceTriangles": 5608,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Kitchen_Unit_4",
+        "triangles": 4822,
+        "sourceTriangles": 4822,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Body",
+        "triangles": 4736,
+        "sourceTriangles": 4736,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "Inside",
+        "triangles": 4096,
+        "sourceTriangles": 4096,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "office-desk_4",
+        "triangles": 3766,
+        "sourceTriangles": 3766,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "office-desk_1",
+        "triangles": 3424,
+        "sourceTriangles": 3424,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      },
+      {
+        "name": "SingleBed_Frame_Low_Nordli_Frame_0",
+        "triangles": 3342,
+        "sourceTriangles": 3342,
+        "instances": 1,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      }
+    ]
+  },
+  "birds": {
+    "visibleMeshes": 1,
+    "drawCandidates": 1,
+    "triangleUpperBound": 47280,
+    "instances": 40,
+    "skinnedMeshes": 0,
+    "skeletons": 0,
+    "bones": 0,
+    "transparentDrawCandidates": 0,
+    "uniqueVisibleGeometries": 1,
+    "uniqueVisibleMaterials": 1,
+    "nodes": 2,
+    "matrixAutoUpdateNodes": 0,
+    "matrixWorldAutoUpdateNodes": 0,
+    "largestMeshes": [
+      {
+        "name": "farm_40_instanced_adult_pigeons",
+        "triangles": 47280,
+        "sourceTriangles": 1182,
+        "instances": 40,
+        "drawCandidates": 1,
+        "skinned": false,
+        "transparent": false
+      }
+    ]
+  },
+  "views": [
+    {
+      "name": "reveal",
+      "position": [
+        0,
+        1.47,
+        -26.2
+      ],
+      "target": [
+        0,
+        3,
+        -46
+      ],
+      "visibleMeshes": 47,
+      "drawCandidates": 47,
+      "triangleUpperBound": 143205,
+      "instances": 864,
+      "skinnedMeshes": 0,
+      "skeletons": 0,
+      "bones": 0,
+      "transparentDrawCandidates": 2,
+      "uniqueVisibleGeometries": 44,
+      "uniqueVisibleMaterials": 24,
+      "nodes": 138,
+      "matrixAutoUpdateNodes": 17,
+      "matrixWorldAutoUpdateNodes": 35,
+      "largestMeshes": [
+        {
+          "name": "farm_40_instanced_adult_pigeons",
+          "triangles": 47280,
+          "sourceTriangles": 1182,
+          "instances": 40,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "batched_Nordli_Fabrics",
+          "triangles": 34823,
+          "sourceTriangles": 34823,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_batch",
+          "triangles": 11872,
+          "sourceTriangles": 11872,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_instanced",
+          "triangles": 7488,
+          "sourceTriangles": 104,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_instrument_enamel_instanced",
+          "triangles": 6624,
+          "sourceTriangles": 92,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "Cube007",
+          "triangles": 5608,
+          "sourceTriangles": 5608,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_instanced",
+          "triangles": 4608,
+          "sourceTriangles": 64,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_scanned_concrete_instanced",
+          "triangles": 3456,
+          "sourceTriangles": 48,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "SingleBed_Frame_Low_Nordli_Frame_0",
+          "triangles": 3342,
+          "sourceTriangles": 3342,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "Cube007_1",
+          "triangles": 3308,
+          "sourceTriangles": 3308,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_cell_aged_paint_instanced",
+          "triangles": 2592,
+          "sourceTriangles": 36,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_recesses_and_cables_batch",
+          "triangles": 1844,
+          "sourceTriangles": 1844,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        }
+      ],
+      "interiorVisibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": true
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": true
+        }
+      ],
+      "withoutDistanceGate": null
+    },
+    {
+      "name": "049 window",
+      "position": [
+        -5.05,
+        1.47,
+        -30.4
+      ],
+      "target": [
+        -10,
+        1.2,
+        -30.4
+      ],
+      "visibleMeshes": 56,
+      "drawCandidates": 56,
+      "triangleUpperBound": 313782,
+      "instances": 840,
+      "skinnedMeshes": 0,
+      "skeletons": 0,
+      "bones": 0,
+      "transparentDrawCandidates": 1,
+      "uniqueVisibleGeometries": 47,
+      "uniqueVisibleMaterials": 50,
+      "nodes": 138,
+      "matrixAutoUpdateNodes": 17,
+      "matrixWorldAutoUpdateNodes": 35,
+      "largestMeshes": [
+        {
+          "name": "Kitchen_Unit",
+          "triangles": 82432,
+          "sourceTriangles": 82432,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_40_instanced_adult_pigeons",
+          "triangles": 47280,
+          "sourceTriangles": 1182,
+          "instances": 40,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "batched_Nordli_Fabrics",
+          "triangles": 34823,
+          "sourceTriangles": 34823,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "batched_Nordli_Fabrics",
+          "triangles": 34823,
+          "sourceTriangles": 34823,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_batch",
+          "triangles": 11872,
+          "sourceTriangles": 11872,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "binder_notebook_closed",
+          "triangles": 9056,
+          "sourceTriangles": 9056,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_instanced",
+          "triangles": 7488,
+          "sourceTriangles": 104,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_instrument_enamel_instanced",
+          "triangles": 6624,
+          "sourceTriangles": 92,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "Cube007",
+          "triangles": 5608,
+          "sourceTriangles": 5608,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "Kitchen_Unit_4",
+          "triangles": 4822,
+          "sourceTriangles": 4822,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "Body",
+          "triangles": 4736,
+          "sourceTriangles": 4736,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_instanced",
+          "triangles": 4608,
+          "sourceTriangles": 64,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        }
+      ],
+      "interiorVisibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": true
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": true
+        }
+      ],
+      "withoutDistanceGate": null
+    },
+    {
+      "name": "lever",
+      "position": [
+        0.1,
+        1.47,
+        -44.6
+      ],
+      "target": [
+        0.67,
+        1.06,
+        -44.8
+      ],
+      "visibleMeshes": 29,
+      "drawCandidates": 29,
+      "triangleUpperBound": 93888,
+      "instances": 846,
+      "skinnedMeshes": 0,
+      "skeletons": 0,
+      "bones": 0,
+      "transparentDrawCandidates": 1,
+      "uniqueVisibleGeometries": 26,
+      "uniqueVisibleMaterials": 17,
+      "nodes": 138,
+      "matrixAutoUpdateNodes": 17,
+      "matrixWorldAutoUpdateNodes": 35,
+      "largestMeshes": [
+        {
+          "name": "farm_40_instanced_adult_pigeons",
+          "triangles": 47280,
+          "sourceTriangles": 1182,
+          "instances": 40,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_batch",
+          "triangles": 11872,
+          "sourceTriangles": 11872,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_instanced",
+          "triangles": 7488,
+          "sourceTriangles": 104,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_instrument_enamel_instanced",
+          "triangles": 6624,
+          "sourceTriangles": 92,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_instanced",
+          "triangles": 4608,
+          "sourceTriangles": 64,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_scanned_concrete_instanced",
+          "triangles": 3456,
+          "sourceTriangles": 48,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_cell_aged_paint_instanced",
+          "triangles": 2592,
+          "sourceTriangles": 36,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_recesses_and_cables_batch",
+          "triangles": 1844,
+          "sourceTriangles": 1844,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_rubber_gaskets_instanced",
+          "triangles": 1728,
+          "sourceTriangles": 24,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_batch",
+          "triangles": 1152,
+          "sourceTriangles": 1152,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_worn_epoxy_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_lower_green_paint_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        }
+      ],
+      "interiorVisibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": false
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": false
+        }
+      ],
+      "withoutDistanceGate": null
+    },
+    {
+      "name": "escape",
+      "position": [
+        10.8,
+        1.47,
+        -49
+      ],
+      "target": [
+        15,
+        2,
+        -49
+      ],
+      "visibleMeshes": 21,
+      "drawCandidates": 21,
+      "triangleUpperBound": 93008,
+      "instances": 816,
+      "skinnedMeshes": 0,
+      "skeletons": 0,
+      "bones": 0,
+      "transparentDrawCandidates": 1,
+      "uniqueVisibleGeometries": 20,
+      "uniqueVisibleMaterials": 14,
+      "nodes": 138,
+      "matrixAutoUpdateNodes": 17,
+      "matrixWorldAutoUpdateNodes": 35,
+      "largestMeshes": [
+        {
+          "name": "farm_40_instanced_adult_pigeons",
+          "triangles": 47280,
+          "sourceTriangles": 1182,
+          "instances": 40,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_batch",
+          "triangles": 11872,
+          "sourceTriangles": 11872,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_instanced",
+          "triangles": 7488,
+          "sourceTriangles": 104,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_instrument_enamel_instanced",
+          "triangles": 6624,
+          "sourceTriangles": 92,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_instanced",
+          "triangles": 4608,
+          "sourceTriangles": 64,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_scanned_concrete_instanced",
+          "triangles": 3456,
+          "sourceTriangles": 48,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_cell_aged_paint_instanced",
+          "triangles": 2592,
+          "sourceTriangles": 36,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_recesses_and_cables_batch",
+          "triangles": 1844,
+          "sourceTriangles": 1844,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_rubber_gaskets_instanced",
+          "triangles": 1728,
+          "sourceTriangles": 24,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_batch",
+          "triangles": 1152,
+          "sourceTriangles": 1152,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_worn_epoxy_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_lower_green_paint_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        }
+      ],
+      "interiorVisibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": false
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": false
+        }
+      ],
+      "withoutDistanceGate": null
+    },
+    {
+      "name": "far look-back",
+      "position": [
+        0,
+        1.47,
+        -47
+      ],
+      "target": [
+        -6.16,
+        1.4,
+        -32
+      ],
+      "visibleMeshes": 42,
+      "drawCandidates": 42,
+      "triangleUpperBound": 94512,
+      "instances": 859,
+      "skinnedMeshes": 0,
+      "skeletons": 0,
+      "bones": 0,
+      "transparentDrawCandidates": 2,
+      "uniqueVisibleGeometries": 39,
+      "uniqueVisibleMaterials": 19,
+      "nodes": 138,
+      "matrixAutoUpdateNodes": 17,
+      "matrixWorldAutoUpdateNodes": 35,
+      "largestMeshes": [
+        {
+          "name": "farm_40_instanced_adult_pigeons",
+          "triangles": 47280,
+          "sourceTriangles": 1182,
+          "instances": 40,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_batch",
+          "triangles": 11872,
+          "sourceTriangles": 11872,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_galvanized_steel_instanced",
+          "triangles": 7488,
+          "sourceTriangles": 104,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_instrument_enamel_instanced",
+          "triangles": 6624,
+          "sourceTriangles": 92,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_instanced",
+          "triangles": 4608,
+          "sourceTriangles": 64,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_scanned_concrete_instanced",
+          "triangles": 3456,
+          "sourceTriangles": 48,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_cell_aged_paint_instanced",
+          "triangles": 2592,
+          "sourceTriangles": 36,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_recesses_and_cables_batch",
+          "triangles": 1844,
+          "sourceTriangles": 1844,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_rubber_gaskets_instanced",
+          "triangles": 1728,
+          "sourceTriangles": 24,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_pipe_oxidation_batch",
+          "triangles": 1152,
+          "sourceTriangles": 1152,
+          "instances": 1,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_worn_epoxy_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        },
+        {
+          "name": "farm_lower_green_paint_instanced",
+          "triangles": 864,
+          "sourceTriangles": 12,
+          "instances": 72,
+          "drawCandidates": 1,
+          "skinned": false,
+          "transparent": false
+        }
+      ],
+      "interiorVisibility": [
+        {
+          "name": "recognized_unit_049",
+          "visible": false
+        },
+        {
+          "name": "conditioning_unit_050",
+          "visible": false
+        }
+      ],
+      "withoutDistanceGate": {
+        "visibleMeshes": 78,
+        "drawCandidates": 78,
+        "triangleUpperBound": 324370,
+        "instances": 895,
+        "skinnedMeshes": 0,
+        "skeletons": 0,
+        "bones": 0,
+        "transparentDrawCandidates": 2,
+        "uniqueVisibleGeometries": 66,
+        "uniqueVisibleMaterials": 55,
+        "nodes": 138,
+        "matrixAutoUpdateNodes": 17,
+        "matrixWorldAutoUpdateNodes": 35,
+        "largestMeshes": [
+          {
+            "name": "Kitchen_Unit",
+            "triangles": 82432,
+            "sourceTriangles": 82432,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_40_instanced_adult_pigeons",
+            "triangles": 47280,
+            "sourceTriangles": 1182,
+            "instances": 40,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "batched_Nordli_Fabrics",
+            "triangles": 34823,
+            "sourceTriangles": 34823,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_batch",
+            "triangles": 11872,
+            "sourceTriangles": 11872,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "binder_notebook_closed",
+            "triangles": 9056,
+            "sourceTriangles": 9056,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_galvanized_steel_instanced",
+            "triangles": 7488,
+            "sourceTriangles": 104,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "farm_instrument_enamel_instanced",
+            "triangles": 6624,
+            "sourceTriangles": 92,
+            "instances": 72,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Cube007",
+            "triangles": 5608,
+            "sourceTriangles": 5608,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Kitchen_Unit_4",
+            "triangles": 4822,
+            "sourceTriangles": 4822,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          },
+          {
+            "name": "Body",
+            "triangles": 4736,
+            "sourceTriangles": 4736,
+            "instances": 1,
+            "drawCandidates": 1,
+            "skinned": false,
+            "transparent": false
+          }
+        ]
+      }
+    }
+  ],
+  "updateChecks": {
+    "matrixUploadsAt4Seconds": 7,
+    "matrixUploadsAt8Seconds": 7,
+    "settledUploadsStopped": true,
+    "hiddenInstanceVersionBefore": 8,
+    "hiddenInstanceVersionAfter": 8,
+    "hiddenUpdatesStopped": true
+  },
+  "limitations": [
+    "Draw candidates and triangle upper bounds apply material batching/instancing and optional object frustum tests; they are not actual renderer.info draw calls and do not model occlusion.",
+    "No browser, WebGL, texture decode, postprocessing, render-target memory or RTX4060 measurement is involved.",
+    "Geometry inventory includes all supplied farm furniture and actual distant pigeon LOD. Invisible media mounts are excluded."
+  ]
+}
