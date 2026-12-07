@@ -14,11 +14,11 @@ const $=id=>document.getElementById(id),params=new URLSearchParams(location.sear
 const dev=params.get('dev')==='1',review=params.get('review')==='facility';
 let storage;try{storage=window.localStorage;}catch{storage={getItem:()=>null,setItem:()=>{throw Error('Storage unavailable');}};}
 const prefs=readSettings(storage),story=createChapterState(),audio=createChapterAudio({volume:prefs.volume});
-const diagnostic={build:'v3-chapter01-review-01',errors:[],warnings:[],assets:[],qualityStatus:'awaiting user review',observerVoice:'recording required',stage:'loading'};
+const diagnostic={build:'v3-chapter01-review-03',errors:[],warnings:[],assets:[],qualityStatus:'awaiting user review',observerVoice:'recording required',stage:'loading'};
 const keys=new Set(),models=new Map(),colliders=[],forward=new THREE.Vector3();
 const screens=['title-screen','pause-screen','settings-screen','credits-screen','confirm-screen','phone-screen','end-screen','pointer-screen'];
 let scene,camera,renderer,pipeline,world,facility,curtain,phone,phoneScreen,phoneGlow;
-let currentScreen='loading',returnScreen='title-screen',running=false,ready=false,stopped=false;
+let currentScreen='loading',returnScreen='title-screen',running=false,ready=false,stopped=false,reviewSession=false;
 let yaw=Math.PI,pitch=-.12,last=0,gameTime=0,stepDistance=0,captionUntil=0,hintUntil=0,interactable=null;
 let drag=false,ignoreLockLoss=false,runToken=0,lastPerf=0,frames=[],lastFrameMs=0,dirty=true;
 const phonePosition=new THREE.Vector3(-1.04,.818,4.13),windowPosition=new THREE.Vector3(0,1.4,5.6),doorPosition=new THREE.Vector3(.13,1,0);
@@ -43,12 +43,12 @@ function canStand(x,z){
   if(!Number.isFinite(x)||!Number.isFinite(z)||!world.floorZones.some(b=>x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ))return false;
   const radius=.22;return !colliders.some(b=>{if(b.disabled)return false;const cx=Math.max(b.minX,Math.min(x,b.maxX)),cz=Math.max(b.minZ,Math.min(z,b.maxZ));return(x-cx)**2+(z-cz)**2<radius**2;});
 }
-function checkpoint(name){if(!writeSave(storage,name))diagnostic.warnings.push('Save unavailable');$('continue-game').disabled=!readSave(storage);}
+function checkpoint(name){if(reviewSession)return;if(!writeSave(storage,name))diagnostic.warnings.push('Save unavailable');$('continue-game').disabled=!readSave(storage);}
 function resetCurtain(){if(curtain.open)curtain.toggle();for(let i=0;i<100;i++)curtain.update(.1);}
 function openCurtainInstant(){if(!curtain.open)curtain.toggle();for(let i=0;i<100;i++)curtain.update(.1);}
 
 async function startGame(resume=false){
-  const token=++runToken;running=false;audio.reset();
+  const token=++runToken;running=false;reviewSession=false;audio.reset();
   audio.setVolume(prefs.volume);audio.setZone('room');audio.setAmbientMode('normal');world.door.reset();world.setCorridorLit(false);facility.reset();facility.group.visible=false;resetCurtain();
   gameTime=0;stepDistance=0;captionUntil=0;keys.clear();$('caption').textContent='';$('chapter-card').hidden=true;
   $('blackout').style.opacity=resume?'0':'1';
@@ -66,7 +66,7 @@ async function startGame(resume=false){
   if(!resume&&!currentScreen)audio.play('breath',[1.04,1,4.8]);
 }
 function toTitle(){
-  ++runToken;running=false;story.setPaused(true);audio.reset();audio.setPaused(true);world.door.reset();world.setCorridorLit(false);facility.reset();facility.group.visible=false;resetCurtain();
+  ++runToken;running=false;reviewSession=false;story.setPaused(true);audio.reset();audio.setPaused(true);world.door.reset();world.setCorridorLit(false);facility.reset();facility.group.visible=false;resetCurtain();
   $('blackout').style.opacity='0';$('chapter-card').hidden=true;$('caption').textContent='';
   setCamera([-.03,1.55,1.85],[.65,.9,4.65]);setScreen('title-screen');$('continue-game').disabled=!readSave(storage);applyLighting();diagnostic.stage='title';
 }
@@ -203,7 +203,7 @@ function frame(time){
 }
 function fatal(error){stopped=true;audio.setPaused(true);audio.cancelSpeech();diagnostic.errors.push(String(error?.stack||error));diagnostic.stage='failed';$('loading').hidden=true;$('fatal').hidden=false;$('fatal-message').textContent=error.message||String(error);$('fatal-retry').onclick=()=>location.reload();releasePointer();console.error(error);}
 function reviewFacility(){
-  ++runToken;audio.reset();running=true;story.restore('window');resetCurtain();facility.reset();facility.group.visible=true;setCamera([0,1.6,5.12],[0,3.5,16]);$('blackout').style.opacity='0';$('chapter-card').hidden=true;$('dev-drag').checked=true;setScreen(null);story.openCurtain();curtain.toggle();facility.startReveal();audio.setAmbientMode('silent');
+  ++runToken;reviewSession=true;audio.reset();running=true;story.restore('window');resetCurtain();facility.reset();facility.group.visible=true;setCamera([0,1.6,5.12],[0,3.5,16]);$('blackout').style.opacity='0';$('chapter-card').hidden=true;$('dev-drag').checked=true;setScreen(null);story.openCurtain();curtain.toggle();facility.startReveal();audio.setAmbientMode('silent');
 }
 function controls(){
   $('new-game').onclick=()=>readSave(storage)?setScreen('confirm-screen'):startGame();$('confirm-new').onclick=()=>startGame();$('cancel-new').onclick=()=>setScreen('title-screen');
@@ -224,7 +224,7 @@ function controls(){
     if(dev&&e.code==='F3'){e.preventDefault();$('dev-panel').hidden=!$('dev-panel').hidden;}
   });
   document.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();if(running&&!currentScreen)pause();});document.addEventListener('visibilitychange',()=>{last=0;if(document.hidden&&running)pause();});window.addEventListener('resize',resize);
-  if(dev){$('dev-panel').hidden=false;$('dev-banner').hidden=false;$('dev-window').onclick=()=>{setCamera([0,1.6,5.12],[0,3.5,16]);};$('dev-start-reveal').onclick=reviewFacility;$('dev-corridor').onclick=()=>{story.finishReview();world.door.setOpen(true);world.setCorridorLit(true);setCamera([.12,1.47,.7],[0,1.5,-8]);running=true;$('blackout').style.opacity='0';setScreen(null);};}
+  if(dev){$('dev-panel').hidden=false;$('dev-banner').hidden=false;$('dev-window').onclick=()=>{setCamera([0,1.6,5.12],[0,3.5,16]);};$('dev-start-reveal').onclick=reviewFacility;$('dev-corridor').onclick=()=>{reviewSession=true;story.finishReview();world.door.setOpen(true);world.setCorridorLit(true);setCamera([.12,1.47,.7],[0,1.5,-8]);running=true;$('blackout').style.opacity='0';setScreen(null);};}
 }
 async function boot(){try{
   renderer=new THREE.WebGLRenderer({canvas:$('canvas'),antialias:false,powerPreference:'high-performance'});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.info.autoReset=false;
