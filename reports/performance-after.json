@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "label": "CHAPTER 01–02 V3.2 measured browser validation",
+  "recordedDate": "2026-12-07",
+  "source": "Exact statistics transcribed from the visible DOM profiler reports during integrated browser testing.",
+  "hardware": { "renderer": "Intel UHD A788 D3D11", "targetRenderer": "NVIDIA RTX 4060", "targetHardwareMatched": false, "targetCertified": false },
+  "viewport": { "width": 1920, "height": 1080, "pixelRatio": 1, "quality": "high", "adaptiveResolution": false },
+  "method": "Fixed camera; real requestAnimationFrame intervals and asynchronous WebGL GPU elapsed queries. Comparison stages change one setting from the optimized default. Scene animations continue; player movement and story progression are frozen. GPU times exclude browser composition/presentation. CPU submission is JS update/render submission, not total browser CPU time.",
+  "facilityComparison": {
+    "cameraPosition": [0, 1.59943, 5.12], "cameraFov": 62,
+    "warmupSecondsPerStage": 3, "measurementSecondsPerStage": 8,
+    "defaultSettings": { "ao": false, "shadows": true, "post": true, "film": true, "fxaa": true },
+    "results": [
+      {
+        "stage": "default", "fps": 29.42564,
+        "frameMs": { "mean": 33.98397, "p95": 37.5, "samples": 237 },
+        "gpuMs": { "mean": 24.09705, "samples": 233 },
+        "passGpuMeanMs": { "scene": 20.58996, "toneMappingAndFilm": 1.56170, "edgeAntialias": 1.94539 },
+        "cpuSubmissionMs": { "mean": 1.35063 }, "drawCalls": 40, "submittedTriangles": 568588
+      },
+      {
+        "stage": "AO enabled", "fps": 25.06732,
+        "frameMs": { "mean": 39.89257, "p95": 54.2, "samples": 202 },
+        "gpuMs": { "mean": 29.95896 }, "passGpuMeanMs": { "ambientOcclusion": 6.30029 },
+        "drawCalls": 66, "submittedTriangles": 696806
+      },
+      { "stage": "shadows off", "fps": 29.98482, "frameMs": { "mean": 33.35021, "p95": 37.6 }, "gpuMs": { "mean": 23.67965 } },
+      { "stage": "post off", "fps": 32.22355, "frameMs": { "mean": 31.0332, "p95": 37.5 }, "gpuMs": { "mean": 20.84913 } },
+      { "stage": "film off", "fps": 28.97433, "frameMs": { "mean": 34.5133, "p95": 41.7 }, "gpuMs": { "mean": 24.21198 }, "passGpuMeanMs": { "toneMappingAndFilm": 1.66823 } }
+    ]
+  },
+  "baselineLightIsolation": {
+    "label": "v31-lights-isolated", "cameraPosition": [0, 1.6, 5.12], "cameraFov": 62,
+    "warmupSeconds": 3, "measurementSeconds": 12,
+    "change": "Preserved V3.1 geometry and postprocessing; light pool reduced to one RectAreaLight and two SpotLights, with only the desk SpotLight retaining shadows. Original light visibility and shadow flags restored after capture.",
+    "fps": 20.415107, "frameMs": { "mean": 48.98333, "p95": 83.3, "samples": 246 },
+    "gpuMs": { "mean": 33.293823 },
+    "passGpuMeanMs": { "scene": 21.691007, "ambientOcclusion": 8.76978, "toneMapping": 1.06972, "edgeAntialias": 1.76331 },
+    "cpuSubmissionMs": { "mean": 3.06504 }, "drawCalls": 77, "submittedTriangles": 1256652
+  },
+  "otherScenes": [
+    {
+      "scene": "CHAPTER 01 studio, curtains closed", "cameraFov": 58,
+      "warmupSeconds": 3, "measurementSeconds": 12,
+      "fps": 29.80292, "frameMs": { "mean": 33.55376, "p95": 37.6, "samples": 359 },
+      "gpuMs": { "mean": 23.86681 }, "cpuSubmissionMs": { "mean": 1.21476 },
+      "drawCalls": 41, "submittedTriangles": 245775
+    },
+    {
+      "scene": "CHAPTER 02 corridor", "cameraPosition": [0.07, 1.47, -9.63], "cameraFov": 58,
+      "warmupSeconds": 3, "measurementSeconds": 12,
+      "fps": 36.84678, "frameMs": { "mean": 27.13941, "p95": 33.4, "samples": 444 },
+      "gpuMs": { "mean": 17.28668 }, "cpuSubmissionMs": { "mean": 0.71464 },
+      "drawCalls": 19, "submittedTriangles": 17066
+    }
+  ],
+  "findings": [
+    "The same 1080p facility view improves from 12.528 to 29.42564 FPS, about 2.35 times the baseline. Mean GPU time falls from 68.59 to 24.09705 ms.",
+    "The light-pool isolation preserves 77 draw calls and 1256652 submitted triangles yet lowers scene GPU time from 56.09 to 21.691007 ms. This supports lighting/shadow shader cost as a major bottleneck, rather than attributing all lag to pigeon count. It does not isolate each light type or shadow flag individually.",
+    "The optimized view submits 40 draw calls and 568588 triangles. Source pigeon geometry is reduced through distance LOD and instancing; only one near pigeon retains a skeleton, and settled distant crowd matrices stop uploading.",
+    "Enabling optional AO costs approximately 6.30 ms in its measured GPU pass and lowers FPS from 29.43 to 25.07 on this Intel GPU; default AO remains off.",
+    "Film treatment shares the existing output pass. Film-off was slightly slower in this capture; no measurable film penalty was resolved beyond run variation. This is not proof of zero shader cost."
+  ],
+  "functionalValidation": {
+    "chapter01": ["New game and wake sequence", "E phone interaction and failed call", "E curtain opening and observer caption", "Walk and turn toward entry, E open door, cross into CHAPTER 02", "Actual saved continuation at corridor entry"],
+    "chapter02": ["Walk through numbered 048 and 047 rooms", "048 help event changes to pigeon coo on approach", "CCTV tracking", "Control-room door opens", "Physical control-room entry, fade and chapter ending"],
+    "chapter02ObservedActiveSeconds": 73,
+    "timingNote": "One developer walkthrough including observation pauses. Approximately two minutes remains a design goal, not a measured fixed duration.",
+    "ordinaryView": { "developerUIHidden": true, "continueEnabledWithSave": true, "observedJavaScriptErrors": 0 },
+    "voice": "Observer and help clips are temporary Microsoft Heami system synthesis, not human recordings."
+  },
+  "limitations": [
+    "RTX 4060 hardware was not available in this browser capture. The requested RTX 4060 1080p 60 FPS target remains unverified; the measured Intel GPU does not achieve 60 FPS.",
+    "These are finite fixed-view captures, not a guarantee for every camera position or device. Browser presentation cadence can differ from GPU elapsed time.",
+    "Missing stage counters or percentiles were not estimated. Pass means can use different completed-query sample counts.",
+    "A desktop RTX 4060 capture at 1920x1080, DPR1 and the same fixed camera is required for target certification."
+  ]
+}

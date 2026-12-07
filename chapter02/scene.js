@@ -247,7 +247,7 @@ export function createChapter02(scene, {materials = {}, models = new Map(), shar
   diagnostics.lighting='One unshadowed elongated area approximation plus emissive fixture geometry; no per-fixture lights';
   function lighting(multiplier=1){corridorLight.intensity=active?1.8*(.82+.18*multiplier):0;diffuserMats[0].emissiveIntensity=active?2.2:0;diffuserMats[1].emissiveIntensity=active?1.4*multiplier:0;diffuserMats[2].emissiveIntensity=active?.4:0;}
   function setActive(value){active=typeof value==='number'?value>.01:!!value;group.visible=active;if(active){corridorLight.width=1;corridorLight.height=17.5;corridorLight.position.set(0,2.40,-10);corridorLight.rotation.set(-Math.PI/2,0,0);corridorLight.color.set('#c0d0c5');corridorLight.updateMatrix();}lighting();}
-  function reset(){time=0;flickerAt=knockAt=-100;trackCCTV=false;controlDoor.reset();cameraRig.rotation.set(.23,0,0);door048Group.position.set(0,0,0);setActive(false);}
+  function reset(){time=0;flickerAt=knockAt=-100;trackCCTV=false;controlDoor.reset();controlRoom.visible=false;cameraRig.rotation.set(.23,0,0);door048Group.position.set(0,0,0);setActive(false);}
   function update(dt,camera){
     if(!active)return false;const step=Math.max(0,Math.min(dt,.1));time+=step;const moving=controlDoor.update(step);controlRoom.visible=controlDoor.amount>.04||camera?.position.z<-15.2;
     const flicker=time-flickerAt;let pulse=1;if(flicker>=0&&flicker<1.3){pulse=((flicker>.03&&flicker<.10)||(flicker>.24&&flicker<.29)||(flicker>.43&&flicker<.62)||(flicker>.91&&flicker<1.02))?.025:1;}

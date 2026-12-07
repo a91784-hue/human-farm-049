@@ -6,7 +6,7 @@ import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../sh
 import { createHorrorCameraMotion } from '../shared/camera.js';
 import { createSceneProfiler } from '../shared/performance.js';
 import { readProgress,writeProgress } from '../shared/progress.js';
-import { createChapter02 } from '../chapter02/scene.js';
+import { createChapter02 } from '../chapter02/scene.js?v=20261207.33';
 import { createCorridorState } from '../chapter02/state.js';
 import { createCurtainController } from '../src/room-module-5.js';
 import { mergeStaticModel } from '../src/room-module-21.js';
@@ -84,11 +84,14 @@ function restoreCorridor(cp){
   if(['control-open','chapter02-complete'].includes(cp)){corridor.controlDoor.setOpen(true);for(let i=0;i<100;i++)corridor.controlDoor.update(.1);}
 }
 function updateZones(){
-  const inCorridor=camera.position.z<.5;
+  const inCorridor=camera.position.z<-.18;
+  camera.getWorldDirection(forward);
   changeLightZone(inCorridor?'corridor':'room');
   corridor.group.visible=world.door.amount>.01||inCorridor;
-  facility.group.visible=!inCorridor&&curtain.amount>.005;
-  const visible=camera.position.z>-2.2;
+  // Looking back through the open doorway must retain the real room and its
+  // window depth. Cull only while the entrance lies behind the player's view.
+  const visible=camera.position.z>-2.2||(world.door.amount>.01&&forward.z>-.25);
+  facility.group.visible=curtain.amount>.005&&(!inCorridor||(visible&&forward.z>0));
   if(visible!==roomVisible){roomVisible=visible;world.group.visible=visible;for(const {group} of models.values())group.visible=visible;curtain.right.visible=visible;phone.visible=visible;}
 }
 

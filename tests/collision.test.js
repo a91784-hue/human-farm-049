@@ -5,7 +5,8 @@ import {register} from 'node:module';
 
 register('../tools/node-import-map.mjs', import.meta.url);
 const THREE = await import('room-module-2');
-const {buildArchitecture} = await import('../chapter01/architecture.js');
+const {buildArchitecture} = await import('../chapter02/architecture.js');
+const {createChapter02} = await import('../chapter02/scene.js');
 const manifest = JSON.parse(readFileSync(new URL('../chapter01/models.json', import.meta.url), 'utf8'));
 const gameSource = readFileSync(new URL('../chapter01/game.js', import.meta.url), 'utf8');
 
@@ -19,8 +20,10 @@ const bindPredicate = new Function('world', 'colliders', gameSource.slice(predic
 function fixture() {
   const scene = new THREE.Scene();
   const world = buildArchitecture(scene);
-  const colliders = [...world.colliders, ...manifest.flatMap(item => (item.colliders || [item.collider]).filter(Boolean))];
-  return {scene, world, colliders, canStand: bindPredicate(world, colliders)};
+  const corridor = createChapter02(scene);
+  world.floorZones.push(...corridor.floorZones);
+  const colliders = [...world.colliders, ...corridor.colliders, ...manifest.flatMap(item => (item.colliders || [item.collider]).filter(Boolean))];
+  return {scene, world, corridor, colliders, canStand: bindPredicate(world, colliders)};
 }
 
 // A 40 mm orthogonal flood fill matches the largest displacement substep of the
@@ -92,9 +95,32 @@ test('Reset and early opening retain a closed doorway; outside walls remain impa
   assert.equal(world.door.blocker.disabled, false);
   assert.equal(world.door.leafBlocker.disabled, true);
   assert.equal(canStand(0.12, -0.12), false);
-  for (const point of [[-1.8, 3], [1.8, 3], [0, 5.8], [1.8, -4], [-1.8, -4], [0, -15]]) {
+  for (const point of [[-1.8, 3], [1.8, 3], [0, 5.8], [1.8, -4], [-1.8, -4], [0, -20.5]]) {
     assert.equal(canStand(...point), false, `Solid outer boundary ${point}`);
   }
   assert.equal(canStand(NaN, 2), false);
   assert.equal(canStand(0, Infinity), false);
+});
+
+test('Control room stays closed until its door opens and then has a continuous playable route', () => {
+  const {corridor, world, canStand} = fixture();
+  const entrance = [0, -2], controlRoom = [0, -17.5];
+  assert.equal(corridor.controlDoor.blocker.disabled, false);
+  assert.equal(canStand(0, -15.2), false);
+  assert.equal(route(canStand, entrance, controlRoom), false, 'Control door and front wall prevent bypass');
+  corridor.controlDoor.setOpen(true);
+  for (let i = 0; i < 300; i++) corridor.controlDoor.update(1 / 60);
+  assert.equal(corridor.controlDoor.blocker.disabled, true);
+  assert.equal(corridor.controlDoor.leafBlocker.disabled, false);
+  assert.ok(route(canStand, entrance, controlRoom), 'Real 220 mm player radius fits the open route');
+  for (let z = -2; z >= -17.5; z -= 0.04) {
+    assert.ok(canStand(0, z), `No missing floor or collision at z=${z.toFixed(2)}`);
+    assert.equal(world.floorHeightAt(0, z), -0.13);
+  }
+  assert.equal(canStand(-0.65, -15.8), false, 'Open steel leaf remains collidable');
+  for (const point of [[-2.3, -17.5], [2.3, -17.5], [0, -20.2]]) {
+    assert.equal(canStand(...point), false, `Control room remains bounded at ${point}`);
+  }
+  corridor.controlDoor.reset();
+  assert.equal(canStand(0, -15.2), false, 'Reset restores closed doorway collision');
 });
