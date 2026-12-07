@@ -110,3 +110,8 @@ test('Farm pause freezes actions, invalid poses cannot operate remotely, and eve
   assert.equal(s.restore('invalid'),'farm-threshold');assert.equal(s.complete,false);
   assert.deepEqual(s.update(NaN,at(0,-25.3)),[]);assert.deepEqual(s.update(.1,{position:[0,0,NaN]}),[]);
 });
+test('farm reveal door remains usable after stepping back into the real connecting passage',()=>{
+  const farm=createFarmState();farm.restore('farm-threshold');
+  farm.update(.1,{position:[0,1.47,-24.2]});
+  assert.ok(farm.interact('reveal-door').includes('reveal-door-open'));
+});

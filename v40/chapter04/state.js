@@ -72,7 +72,7 @@ export function createFarmState(){
     update(dt,input={}){
       const events=[];if(paused||complete||!Number.isFinite(dt)||dt<=0||!validPose(input?.position))return events;
       const [x,,z]=input.position;
-      const threshold=Math.abs(x)<=1.2&&z>=-26.6&&z<=-24.8;
+      const threshold=Math.abs(x)<=1.2&&z>=-26.6&&z<=-23.9;
       const catwalk=Math.abs(x)<=1.2&&z>=-49.8&&z<=-25.8;
       const spur=x>=-6.15&&x<=1.1&&((z>=-31.2&&z<=-29.6)||(z>=-34.8&&z<=-33.2));
       const gallery=x>=-6.15&&x<=-3.9&&z>=-35.9&&z<=-28.4;

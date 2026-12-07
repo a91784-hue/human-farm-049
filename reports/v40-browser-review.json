@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-07",
+  "buildMeasured": "20261207.40",
+  "controlFixVerified": "20261207.41",
+  "renderer": "ANGLE Intel UHD Graphics 0x0000A788 D3D11",
+  "rtx4060Verified": false,
+  "viewport": [1920,1080],
+  "renderResolution": [1920,1080],
+  "fov": 56,
+  "preset": "high",
+  "ao": false,
+  "filmAndFXAA": true,
+  "capture": "12 second fixed scene after 3 second warmup; existing in-game profiler UI",
+  "gpuScope": "Main scene and postprocessing only. Auxiliary CCTV and browser presentation excluded.",
+  "samples": [
+    {"scene":"farm closed threshold","position":[0,1.47,-25.3],"fps":29.4826,"frameP95Ms":54.4,"frameP99Ms":70.7,"onePercentLowFps":13.5916,"stallsOver50Ms":54,"stallsOver100Ms":0,"gpuMeanMs":23.9935,"cpuSubmissionMeanMs":3.6166,"drawCalls":59,"triangles":184128},
+    {"scene":"farm close 049 window","position":[-4.8,1.47,-30.4],"fps":21.3961,"frameP95Ms":75.1,"frameP99Ms":91.7,"onePercentLowFps":8.4674,"stallsOver50Ms":99,"stallsOver100Ms":2,"gpuMeanMs":33.3781,"cpuSubmissionMeanMs":4.2632,"drawCalls":62,"triangles":322840},
+    {"scene":"farm blackout lever with flashlight on","position":[0,1.47,-43.5],"fps":34.8791,"frameP95Ms":45.8,"frameP99Ms":50.1,"onePercentLowFps":17.3792,"stallsOver50Ms":6,"stallsOver100Ms":0,"gpuMeanMs":16.9148,"cpuSubmissionMeanMs":3.2779,"drawCalls":31,"triangles":93890,"gpuPassMeanMs":{"scene":13.7127,"film":1.4632,"FXAA":1.7389}}
+  ],
+  "observedBrowserChecks": [
+    "New title and empty-human-video notice loaded, no WebGL shader errors observed",
+    "CH01 could move laterally while curtain reveal was still active",
+    "CH03 archive opened directly from starting chapter state without browsing other channels",
+    "Actual 160x90 H.264 MP4 played on physical CCTV and overlay using one decoder",
+    "Mouse pause and resume stayed in the requested state after stable-DOM fix; archive close stopped decoding",
+    "CH03 archive unlock and physical tunnel crossing emitted chapter03-complete and farm-enter",
+    "CH04 E steel door opening, manual apparatus and Korean 급여 announcement",
+    "Spatial CCTV detection, rear barrier, blackout and emergency-power events",
+    "F flashlight, E lever, Shift movement through open exit and CH04 completion screen"
+  ],
+  "limits": [
+    "This is segmented developer-mode interaction testing, not a continuous ten-minute consumer playthrough.",
+    "Human feeding/conditioning footage is intentionally empty; visual approval and full story timing are pending.",
+    "Near-window performance remains expensive on the measured Intel renderer. Stable 60 FPS was not achieved in this environment.",
+    "No result here certifies RTX 4060 performance. User hardware validation is still required.",
+    "QA color fixture was applied only in browser memory; all published media manifest URLs remain empty."
+  ]
+}
