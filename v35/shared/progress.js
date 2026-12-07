@@ -1,6 +1,6 @@
-import {CHECKPOINTS as CHAPTER_ONE_CHECKPOINTS} from '../chapter01/state.js';
-import {CORRIDOR_CHECKPOINTS} from '../chapter02/state.js';
-import {CONTROL_CHECKPOINTS} from '../chapter03/state.js';
+import {CHECKPOINTS as CHAPTER_ONE_CHECKPOINTS} from '../chapter01/state.js?v=20261207.36';
+import {CORRIDOR_CHECKPOINTS} from '../chapter02/state.js?v=20261207.36';
+import {CONTROL_CHECKPOINTS} from '../chapter03/state.js?v=20261207.36';
 import {readProgress as readPreviousProgress} from '../../shared/progress.js';
 
 export const PROGRESS_KEY='human-farm:v3:progress:v3';

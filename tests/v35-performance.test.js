@@ -15,7 +15,7 @@ function fixture({gpu=false}={}){
   const passes=Array.from({length:4},()=>({enabled:true,render:draw}));
   const pipeline={passes,ao:passes[1],fxaa:passes[3],postEnabled:true,describe:()=>({width:1920,height:1080}),render(){if(!this.postEnabled)draw();else passes.filter(p=>p.enabled).forEach(p=>p.render());}};
   const frozen=[],finished=[];const profiler=createSceneProfiler({renderer,pipeline,scene:{traverse(){}},camera:{position:{toArray:()=>[0,1.6,5.1]},fov:56},onFreeze:v=>frozen.push(v),onFinish:r=>finished.push(r)});
-  function frame(ms=20,label){clock+=ms;renderer.info.render.calls=0;renderer.info.render.triangles=0;profiler.beforeFrame(ms,label);pipeline.render(ms/1000);profiler.afterFrame();}
+  function frame(ms=20,label,{auxiliaryMs=0}={}){clock+=ms;renderer.info.render.calls=0;renderer.info.render.triangles=0;profiler.beforeFrame(ms,label);if(auxiliaryMs){clock+=auxiliaryMs;renderer.info.render.calls++;renderer.info.render.triangles+=100;}pipeline.render(ms/1000);profiler.afterFrame();}
   return {p:profiler,frame,pipeline,renderer,gl,frozen,finished,clean(){profiler.dispose();Object.defineProperty(globalThis,'performance',old);}};
 }
 
@@ -45,6 +45,13 @@ test('delayed GPU results stay attributed to the scene that submitted them',()=>
 });
 test('disjoint GPU queries do not fabricate elapsed samples',()=>{
   const f=fixture({gpu:true});try{f.p.enabled=true;f.frame(20,'room');f.gl.disjoint=true;f.frame(20,'room');const s=f.p.snapshot();assert.equal(s.gpuMs,null);assert.equal(s.sceneCosts.history.room.gpuMs,null);assert.ok(s.gpuDisjointEvents>0);}finally{f.clean();}
+});
+test('auxiliary CCTV submission is counted by CPU and draw totals but excluded from GPU queries',()=>{
+  const f=fixture({gpu:true});try{f.p.enabled=true;f.frame(20,'control',{auxiliaryMs:5});f.frame(20,'control',{auxiliaryMs:5});const s=f.p.snapshot();
+    assert.ok(Math.abs(s.cpuSubmissionMs.mean-5.8)<1e-8);assert.equal(s.drawCalls.mean,5);assert.equal(s.submittedTriangles.mean,500);
+    assert.equal(s.gpuMs.mean,8);assert.equal(s.sceneCosts.history.control.gpuMs.mean,8);assert.equal(s.measurementScopes.gpuIncludesAuxiliaryCCTV,false);
+    assert.match(s.measurementScopes.cpuSubmission,/including cctv.update/);assert.match(f.p.summary().gpuScope,/CCTV GPU work excluded/);
+  }finally{f.clean();}
 });
 test('active route capture never invokes freeze callbacks and can finish at route end',()=>{
   const f=fixture();try{assert.equal(f.p.startCapture({freeze:false,warmup:.5,seconds:120}),true);

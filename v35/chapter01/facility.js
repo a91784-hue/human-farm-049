@@ -1,8 +1,8 @@
 import * as THREE from 'room-module-2';
 import { mergeGeometries } from 'room-module-22';
 import { GLTFLoader } from 'room-module-23';
-import { createPigeonActorFactory } from '../shared/pigeon.js';
-import { REVEAL_TIMELINE } from './state.js';
+import { createPigeonActorFactory } from '../shared/pigeon.js?v=20261207.36';
+import { REVEAL_TIMELINE } from './state.js?v=20261207.36';
 
 // This scene is real geometry throughout: no facing cards or background movie.
 // Only the licensed source pigeon is used. A missing file leaves the review

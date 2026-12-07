@@ -2,23 +2,23 @@ import * as THREE from 'room-module-2';
 import { GLTFLoader } from 'room-module-23';
 import { RoomEnvironment } from 'room-module-24';
 import { RectAreaLightUniformsLib } from 'room-module-25';
-import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js';
-import { createHorrorCameraMotion } from '../shared/camera.js';
-import { createSceneProfiler } from '../shared/performance.js';
-import { readProgress,writeProgress } from '../shared/progress.js';
-import { createChapter02 } from '../chapter02/scene.js?v=20261207.35';
-import { createCorridorState } from '../chapter02/state.js';
+import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js?v=20261207.36';
+import { createHorrorCameraMotion } from '../shared/camera.js?v=20261207.36';
+import { createSceneProfiler } from '../shared/performance.js?v=20261207.36';
+import { readProgress,writeProgress } from '../shared/progress.js?v=20261207.36';
+import { createChapter02 } from '../chapter02/scene.js?v=20261207.36';
+import { createCorridorState } from '../chapter02/state.js?v=20261207.36';
 import { createCurtainController } from '../../src/room-module-5.js';
 import { mergeStaticModel } from '../../src/room-module-21.js';
-import { buildArchitecture } from '../chapter02/architecture.js';
-import { createFacility } from './facility.js?v=20261207.35';
-import { createChapterAudio } from './audio.js?v=20261207.35';
-import { createChapterState } from './state.js';
-import { readSettings,writeSettings } from '../shared/settings.js';
-import { createChapter03 } from '../chapter03/scene.js';
-import { createCCTV } from '../chapter03/cctv.js';
-import { createControlRoomState } from '../chapter03/state.js';
-import { optimizeModelTextures } from '../shared/resources.js';
+import { buildArchitecture } from '../chapter02/architecture.js?v=20261207.36';
+import { createFacility } from './facility.js?v=20261207.36';
+import { createChapterAudio } from './audio.js?v=20261207.36';
+import { createChapterState } from './state.js?v=20261207.36';
+import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.36';
+import { createChapter03 } from '../chapter03/scene.js?v=20261207.36';
+import { createCCTV } from '../chapter03/cctv.js?v=20261207.36';
+import { createControlRoomState } from '../chapter03/state.js?v=20261207.36';
+import { optimizeModelTextures } from '../shared/resources.js?v=20261207.36';
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='1',review=params.get('review')==='facility';
@@ -360,7 +360,7 @@ function frame(time){
   updatePrompt();if(!active&&!dirty&&!profiler?.active)return;
   try{pipeline.render(dt);dirty=false;profiler?.afterFrame();}catch(error){fatal(error);return;}
   lastFrameMs=raw*1000;if(active){frames.push(lastFrameMs);if(frames.length>300)frames.shift();}
-  if(dev&&time-lastPerf>500){lastPerf=time;$('dev-readout').textContent=JSON.stringify({chapter:activeChapter,phase:activeChapter===3?controlStory.stage:activeChapter===2?corridorStory.stage:story.phase,time:Math.round(activeChapter===2?corridorStory.elapsed:story.elapsed),position:camera.position.toArray().map(n=>+n.toFixed(2)),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,facility:facility.diagnostics,corridor:corridor.diagnostics,events:corridorEventLog,controlEvents:controlEventLog,control:controlRoom.diagnostics,cctv:cctv.diagnostics,observer:audio.status.observerVoice,profiling:profiler.summary()},null,2);}
+  if(dev&&time-lastPerf>500){lastPerf=time;$('dev-readout').textContent=JSON.stringify({chapter:activeChapter,phase:activeChapter===3?controlStory.stage:activeChapter===2?corridorStory.stage:story.phase,time:Math.round(activeChapter===3?controlStory.elapsed:activeChapter===2?corridorStory.elapsed:story.elapsed),position:camera.position.toArray().map(n=>+n.toFixed(2)),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,facility:facility.diagnostics,corridor:corridor.diagnostics,events:corridorEventLog,controlEvents:controlEventLog,control:controlRoom.diagnostics,cctv:cctv.diagnostics,observer:audio.status.observerVoice,textureBudget:diagnostic.textureBudgetSummary,profiling:profiler.summary()},null,2);}
 }
 function fatal(error){stopped=true;audio.setPaused(true);audio.cancelSpeech();diagnostic.errors.push(String(error?.stack||error));diagnostic.stage='failed';$('loading').hidden=true;$('fatal').hidden=false;$('fatal-message').textContent=error.message||String(error);$('fatal-retry').onclick=()=>location.reload();releasePointer();console.error(error);}
 function reviewFacility(){
@@ -411,7 +411,8 @@ async function boot(){try{
   scene=new THREE.Scene();scene.background=new THREE.Color(0x06090b);camera=new THREE.PerspectiveCamera(prefs.fov,innerWidth/innerHeight,.055,100);RectAreaLightUniformsLib.init();cameraMotion=createHorrorCameraMotion(camera);
   const materials=await makeMaterials();world=buildArchitecture(scene,materials);colliders.push(...world.colliders);world.lights.forEach(disableUnusedLight);world.group.traverse(o=>{for(const m of (Array.isArray(o.material)?o.material:[o.material]).filter(Boolean))if(m.name==='ceiling_diffuser')m.emissiveIntensity=0;});
   const pmrem=new THREE.PMREMGenerator(renderer),envScene=new RoomEnvironment(),env=pmrem.fromScene(envScene,.04);scene.environment=env.texture;envScene.dispose();pmrem.dispose();
-  await loadModels();curtain=createCurtainController(models.get('curtain').group,scene);buildPhone();
+  diagnostic.textureBudgetSummary={note:'Estimated RGBA8+mip texture storage, not measured VRAM'};
+  await loadModels();for(const key of ['beforeEstimatedMiB','afterEstimatedMiB','savedEstimatedMiB','resizedTextures'])diagnostic.textureBudgetSummary[key]=diagnostic.textureBudget.reduce((sum,item)=>sum+(item[key]||0),0);curtain=createCurtainController(models.get('curtain').group,scene);buildPhone();
   $('load-detail').textContent='관찰시설을 준비하고 있습니다.';
   facility=await createFacility(scene,{materials,pigeonUrl:new URL('../../assets/pigeon.glb',import.meta.url).href,renderer});diagnostic.facility=facility.diagnostics;
   if(!facility.ready)throw Error('비둘기 모델을 읽지 못했습니다. 핵심 장면을 대신할 임시 모델은 사용하지 않습니다.');

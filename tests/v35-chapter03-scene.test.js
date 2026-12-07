@@ -47,6 +47,22 @@ test('CCTV uses one target, restores renderer and source visibility, and stops e
   cctv.dispose();room.dispose();
 });
 
+test('each monitor image is in front of its backing and labels at center and edge sightlines',()=>{
+  const scene=new THREE.Scene(),room=createChapter03(scene);room.setActive(true);scene.updateMatrixWorld(true);
+  const raycaster=new THREE.Raycaster();
+  for(const {mesh} of room.screens){
+    const normal=new THREE.Vector3(0,0,1).applyQuaternion(mesh.quaternion);
+    const {width,height}=mesh.geometry.parameters;
+    for(const u of [-.4,0,.4])for(const v of [-.4,0,.4]){
+      const point=new THREE.Vector3(u*width,v*height,0).applyMatrix4(mesh.matrixWorld);
+      raycaster.set(point.clone().addScaledVector(normal,1.1),normal.clone().negate());
+      const hits=raycaster.intersectObjects(room.group.children,true);
+      assert.ok(hits.length,mesh.name);assert.equal(hits[0].object,mesh,`${mesh.name} is occluded at ${u},${v} by ${hits[0]?.object.name}`);
+    }
+  }
+  room.dispose();
+});
+
 test('render failure restores the capture transaction',()=>{
   const scene=new THREE.Scene(),screen=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.MeshBasicMaterial()),oldTarget={};
   let current=oldTarget,restored=false;const renderer={autoClear:false,shadowMap:{autoUpdate:true,needsUpdate:true},

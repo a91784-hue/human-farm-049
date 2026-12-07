@@ -1,6 +1,15 @@
 import { SampleWindow } from '../../src/room-module-6.js';
 
 const SAMPLE_CAPACITY=16384;
+const MEASUREMENT_SCOPES=Object.freeze({
+  frameInterval:'Full requestAnimationFrame interval; includes pacing and stalls from auxiliary CCTV work when that work is active.',
+  cpuSubmission:'Wall-clock JS update and render submission between beforeFrame and afterFrame, including cctv.update and its render submission; not total browser CPU time.',
+  gpuElapsed:'Main rendering pipeline query windows only: scene and enabled postprocessing passes. Auxiliary CCTV render-target captures occur before these queries and are excluded.',
+  gpuIncludesAuxiliaryCCTV:false,
+  gpuExcludes:['Auxiliary CCTV render-target captures','Browser composition and presentation','Work submitted outside the main pipeline query windows'],
+  drawCounters:'renderer.info totals between the host frame reset and afterFrame; V3.5 resets before updates, so active auxiliary CCTV draws and triangles are included.',
+  sceneCosts:'The same CPU/GPU/counter scopes apply to current and historical per-scene statistics. GPU totals and draw counters therefore cover different work when CCTV captures occur.'
+});
 // 1% low is the reciprocal of the mean of the slowest ceil(n/100) frames, not 1000/p99.
 export function summarizeFrameTimes(values){
   const a=Array.from(values).filter(v=>Number.isFinite(v)&&v>0).sort((x,y)=>x-y);
@@ -105,7 +114,7 @@ export function createSceneProfiler({renderer,scene,camera,pipeline,onFreeze=()=
     gpu.poll();const frames=frameMs.summary(),gpuData=gpu.snapshot(),size=pipeline.describe?.()||{};
     const actualSize={width:renderer.domElement.width,height:renderer.domElement.height};
     return {label:session?.label||'live',stage:session?.stages[stageIndex]?.name||phase,active,phase,measuredAt:new Date().toISOString(),renderer:identity,
-      captureMode:session?.freeze===false?'active-route':'fixed-scene',sceneName,sceneCosts:sceneCosts(),
+      captureMode:session?.freeze===false?'active-route':'fixed-scene',sceneName,sceneCosts:sceneCosts(),measurementScopes:MEASUREMENT_SCOPES,
       progress:active?{stage:stageIndex+1,total:session.stages.length,elapsedSeconds:Math.max(0,(performance.now()-stageStart)/1000),phaseSeconds:(phase==='warmup'?session.warmup:session.seconds)/1000}:null,
       viewport:{cssWidth:globalThis.innerWidth??null,cssHeight:globalThis.innerHeight??null,devicePixelRatio:globalThis.devicePixelRatio??null,...actualSize},rendering:size,
       camera:{position:camera.position.toArray(),fov:camera.fov},settings:settings(),fps:frames?1000/frames.mean:null,frameMs:frames,
@@ -115,11 +124,11 @@ export function createSceneProfiler({renderer,scene,camera,pipeline,onFreeze=()=
       passCpuMs:Object.fromEntries([...passCpu].map(([k,w])=>[k,w.summary()])),memory:{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures},sampleWindowCapacity:SAMPLE_CAPACITY,
       target:{gpu:'RTX 4060',resolution:'1920x1080',fps:60,frameBudgetMs:16.667,hardwareMatched:identity.isRTX4060,resolutionMatched:actualSize.width===1920&&actualSize.height===1080,
         sufficientSamples:(frames?.samples||0)>=180,passed:identity.isRTX4060&&actualSize.width===1920&&actualSize.height===1080&&(frames?.samples||0)>=180&&(frames?.p95??Infinity)<=16.667},
-      notes:['FPS uses real requestAnimationFrame intervals, not dt clamping.','1% low FPS is 1000 divided by the mean of the slowest ceil(sampleCount/100) frame intervals; p99 uses the sorted floor((n-1)*.99) sample.','Stall counts use strict >50ms and >100ms thresholds. Samples above 1 second remain included.','CPU is JS update/render submission, not total browser CPU.','GPU is asynchronous elapsed draw time summed over completed pass queries; browser composition/presentation excluded.','GPU results are attributed to the scene at submission, even if they arrive after a scene change.','Each metric retains at most 16384 samples; frameMs.discardedSamples identifies truncated frame history.','No result on a different renderer certifies RTX 4060 60FPS.']};
+      notes:['FPS uses real requestAnimationFrame intervals, not dt clamping.','1% low FPS is 1000 divided by the mean of the slowest ceil(sampleCount/100) frame intervals; p99 uses the sorted floor((n-1)*.99) sample.','Stall counts use strict >50ms and >100ms thresholds. Samples above 1 second remain included.','CPU includes JS updates and CCTV submission between frame hooks; it is not total browser CPU.','GPU is main-pipeline elapsed time only: auxiliary CCTV render-target work and browser composition/presentation are excluded. It is not whole-frame GPU time.','Draw/triangle counters include active CCTV captures because the host resets renderer.info before updates.','GPU results are attributed to the scene at submission, even if they arrive after a scene change.','Each metric retains at most 16384 samples; frameMs.discardedSamples identifies truncated frame history.','No result on a different renderer certifies RTX 4060 60FPS.']};
   }
   function finish(cancelled=false){
     if(!active)return;apply(session.saved);active=measuring=false;phase=cancelled?'cancelled':'complete';enabled=session.wasEnabled;
-    lastReport={schemaVersion:2,label:session.label,cancelled,captureMode:session.freeze?'fixed-scene':'active-route',renderer:identity,createdAt:new Date().toISOString(),results:[...session.results],scene:inspectScene(scene),
+    lastReport={schemaVersion:2,label:session.label,cancelled,captureMode:session.freeze?'fixed-scene':'active-route',renderer:identity,createdAt:new Date().toISOString(),results:[...session.results],scene:inspectScene(scene),measurementScopes:MEASUREMENT_SCOPES,
       method:(session.freeze?'Fixed player camera and story state.':'Active player route; camera and story continue. Scene labels separate the observed costs.')+' Each stage warms up, resets samples, then measures real rAF and asynchronous GPU pass time. Render configuration is restored after capture.'};
     allResults.push(lastReport);if(session.freeze)onFreeze(false);onFinish(lastReport);
   }
@@ -156,7 +165,7 @@ export function createSceneProfiler({renderer,scene,camera,pipeline,onFreeze=()=
       if(active&&measuring&&performance.now()-stageStart>=session.seconds){session.results.push(snapshot());nextStage(performance.now());}
     },
     snapshot,
-    summary(){const s=snapshot();return {stage:s.stage,phase:s.phase,scene:s.sceneName,fps:s.fps,frameP95:s.frameMs?.p95??null,frameP99:s.frameMs?.p99??null,onePercentLowFps:s.onePercentLowFps,stallsOver50Ms:s.stallsOver50Ms,stallsOver100Ms:s.stallsOver100Ms,gpuMs:s.gpuMs?.mean??null,gpuSupported:s.gpuSupported,cpuMs:s.cpuSubmissionMs?.mean??null,calls:s.lastDrawCalls,triangles:s.lastTriangles,resolution:[s.viewport.width,s.viewport.height],gpu:identity.renderer,targetPassed:s.target.passed,sceneCosts:s.sceneCosts};},
+    summary(){const s=snapshot();return {stage:s.stage,phase:s.phase,scene:s.sceneName,fps:s.fps,frameP95:s.frameMs?.p95??null,frameP99:s.frameMs?.p99??null,onePercentLowFps:s.onePercentLowFps,stallsOver50Ms:s.stallsOver50Ms,stallsOver100Ms:s.stallsOver100Ms,gpuMs:s.gpuMs?.mean??null,gpuScope:'Main pipeline only; auxiliary CCTV GPU work excluded',gpuSupported:s.gpuSupported,cpuMs:s.cpuSubmissionMs?.mean??null,calls:s.lastDrawCalls,triangles:s.lastTriangles,resolution:[s.viewport.width,s.viewport.height],gpu:identity.renderer,targetPassed:s.target.passed,sceneCosts:s.sceneCosts};},
     download(){const report=lastReport||snapshot(),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='human-farm-v35-performance-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);},
     dispose(){finish(true);disposed=true;gpu.dispose();unpatch.forEach(fn=>fn());globalThis.document?.removeEventListener('visibilitychange',hidden);}
   };

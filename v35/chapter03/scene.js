@@ -179,7 +179,9 @@ export function createChapter03(scene, {materials = {}, models = new Map(), shar
     for(let i=0;i<uv.count;i++)uv.setXY(i,col/4+pad+uv.getX(i)*(.25-2*pad),1-(row+1)/4+pad+uv.getY(i)*(.25-2*pad));
     add(geometry,labelAtlas.material,position,rotation,identity,true);
   }
-  label(0,.55,.18,[-1.42,.8,-18.884]);label(1,.55,.18,[1.42,.8,-18.884]);
+  // Adhesive equipment IDs sit on the desk's front edge, clear of the real
+  // display's lower bezel; no floating placard covers the camera image.
+  label(0,.3,.035,[-1.42,.594,-18.510]);label(1,.3,.035,[1.42,.594,-18.510]);
   label(2,.31,.43,[1.14,.682,-18.6],[-Math.PI/2,0,.18]);
   label(3,.23,.3,[1.72,.624,-18.68],[-Math.PI/2,0,-.13]);
   label(4,.56,.3,[1.55,1.66,-20.105]);
@@ -202,8 +204,10 @@ export function createChapter03(scene, {materials = {}, models = new Map(), shar
     panel(.64,.4,.012,.014,dark,[0,.018,.087],[0,0,0],parent);
     box([.04,.012,.008],[.27,-.213,.087],red,[0,0,0],parent);
     for(const x of [-.32,.32])for(const y of [-.21,.21])bolt(x,y,.088,parent);
-    makeScreen(id,.608,.35,[-2.097,1.688,z],[0,Math.PI/2,0]);
-    label(8+i,.34,.07,[-2.091,1.454,z],[0,Math.PI/2,0]);
+    // The bevelled dark backing's front is local z=.096 (world x=-2.094).
+    // Keep the image 7 mm in front of it instead of inside the backing.
+    makeScreen(id,.608,.35,[-2.087,1.688,z],[0,Math.PI/2,0]);
+    label(8+i,.22,.035,[-2.087,1.454,z],[0,Math.PI/2,0]);
   }
   // Tactile access panel: inset protected switch, status lens and legend.
   panel(.25,.4,.065,.016,paint,[.83,1.13,-20.083]);
