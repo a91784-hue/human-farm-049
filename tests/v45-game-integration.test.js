@@ -62,7 +62,7 @@ function fixture(checkpoint=null,chapter=1){
     phone=new THREE.Group();facilityLightPose=[];cameraMotion=createHorrorCameraMotion(camera);
     pipeline={ao:{enabled:false},render(){adapters.counters.renders++;},setFilm(){},setAO(){},resize(){return {};}};
     profiler={active:false,beforeFrame(){},afterFrame(){},stopCapture(){},summary(){return {};}};
-    cctv={diagnostics:{},videoFeeds:{diagnostics:{},pauseAll(){}},getStillURL:()=>'/still-049.webp',resume(){},release(){},setFeed(){},update(){}};
+    cctv={diagnostics:{},videoFeeds:{diagnostics:{},pauseAll(){}},getStillURL:feed=>'/still-'+feed+'.webp',resume(){},release(){},setFeed(){},update(){}};
     const originalStart=story.start;story.start=()=>{adapters.counters.starts++;originalStart();};
     controls();
     globalThis.testRuntime={startGame,toTitle,pause,setScreen,setCamera,updatePrompt,interact,frame,retryContainment,story,farmStory,threat,
@@ -83,6 +83,7 @@ const flush=async()=>{for(let i=0;i<8;i++)await Promise.resolve();};
 for(const reason of ['ended','skipped'])test(`V45 ${reason} prologue hands off to one eight-second wake and then free movement`,async()=>{
   const f=fixture(),starting=f.runtime.startGame();await flush();
   assert.equal(f.prologue.active,true);assert.equal(f.runtime.snapshot.running,false);
+  assert.equal(f.prologue.sessions[0].options.stillURL,'/still-archive049.webp','Registration uses the previous record, not a still stamped with the current waking time');
   const renderCount=f.counters.renders;f.key('KeyW');f.advance(5);
   assert.equal(f.counters.renders,renderCount,'A full scene is not rendered behind the intro');
   assert.equal(f.runtime.story.elapsed,0);assert.equal(f.counters.starts,0);assert.equal(f.writes.length,0);
@@ -146,6 +147,26 @@ test('V45 a solid shield blocks both the lever prompt and a stale interaction ta
   assert.equal(f.runtime.snapshot.escapeOpen,true);assert.equal(f.runtime.snapshot.gateOpen,true);
   assert.equal(readProgress(f.storage).checkpoint,'escape-open');f.advance(.1);
   assert.equal(f.runtime.snapshot.threat.sensorPhase,'disabled','Manual release removes the threat in the same update');
+});
+
+test('V45 close downward looks can operate real door panels, while looking away or above the frame cannot',async()=>{
+  const farm=fixture('farm-threshold',4);await farm.runtime.startGame(true);
+  const farmPosition=[0,1.47,-25.3];
+  farm.runtime.setCamera(farmPosition,[0,1,-24]);farm.runtime.syncFarmPose();farm.runtime.updatePrompt();
+  assert.equal(farm.runtime.snapshot.target,null,'Facing away from the near door must not offer an action');
+  farm.runtime.setCamera(farmPosition,[0,3,-25.65]);farm.runtime.updatePrompt();
+  assert.equal(farm.runtime.snapshot.target,null,'A ray above the physical frame must not count');
+  farm.runtime.setCamera(farmPosition,FARM_ANCHORS.revealDoor);farm.runtime.updatePrompt();
+  assert.equal(farm.runtime.snapshot.target,'reveal-door','A downward look at the nearby panel remains usable');
+  farm.key('KeyE');assert.equal(farm.runtime.snapshot.farmStage,'opening');
+
+  const room=fixture('awake',1);await room.runtime.startGame(true);
+  room.runtime.setCamera([.13,1.6,.35],[.13,1,1.5]);room.runtime.updatePrompt();
+  assert.equal(room.runtime.snapshot.target,null);
+  room.runtime.setCamera([.13,1.6,.35],[.13,1,0]);room.runtime.updatePrompt();
+  assert.equal(room.runtime.snapshot.target,'locked','The same close-door fix applies to the first escape attempt');
+  room.key('KeyE');assert.equal(room.runtime.story.canOpenDoor,false);
+  assert.ok(room.calls.some(call=>call.name==='play'&&call.args[0]==='locked'));
 });
 
 test('V45 containment failure pauses play and retry restores cover, grace and closed barriers without rewriting the save',async()=>{

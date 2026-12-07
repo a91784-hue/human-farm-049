@@ -2,31 +2,31 @@ import * as THREE from 'room-module-2';
 import { GLTFLoader } from 'room-module-23';
 import { RoomEnvironment } from 'room-module-24';
 import { RectAreaLightUniformsLib } from 'room-module-25';
-import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js?v=20261207.45';
-import { createHorrorCameraMotion } from '../shared/camera.js?v=20261207.45';
-import { createSceneProfiler } from '../shared/performance.js?v=20261207.45';
-import { readProgress,writeProgress } from '../shared/progress.js?v=20261207.45';
-import { createChapter02 } from '../chapter02/scene.js?v=20261207.45';
-import { createCorridorState } from '../chapter02/state.js?v=20261207.45';
+import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js?v=20261207.46';
+import { createHorrorCameraMotion } from '../shared/camera.js?v=20261207.46';
+import { createSceneProfiler } from '../shared/performance.js?v=20261207.46';
+import { readProgress,writeProgress } from '../shared/progress.js?v=20261207.46';
+import { createChapter02 } from '../chapter02/scene.js?v=20261207.46';
+import { createCorridorState } from '../chapter02/state.js?v=20261207.46';
 import { createCurtainController } from '../../src/room-module-5.js';
 import { mergeStaticModel } from '../../src/room-module-21.js';
-import { buildArchitecture } from '../chapter02/architecture.js?v=20261207.45';
-import { createFacility } from './facility.js?v=20261207.45';
-import { createChapterAudio } from './audio.js?v=20261207.45';
-import { createChapterState,WAKE_DURATION } from './state.js?v=20261207.45';
-import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.45';
-import { createChapter03 } from '../chapter03/scene.js?v=20261207.45';
-import { createCCTV } from '../chapter03/cctv.js?v=20261207.45';
-import { createControlRoomState } from '../chapter03/state.js?v=20261207.45';
-import { optimizeModelTextures } from '../shared/resources.js?v=20261207.45';
-import { createFarmState } from '../chapter04/state.js?v=20261207.45';
-import { createChapter04 } from '../chapter04/scene.js?v=20261207.45';
-import { createMediaView } from '../shared/media-view.js?v=20261207.45';
-import { createPrologue } from '../shared/prologue.js?v=20261207.45';
-import { createNarrativeDirector } from '../shared/director.js?v=20261207.45';
-import { createContainmentThreat } from '../chapter04/threat.js?v=20261207.45';
-import { createContainmentVisual } from '../chapter04/threat-visual.js?v=20261207.45';
-import { createFlashlight } from '../shared/flashlight.js?v=20261207.45';
+import { buildArchitecture } from '../chapter02/architecture.js?v=20261207.46';
+import { createFacility } from './facility.js?v=20261207.46';
+import { createChapterAudio } from './audio.js?v=20261207.46';
+import { createChapterState,WAKE_DURATION } from './state.js?v=20261207.46';
+import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.46';
+import { createChapter03 } from '../chapter03/scene.js?v=20261207.46';
+import { createCCTV } from '../chapter03/cctv.js?v=20261207.46';
+import { createControlRoomState } from '../chapter03/state.js?v=20261207.46';
+import { optimizeModelTextures } from '../shared/resources.js?v=20261207.46';
+import { createFarmState } from '../chapter04/state.js?v=20261207.46';
+import { createChapter04 } from '../chapter04/scene.js?v=20261207.46';
+import { createMediaView } from '../shared/media-view.js?v=20261207.46';
+import { createPrologue } from '../shared/prologue.js?v=20261207.46';
+import { createNarrativeDirector } from '../shared/director.js?v=20261207.46';
+import { createContainmentThreat } from '../chapter04/threat.js?v=20261207.46';
+import { createContainmentVisual } from '../chapter04/threat-visual.js?v=20261207.46';
+import { createFlashlight } from '../shared/flashlight.js?v=20261207.46';
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='1',review=params.get('review')==='facility';
@@ -162,7 +162,7 @@ async function startGame(resume=false){
   if(!resume&&prologue){
     setScreen(null);hideHUD();$('blackout').style.opacity='1';await audio.unlock();if(token!==runToken)return;
     audio.beginPrologue();prologue.setVolume(prefs.volume);let videoMode=false;
-    const outcome=await prologue.play({stillURL:cctv.getStillURL('049'),
+    const outcome=await prologue.play({stillURL:cctv.getStillURL('archive049'),
       onCue:id=>{if(token===runToken)audio.play(id);},
       onModeChange:mode=>{videoMode=mode==='video';audio.setPaused(videoMode||prologue.paused);},
       onPauseChange:value=>audio.setPaused(value||videoMode)});
@@ -261,6 +261,15 @@ function savePrefs(){
 }
 
 function targetAt(point,range,cos=.78){const delta=point.clone().sub(camera.position),d=delta.length();camera.getWorldDirection(forward);return d<range&&forward.dot(delta.normalize())>cos;}
+// Hit the actual door face rather than a single point at eye height. A player
+// looking down at its handle at close range must retain the interaction.
+function doorAt(point,range,halfWidth=.72,bottom=-.13,top=2.17){
+  if(Math.hypot(camera.position.x-point.x,camera.position.z-point.z)>range)return false;
+  camera.getWorldDirection(forward);if(Math.abs(forward.z)<.08)return false;
+  const t=(point.z-camera.position.z)/forward.z;if(t<=0)return false;
+  const hitX=camera.position.x+forward.x*t,hitY=camera.position.y+forward.y*t;
+  return Math.abs(hitX-point.x)<=halfWidth&&hitY>=bottom&&hitY<=top;
+}
 function updatePrompt(){
   const playingFarm=running&&activeChapter===4&&!currentScreen;
   if($('flashlight-indicator')){$('flashlight-indicator').hidden=!playingFarm;$('flashlight-indicator').dataset.on=String(!!flashlight?.enabled);}
@@ -272,8 +281,8 @@ function updatePrompt(){
   if(activeChapter===4){
     const actions=farmStory.availableActions;
     for(const [id,anchor,name,range] of [['reveal-door','revealDoor','관찰문 열기',1.9],['feeding-apparatus','feedingPanel','급여 장치 확인',1.9],['emergency-lever','lever','비상 레버 당기기',1.9],['cell049','cell049','049 표찰 확인',2.3]]){
-      const aim=farm.anchors[anchor].clone();if(id==='reveal-door')aim.y=THREE.MathUtils.clamp(camera.position.y,.3,1.9);
-      if(actions.includes(id)&&(id!=='emergency-lever'||threat.canReachLever(camera.position.toArray()))&&targetAt(aim,range,.7)){interactable=id;label=name;break;}
+      const aim=farm.anchors[anchor];
+      if(actions.includes(id)&&(id!=='emergency-lever'||threat.canReachLever(camera.position.toArray()))&&(id==='reveal-door'?doorAt(aim,range):targetAt(aim,range,.7))){interactable=id;label=name;break;}
     }
   }else if(activeChapter===3){
     for(const [id,name] of [['monitor','모니터 확인'],['archive','이전 기록 확인'],['unlock','출입 장치 조작']])if(targetAt(controlRoom.anchors[id],id==='unlock'?1.85:2,.55)){interactable=id;label=name;break;}
@@ -283,7 +292,7 @@ function updatePrompt(){
   }else{
     if(story.phase==='explore'&&targetAt(phonePosition,1.65,.72))interactable='phone';
     else if(story.phase==='explore'&&story.windowReady&&targetAt(windowPosition,1.6,.75))interactable='curtain';
-    else if(targetAt(new THREE.Vector3(doorPosition.x,THREE.MathUtils.clamp(camera.position.y,.25,1.9),doorPosition.z),1.55,.65))interactable=story.canOpenDoor?'door':'locked';
+    else if(doorAt(doorPosition,1.55,.5,0,2.1))interactable=story.canOpenDoor?'door':'locked';
     label=({phone:'휴대폰 확인',curtain:'커튼 열기',door:world.door.open?'문 닫기':'문 열기',locked:'문 열기'})[interactable]||'';
   }
   $('interaction-prompt').hidden=!interactable;$('interaction-label').textContent=label;
@@ -475,7 +484,7 @@ async function reviewPrologue(){
   const token=++runToken;running=false;reviewSession=true;audio.reset();resetWorld();setScreen(null);hideHUD();
   $('caption').textContent='';$('chapter-card').hidden=true;$('blackout').style.opacity='1';await audio.unlock();if(token!==runToken)return;
   audio.beginPrologue();prologue.setVolume(prefs.volume);let videoMode=false;
-  const outcome=await prologue.play({stillURL:cctv.getStillURL('049'),onCue:id=>{if(token===runToken)audio.play(id);},
+  const outcome=await prologue.play({stillURL:cctv.getStillURL('archive049'),onCue:id=>{if(token===runToken)audio.play(id);},
     onModeChange:mode=>{videoMode=mode==='video';audio.setPaused(videoMode||prologue.paused);},onPauseChange:value=>audio.setPaused(value||videoMode)});
   if(token===runToken&&outcome.reason!=='cancelled')toTitle();
 }

@@ -1,0 +1,133 @@
+{
+  "build": "20261207.45",
+  "releaseFollowup": "20261207.46 changes only interaction hit testing and intro still selection; these rendering measurements were not repeated.",
+  "entry": "directing.html",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "fov": 56,
+  "preset": "high",
+  "ao": false,
+  "film": true,
+  "fxaa": true,
+  "warmupSeconds": 3,
+  "measurementSeconds": 12,
+  "captureMode": "fixed-scene",
+  "rows": [
+    {
+      "scene": "closed-threshold",
+      "capturedAt": "2026-12-07T12:47:33.855Z",
+      "camera": [
+        0,
+        1.470316366934771,
+        -25.3
+      ],
+      "samples": 433,
+      "fps": 35.958377969887934,
+      "frameMs": {
+        "mean": 27.809930715935362,
+        "p95": 33.39999999999418,
+        "p99": 33.40000000002328,
+        "max": 41.70000000001164
+      },
+      "onePercentLowFps": 27.262813522347717,
+      "stallsOver50Ms": 0,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 0.8752886838780815,
+      "gpuMeanMs": 13.195612771561777,
+      "gpuP95Ms": 15.398643999999999,
+      "passGpuMeanMs": {
+        "scene": 8.898128533799534,
+        "film": 3.0881324102564123,
+        "fxaa": 1.2093518275058277
+      },
+      "drawCalls": 10,
+      "triangles": 626
+    },
+    {
+      "scene": "unit049",
+      "capturedAt": "2026-12-07T12:48:45.609Z",
+      "camera": [
+        -4.8,
+        1.470212062275308,
+        -30.4
+      ],
+      "samples": 295,
+      "fps": 24.4642738671798,
+      "frameMs": {
+        "mean": 40.87593220338971,
+        "p95": 50.100000000034925,
+        "p99": 54.20000000001164,
+        "max": 62.59999999997672
+      },
+      "onePercentLowFps": 16.750418760465745,
+      "stallsOver50Ms": 23,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 2.137966100846307,
+      "gpuMeanMs": 30.589312422680408,
+      "gpuP95Ms": 37.356769,
+      "passGpuMeanMs": {
+        "scene": 27.593024343642615,
+        "film": 1.6795758865979378,
+        "fxaa": 1.3167121924398628
+      },
+      "drawCalls": 53,
+      "triangles": 272085
+    },
+    {
+      "scene": "blackout-lever",
+      "capturedAt": "2026-12-07T12:49:14.244Z",
+      "camera": [
+        0,
+        1.470293317581484,
+        -43.5
+      ],
+      "samples": 427,
+      "fps": 35.49695740365108,
+      "frameMs": {
+        "mean": 28.1714285714286,
+        "p95": 37.5,
+        "p99": 49.90000000002328,
+        "max": 58.40000000002328
+      },
+      "onePercentLowFps": 18.747656542931317,
+      "stallsOver50Ms": 2,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 1.5796252931588148,
+      "gpuMeanMs": 18.134123106382976,
+      "gpuP95Ms": 22.439998,
+      "passGpuMeanMs": {
+        "scene": 15.592446810874701,
+        "film": 1.3265557423167837,
+        "fxaa": 1.2151205531914904
+      },
+      "drawCalls": 32,
+      "triangles": 94156
+    }
+  ],
+  "targetCertified": false,
+  "notes": [
+    "Real public-browser measurements, not simulated FPS. RTX 4060 was not the browser renderer.",
+    "GPU covers main pipeline query windows only; excludes auxiliary CCTV and compositor/presentation.",
+    "Fixed snapshots freeze story and containment clock, so this is not a moving threat or complete route performance result.",
+    "Three separate stationary 12-second captures are not a continuous 10-minute playtest.",
+    "The new build has no human or external prologue footage; additional decoding cost remains unmeasured.",
+    "Mouse movement and keyboard responses were exercised through developer drag fallback; physical mouse-to-photon latency was not measured."
+  ],
+  "browserChecks": [
+    "36-second prologue manual pause/resume, full registration/title/end",
+    "new game skip then eight-second wake and phone E interaction",
+    "dark curtain opening through adult observer reveal",
+    "048 handle E, help fragment then voice stop and pigeon cue events",
+    "direct core archive completes without all channels; Escape closes record and E opens passage",
+    "actual containment exposure failure, nearby safe retry, normal walking around real panel, E lever disables sensor",
+    "F flashlight toggle and Shift movement, actual end threshold shows CH04 complete"
+  ],
+  "foundAndFixed": [
+    "Prologue initially used current049 still with morning timestamp; followup uses archive049.",
+    "Near-door handle aiming was rejected by eye-height point test; followup tests actual door plane."
+  ],
+  "consoleErrorsObserved": []
+}

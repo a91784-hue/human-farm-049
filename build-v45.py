@@ -15,7 +15,7 @@ class IdCollector(HTMLParser):
 
 
 root = Path(__file__).resolve().parent
-version = '20261207.45'
+version = '20261207.46'
 fragment = (root / 'v45/chapter01/ui.html').read_text(encoding='utf-8')
 collector = IdCollector()
 collector.feed(fragment)
