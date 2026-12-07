@@ -1,0 +1,416 @@
+import * as THREE from 'room-module-2';
+import { mergeGeometries } from 'room-module-22';
+import { GLTFLoader } from 'room-module-23';
+
+// This scene is real geometry throughout: no facing cards or background movie.
+// Only the licensed source pigeon is used. A missing file leaves the review
+// scene empty and ready=false; it never silently substitutes a primitive bird.
+const CLAMP = THREE.MathUtils.clamp;
+const ease = t => { t = CLAMP(t, 0, 1); return t * t * (3 - 2 * t); };
+const WINDOW = new THREE.Vector3(0, 1.25, 5.8);
+
+function cloneRig(source) {
+  const clone = source.clone(true), originals = [], copies = [];
+  source.traverse(n => originals.push(n)); clone.traverse(n => copies.push(n));
+  const mapping = new Map(originals.map((n, i) => [n, copies[i]]));
+  source.traverse(n => {
+    if (!n.isSkinnedMesh) return;
+    const target = mapping.get(n); target.skeleton = n.skeleton.clone();
+    target.skeleton.bones = n.skeleton.bones.map(b => mapping.get(b));
+    target.bindMatrix.copy(n.bindMatrix); target.bindMatrixInverse.copy(n.bindMatrixInverse);
+  });
+  return clone;
+}
+
+function textMaterial(text, width = 1024, height = 128) {
+  const canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+  const c = canvas.getContext('2d'); c.fillStyle = '#141d20'; c.fillRect(0, 0, width, height);
+  c.fillStyle = '#b7c5c6'; c.font = '500 64px monospace'; c.textAlign = 'center';
+  c.textBaseline = 'middle'; c.fillText(text, width / 2, height / 2);
+  const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace;
+  return new THREE.MeshStandardMaterial({ map, roughness: .8, emissive: 0x6e8589, emissiveMap: map, emissiveIntensity: .08 });
+}
+
+export async function createFacility(scene, options = {}) {
+  const group = new THREE.Group(); group.name = 'observation_facility_ch01'; scene.add(group);
+  const staticRoot = new THREE.Group(); staticRoot.name = 'facility_structure'; group.add(staticRoot);
+  const lights = [], fixtures = [], batches = new Map(), nearBirds = [], flocks = [];
+  let running = false, elapsed = 0, reveal = 0, idle = 0;
+  const diagnostics = {
+    status: 'structure-review', visualApproval: false, dimensionsMeters: [44, 18, 44],
+    realParallax: true, architectureDrawCalls: 0, pigeonCount: 0,
+    sourceTriangles: 0, birdDrawCalls: 0, bakedFarPose: true,
+    nearRigHeadTurn: false, note: 'Runtime technical validation is not visual acceptance.'
+  };
+
+  const concrete = options.materials?.wallMaterial?.clone() || new THREE.MeshStandardMaterial({ roughness: .93 });
+  concrete.name = 'facility_concrete'; concrete.color.set('#647077'); concrete.roughness = .91;
+  concrete.normalScale?.set(.15, .15); concrete.aoMapIntensity = .22;
+  const stone = concrete.clone(); stone.name = 'worn_perch_edges'; stone.color.set('#8c9494');
+  const floorMat = concrete.clone(); floorMat.name = 'service_floor'; floorMat.color.set('#343d42'); floorMat.roughness = .8;
+  const metal = new THREE.MeshStandardMaterial({ name: 'powder_coated_steel', color: '#233239', roughness: .61, metalness: .67 });
+  const edge = new THREE.MeshStandardMaterial({ name: 'worn_steel_edges', color: '#748286', roughness: .52, metalness: .8 });
+  const black = new THREE.MeshStandardMaterial({ name: 'recesses', color: '#080c0e', roughness: .96 });
+  const lightMats = Array.from({ length: 5 }, (_, i) => new THREE.MeshStandardMaterial({
+    name: 'facility_light_bank_' + i, color: '#d0e4e8', emissive: '#c5e0e9', emissiveIntensity: 0, roughness: .5
+  }));
+  const scratch = new THREE.Object3D();
+
+  function add(g, mat, p = [0, 0, 0], r = [0, 0, 0]) {
+    scratch.position.fromArray(p); scratch.rotation.set(...r); scratch.scale.set(1, 1, 1); scratch.updateMatrix();
+    g.applyMatrix4(scratch.matrix);
+    let geometry = g.index ? g.toNonIndexed() : g;
+    if (geometry !== g) g.dispose();
+    // All structural surfaces use metre-based UVs, including extruded profiles.
+    const positions = geometry.getAttribute('position'), normals = geometry.getAttribute('normal');
+    const uv = new Float32Array(positions.count * 2);
+    for (let i = 0; i < positions.count; i++) {
+      const nx = Math.abs(normals.getX(i)), ny = Math.abs(normals.getY(i)), nz = Math.abs(normals.getZ(i));
+      uv[i * 2] = nx > ny && nx > nz ? positions.getZ(i) : positions.getX(i);
+      uv[i * 2 + 1] = ny > nx && ny > nz ? positions.getZ(i) : positions.getY(i);
+    }
+    geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    geometry.clearGroups();
+    if (!batches.has(mat)) batches.set(mat, []); batches.get(mat).push(geometry);
+  }
+  const box = (s, p, m, r) => add(new THREE.BoxGeometry(...s), m, p, r);
+  function bevelBox(s, p, mat, r = [0, 0, 0], bevel = .012) {
+    const [w, h, d] = s, shape = new THREE.Shape();
+    shape.moveTo(-w / 2 + bevel, -h / 2); shape.lineTo(w / 2 - bevel, -h / 2);
+    shape.quadraticCurveTo(w / 2, -h / 2, w / 2, -h / 2 + bevel);
+    shape.lineTo(w / 2, h / 2 - bevel); shape.quadraticCurveTo(w / 2, h / 2, w / 2 - bevel, h / 2);
+    shape.lineTo(-w / 2 + bevel, h / 2); shape.quadraticCurveTo(-w / 2, h / 2, -w / 2, h / 2 - bevel);
+    shape.lineTo(-w / 2, -h / 2 + bevel); shape.quadraticCurveTo(-w / 2, -h / 2, -w / 2 + bevel, -h / 2);
+    const g = new THREE.ExtrudeGeometry(shape, { depth: d - 2 * bevel, steps: 1, bevelEnabled: true, bevelSize: bevel, bevelThickness: bevel, bevelSegments: 1, curveSegments: 2 });
+    g.translate(0, 0, -d / 2 + bevel); add(g, mat, p, r);
+  }
+  function rod(a, b, radius, mat, sides = 8) {
+    const av = new THREE.Vector3(...a), bv = new THREE.Vector3(...b), delta = bv.clone().sub(av);
+    const g = new THREE.CylinderGeometry(radius, radius, delta.length(), sides, 1);
+    g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize()));
+    g.translate(...av.add(bv).multiplyScalar(.5).toArray()); add(g, mat);
+  }
+  function arcProfile(inner, outer, top, depth, material, halfAngle = .66, segments = 56) {
+    const shape = new THREE.Shape();
+    for (let i = 0; i <= segments; i++) {
+      const a = -halfAngle + i / segments * halfAngle * 2;
+      const p = [Math.sin(a) * outer, Math.cos(a) * outer];
+      if (i === 0) shape.moveTo(...p); else shape.lineTo(...p);
+    }
+    for (let i = segments; i >= 0; i--) {
+      const a = -halfAngle + i / segments * halfAngle * 2; shape.lineTo(Math.sin(a) * inner, Math.cos(a) * inner);
+    }
+    shape.closePath();
+    const g = new THREE.ExtrudeGeometry(shape, { depth, steps: 1, bevelEnabled: true, bevelSegments: 1, bevelSize: .012, bevelThickness: .012, curveSegments: 1 });
+    add(g, material, [0, top, 6.8], [Math.PI / 2, 0, 0]);
+  }
+  function arcRail(radius, y, mat, tube = .028, halfAngle = .66) {
+    const points = [];
+    for (let i = 0; i <= 64; i++) {
+      const a = -halfAngle + i / 64 * halfAngle * 2;
+      points.push(new THREE.Vector3(Math.sin(a) * radius, y, 6.8 + Math.cos(a) * radius));
+    }
+    add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 64, tube, 6, false), mat);
+  }
+
+  // A sunken technical basin emphasizes the elevated exhibit window and tiers.
+  box([44, .25, 44], [0, -1.575, 27.8], floorMat);
+  box([44, .3, 44], [0, 18.15, 27.8], concrete);
+  box([44, 19.6, .38], [0, 8.25, 49.8], concrete);
+  for (const x of [-22.2, 22.2]) box([.4, 19.6, 44], [x, 8.25, 27.8], concrete);
+  // Back of the exhibit facade is cut around the existing real window.
+  for (const x of [-12, 12]) box([20.6, 18, .35], [x, 8.3, 6.15], concrete);
+  box([3.4, 15.45, .35], [0, 10.275, 6.15], concrete);
+  box([3.4, 1.8, .35], [0, -.42, 6.15], concrete);
+  for (const x of [-1.69, 1.69]) bevelBox([.075, 1.83, .28], [x, 1.32, 5.99], edge, undefined, .007);
+
+  // Curved concrete seating/perch terraces. Shadow gaps and coping are separate
+  // physical layers, not stripes painted onto a large box.
+  const rows = [];
+  for (let row = 0; row < 14; row++) {
+    const radius = 5.2 + row * 2.12, y = -.48 + row * .78, bank = Math.min(4, Math.floor(row / 3));
+    rows.push({ radius, y, bank });
+    arcProfile(radius, radius + 1.74, y, y + 1.42, concrete);
+    arcProfile(radius - .035, radius + .32, y + .05, .08, stone);
+    arcProfile(radius + .02, radius + .08, y - .12, .028, black);
+    arcProfile(radius + .055, radius + .08, y - .14, .016, lightMats[bank]);
+    // Guard rails punctuate scale, while low ledges remain natural bird perches.
+    if (row % 3 === 2) {
+      arcRail(radius + 1.59, y + .9, metal); arcRail(radius + 1.59, y + .49, metal, .015);
+      for (let j = 0; j <= 20; j++) {
+        const a = -.66 + j / 20 * 1.32, x = Math.sin(a) * (radius + 1.59), z = 6.8 + Math.cos(a) * (radius + 1.59);
+        rod([x, y, z], [x, y + .9, z], .019, metal);
+        bevelBox([.1, .013, .1], [x, y + .012, z], edge, undefined, .004);
+      }
+    }
+  }
+
+  // Near service rail: actual 30cm adult pigeons read clearly at 2–4m distance.
+  bevelBox([4.8, .08, .44], [0, .63, 8.25], metal);
+  bevelBox([4.78, .02, .43], [0, .685, 8.25], stone, undefined, .005);
+  for (const x of [-2.05, 2.05]) rod([x, -1.4, 8.25], [x, .63, 8.25], .045, metal);
+  rod([-2.35, .18, 8.25], [2.35, .18, 8.25], .023, metal);
+  for (const x of [-1.9, 1.9]) {
+    bevelBox([.27, .31, .11], [x, .42, 8.09], metal);
+    for (let i = 0; i < 5; i++) box([.22, .012, .018], [x, .33 + i * .04, 8.025], black);
+  }
+
+  // Steel roof trusses and service galleries remain visibly three-dimensional
+  // when the player moves sideways along the window.
+  for (let z = 11; z < 49; z += 7.2) {
+    for (const y of [15.8, 17.2]) bevelBox([43.6, .18, .2], [0, y, z], metal);
+    for (let x = -21.6; x < 21.6; x += 3.6) {
+      rod([x, 15.85, z], [x + 1.8, 17.15, z], .045, metal);
+      rod([x + 1.8, 17.15, z], [x + 3.6, 15.85, z], .045, metal);
+    }
+    for (const x of [-21.8, 21.8]) {
+      bevelBox([.42, 17.4, .55], [x, 7.25, z], metal);
+      bevelBox([.7, .08, .85], [x, -1.38, z], edge);
+    }
+  }
+  for (const x of [-20.6, 20.6]) {
+    bevelBox([1.25, .18, 38], [x, 12.15, 28], metal);
+    for (const y of [12.65, 13.15]) rod([x - Math.sign(x) * .57, y, 9], [x - Math.sign(x) * .57, y, 47], .027, edge);
+    for (let z = 9; z < 48; z += 1.9) rod([x - Math.sign(x) * .57, 12.2, z], [x - Math.sign(x) * .57, 13.15, z], .022, metal);
+    for (let j = 0; j < 3; j++) rod([x, 16.7 + .2 * j, 8], [x, 16.7 + .2 * j, 49], .055 - j * .01, metal, 10);
+  }
+  // Panel joints, gutter drains and inset equipment doors give the large volume
+  // consistent construction scale without additional texture downloads.
+  for (let x = -20; x <= 20; x += 4) {
+    box([.023, 18.7, .02], [x, 8.25, 49.59], black);
+    bevelBox([1.15, 2.25, .08], [x, 11.92, 49.54], metal);
+    bevelBox([.025, .36, .04], [x + .42, 11.85, 49.48], edge, undefined, .004);
+  }
+  for (let z = 10; z < 50; z += 4) {
+    for (const x of [-21.98, 21.98]) box([.02, 19, .022], [x, 8.25, z], black);
+    for (const x of [-3.6, 3.6]) for (let i = 0; i < 9; i++) box([.25, .008, .025], [x, -1.444, z + i * .045], black);
+  }
+
+  // Five emissive banks, with only three actual analytic sources. Each source
+  // is aimed into the facility to prevent illumination of the closed curtains.
+  for (let bank = 0; bank < 5; bank++) {
+    const z = 11 + bank * 7.1;
+    for (const x of [-13, -6.5, 0, 6.5, 13]) {
+      bevelBox([1.7, .12, .32], [x, 15.65, z], metal);
+      box([1.57, .022, .23], [x, 15.577, z], lightMats[bank]);
+      rod([x, 15.71, z], [x, 16.45, z], .012, metal);
+    }
+  }
+  for (let i = 0; i < 3; i++) {
+    const light = new THREE.RectAreaLight('#b7d1df', 0, 25, 2.5);
+    light.position.set(0, 14.7, 14 + i * 11); light.rotation.x = -Math.PI / 2;
+    light.name = 'facility_ceiling_bank_' + i; light.userData.facility = true;
+    group.add(light); lights.push(light); fixtures.push({ light, delay: 1.5 + i * 1.75, level: [11, 16, 19][i] });
+  }
+  const spill = new THREE.SpotLight('#a8c6e2', 0, 10, .8, .7, 2);
+  spill.position.set(0, 3.2, 8.1); spill.target.position.set(0, .8, 3.3);
+  spill.name = 'facility_window_spill'; spill.castShadow = true;
+  spill.shadow.mapSize.set(512, 512); spill.shadow.camera.near = .2; spill.shadow.camera.far = 10;
+  spill.shadow.bias = -.00008; spill.shadow.normalBias = .003;
+  group.add(spill, spill.target); lights.push(spill);
+  fixtures.push({ light: spill, delay: .65, level: 24 });
+
+  for (const [mat, list] of batches) {
+    const geometry = mergeGeometries(list, false); list.forEach(g => g.dispose());
+    if (!geometry) continue;
+    geometry.computeBoundingSphere(); geometry.computeBoundingBox();
+    const mesh = new THREE.Mesh(geometry, mat); mesh.name = mat.name;
+    mesh.castShadow = false; mesh.receiveShadow = true; staticRoot.add(mesh);
+  }
+  diagnostics.architectureDrawCalls = staticRoot.children.length;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(6.4, .8), textMaterial('OBSERVATION / 049'));
+  sign.position.set(0, 13.1, 49.55); sign.rotation.y = Math.PI; staticRoot.add(sign);
+
+  // Each row is separately culled; a single giant instanced bounding box would
+  // submit the entire flock when only a narrow window is visible.
+  let pigeonStatus = { state: 'loading', error: null, source: 'assets/pigeon.glb' };
+  try {
+    const url = options.pigeonUrl || new URL('../assets/pigeon.glb', import.meta.url).href;
+    const loader = new GLTFLoader();
+    const gltf = await loader.loadAsync(url);
+    const original = gltf.scene; original.updateMatrixWorld(true);
+    // The source viewer supplied a photographic albedo as an emissive map.
+    // Retain its authored PBR textures but disable self-illumination so real
+    // pigeons become visible when the facility lights turn on, not beforehand.
+    const adaptedMaterials = new Map();
+    original.traverse(n => {
+      if (!n.isMesh) return;
+      const adapt = material => {
+        if (!adaptedMaterials.has(material)) { const copy = material.clone(); copy.emissiveIntensity = 0; adaptedMaterials.set(material, copy); }
+        return adaptedMaterials.get(material);
+      };
+      n.material = Array.isArray(n.material) ? n.material.map(adapt) : adapt(n.material);
+    });
+    original.traverse(n => { if (n.isSkinnedMesh) n.skeleton.update(); });
+    const bounds = new THREE.Box3().setFromObject(original), size = bounds.getSize(new THREE.Vector3());
+    if (!Number.isFinite(size.y) || size.y <= 0) throw new Error('Pigeon model has no measurable geometry.');
+    const scale = .31 / size.y, center = bounds.getCenter(new THREE.Vector3());
+    const normalize = new THREE.Matrix4().makeScale(scale, scale, scale);
+    normalize.multiply(new THREE.Matrix4().makeTranslation(-center.x, -bounds.min.y, -center.z));
+    const authoredFacingYaw = options.pigeonFacingYaw ?? 0;
+    const primitives = [];
+    original.traverse(node => {
+      if (!node.isMesh || !node.geometry?.attributes.position) return;
+      const geometry = node.geometry.clone(), p = geometry.attributes.position;
+      if (node.isSkinnedMesh) {
+        const point = new THREE.Vector3();
+        for (let i = 0; i < p.count; i++) { point.fromBufferAttribute(p, i); node.applyBoneTransform(i, point); p.setXYZ(i, point.x, point.y, point.z); }
+        geometry.deleteAttribute('skinIndex'); geometry.deleteAttribute('skinWeight'); geometry.computeVertexNormals();
+      }
+      geometry.applyMatrix4(new THREE.Matrix4().multiplyMatrices(normalize, node.matrixWorld));
+      // Original PBR maps and authored mesh topology remain unchanged.
+      geometry.morphAttributes = {};
+      primitives.push({ geometry, material: node.material });
+      diagnostics.sourceTriangles += (geometry.index?.count || geometry.attributes.position.count) / 3;
+    });
+    if (!primitives.length) throw new Error('Pigeon asset has no usable meshes.');
+    let lodGeometries = null;
+    if (primitives.length === 1) {
+      try {
+        const reduced = await Promise.all(['medium','far'].map(async level => {
+          const response = await fetch(new URL('../assets/pigeon-lod-' + level + '.json', import.meta.url));
+          if (!response.ok) throw Error('LOD '+level+' HTTP '+response.status);
+          const data = await response.json();
+          if (!data.userData?.sourceUvChannelsIdentical) throw Error('LOD UV correspondence is not verified.');
+          const geometry = new THREE.BufferGeometryLoader().parse(data);
+          // Source UV0/1/2/3 were verified byte-identical offline. Reuse the
+          // reduced UV attribute for its original roughness/other map channels.
+          for (const name of ['uv1','uv2','uv3']) geometry.setAttribute(name, geometry.attributes.uv);
+          geometry.computeBoundingSphere(); geometry.computeBoundingBox(); return geometry;
+        }));
+        lodGeometries = [primitives[0].geometry, ...reduced];
+        diagnostics.lodTriangles = lodGeometries.map(g => (g.index?.count || g.attributes.position.count) / 3);
+        diagnostics.lodStatus = 'source-derived offline edge collapses; original textures; 10m / 17m row distance thresholds';
+      } catch(error) { diagnostics.lodStatus = 'full source fallback: '+String(error.message || error); }
+    }
+    const dummy = new THREE.Object3D();
+    for (let row = 0; row < rows.length; row++) {
+      const { radius, y } = rows[row], count = 11 + row * 3, birds = [];
+      for (let i = 0; i < count; i++) {
+        const a = -.625 + (i + .5) / count * 1.25;
+        const r = radius + .18 + Math.sin(i * 9.19 + row) * .05;
+        const x = Math.sin(a) * r, z = 6.8 + Math.cos(a) * r;
+        const face = Math.atan2(WINDOW.x - x, WINDOW.z - z) + authoredFacingYaw;
+        birds.push({ x, y: y + .1, z, base: face + Math.sin(i * 1.83 + row * 2.7) * 1.8, face, phase: i * 2.1 + row * 3.4, scale: .91 + ((i * 13 + row * 7) % 11) / 65 });
+      }
+      const meshes = primitives.map(primitive => {
+        const mesh = new THREE.InstancedMesh(primitive.geometry, primitive.material, count);
+        mesh.name = 'adult_pigeons_rank_' + row; mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        mesh.castShadow = false; mesh.receiveShadow = true; mesh.userData.excludeRoomAO = true;
+        for (let i = 0; i < count; i++) {
+          const b = birds[i]; dummy.position.set(b.x, b.y, b.z); dummy.rotation.set(0, b.base, 0); dummy.scale.setScalar(b.scale); dummy.updateMatrix(); mesh.setMatrixAt(i, dummy.matrix);
+        }
+        mesh.computeBoundingSphere(); mesh.computeBoundingBox(); group.add(mesh); return mesh;
+      });
+      const initialLod = lodGeometries ? row < 2 ? 0 : row < 5 ? 1 : 2 : 0;
+      if(lodGeometries) meshes[0].geometry = lodGeometries[initialLod];
+      flocks.push({ birds, meshes, row, lodGeometries, lod: initialLod, center: new THREE.Vector3(0, y, 6.8 + radius) }); diagnostics.pigeonCount += count; diagnostics.birdDrawCalls += meshes.length;
+    }
+    for (let i = 0; i < 7; i++) {
+      const pivot = new THREE.Group(); pivot.name = 'near_pigeon_' + i;
+      const rig = cloneRig(original); rig.position.set(-center.x * scale, -bounds.min.y * scale, -center.z * scale); rig.scale.setScalar(scale); pivot.add(rig);
+      pivot.position.set(-1.92 + i * .64, .699, 8.25 + Math.sin(i * 5) * .07);
+      pivot.rotation.y = Math.PI + authoredFacingYaw + Math.sin(i * 1.7) * 1.4;
+      const base = pivot.rotation.y, neck = rig.getObjectByName('Chicken_Neck_01_02SHJnt_49') || rig.getObjectByName('Chicken_Neck_01_01SHJnt_50');
+      const neckRotation = neck?.quaternion.clone();
+      rig.traverse(n => { if (n.isMesh) { n.castShadow = false; n.receiveShadow = true; n.frustumCulled = false; } });
+      const targetYaw = Math.atan2(-pivot.position.x, 5.8 - pivot.position.z) + authoredFacingYaw;
+      // atan2 wraps at PI; interpolate the shortest arc instead of spinning a
+      // near bird almost one full revolution at the center of the window.
+      const face = base + Math.atan2(Math.sin(targetYaw - base), Math.cos(targetYaw - base));
+      group.add(pivot); nearBirds.push({ pivot, rig, base, face, neck, neckRotation, phase: i * 2.73 });
+      diagnostics.pigeonCount++;
+    }
+    diagnostics.nearRigHeadTurn = nearBirds.some(b => b.neck);
+    diagnostics.pigeonSizeMeters = size.multiplyScalar(scale).toArray();
+    diagnostics.animationsAvailable = gltf.animations.map(a => a.name);
+    diagnostics.nearAnimation = 'Original neck rig leads the short body turn; world-vertical yaw preserves bind rotation. No walking clip played on a stationary perch.';
+    diagnostics.farAnimation = 'Source-derived static pose instancing; body orientation only, not skeletal head animation.';
+    diagnostics.materialAdaptation = 'Original source emissive contribution disabled; original feather baseColor and roughness maps retained.';
+    diagnostics.pigeonTriangleBudget = 7 * diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
+    pigeonStatus = { state: 'loaded', error: null, source: url, needsVisualApproval: true };
+    diagnostics.status = 'awaiting-visual-review';
+  } catch (error) {
+    pigeonStatus = { state: 'missing', error: String(error.message || error), source: options.pigeonUrl || 'assets/pigeon.glb' };
+    diagnostics.status = 'blocked-missing-pigeon';
+  }
+
+  let birdAccumulator = 0;
+  function animateBirds(dt) {
+    idle += dt; birdAccumulator += dt;
+    const attention = ease((elapsed - 6.8) / 1.15);
+    const headAttention = ease((elapsed - 6.55) / .7);
+    const worldRotation = new THREE.Quaternion(), neckOffset = new THREE.Quaternion(), yawAxis = new THREE.Vector3();
+    for (const bird of nearBirds) {
+      bird.pivot.rotation.y = THREE.MathUtils.lerp(bird.base, bird.face, attention);
+      if (bird.neck && bird.neckRotation) {
+        bird.neck.quaternion.copy(bird.neckRotation);
+        const amplitude = (1 - attention) * .11;
+        bird.pivot.updateMatrixWorld(true);
+        bird.neck.parent.getWorldQuaternion(worldRotation).invert();
+        yawAxis.set(0, 1, 0).applyQuaternion(worldRotation).normalize();
+        const headLead = CLAMP(bird.face - bird.base, -.6, .6) * headAttention * (1 - attention);
+        neckOffset.setFromAxisAngle(yawAxis, headLead + Math.sin(idle * .8 + bird.phase) * amplitude);
+        bird.neck.quaternion.premultiply(neckOffset);
+      }
+      bird.pivot.updateMatrix(); bird.rig.updateMatrixWorld(true);
+    }
+    // The distant flock updates at 8 Hz; near rig motion remains frame-smooth.
+    if (birdAccumulator < .125) return; birdAccumulator = 0;
+    const dummy = scratch;
+    for (const flock of flocks) {
+      for (let i = 0; i < flock.birds.length; i++) {
+        const b = flock.birds[i], turning = ease((elapsed - 6.8 - flock.row * .018) / 1.15);
+        dummy.position.set(b.x, b.y + Math.sin(idle * .7 + b.phase) * .003 * (1 - turning), b.z);
+        dummy.rotation.set(0, THREE.MathUtils.lerp(b.base, b.face, turning) + Math.sin(idle * .46 + b.phase) * .035 * (1 - turning), 0);
+        dummy.scale.setScalar(b.scale); dummy.updateMatrix();
+        for (const mesh of flock.meshes) mesh.setMatrixAt(i, dummy.matrix);
+      }
+      for (const mesh of flock.meshes) mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+  function applyReveal() {
+    for (let i = 0; i < lightMats.length; i++) lightMats[i].emissiveIntensity = 2.6 * ease((elapsed - .9 - i * 1.13) / .62);
+    for (const fixture of fixtures) fixture.light.intensity = fixture.level * ease((elapsed - fixture.delay) / 1.1);
+    reveal = ease(elapsed / 7.5);
+  }
+  function reset() {
+    running = false; elapsed = idle = birdAccumulator = reveal = 0;
+    for (const mat of lightMats) mat.emissiveIntensity = 0;
+    for (const light of lights) light.intensity = 0;
+    animateBirds(.13);
+  }
+  reset();
+  return {
+    group, ready: pigeonStatus.state === 'loaded', pigeonStatus, diagnostics, lights,
+    get revealAmount() { return reveal; }, get revealTime() { return elapsed; },
+    startReveal() { running = true; elapsed = 0; },
+    update(dt, camera) {
+      const step = CLAMP(dt, 0, .1);
+      if (running) {
+        elapsed += step; applyReveal(); animateBirds(step);
+        if(camera) {
+          for(const flock of flocks) {
+            if(!flock.lodGeometries) continue;
+            const distance = camera.position.distanceTo(flock.center);
+            // Hysteresis stops tiny position changes flickering between levels.
+            let desired = distance < 10 ? 0 : distance < 17 ? 1 : 2;
+            if(desired > flock.lod && distance < (flock.lod === 0 ? 10.4 : 17.4)) desired = flock.lod;
+            if(desired < flock.lod && distance > (flock.lod === 1 ? 9.6 : 16.6)) desired = flock.lod;
+            if(desired !== flock.lod) { flock.lod = desired; flock.meshes[0].geometry = flock.lodGeometries[desired]; }
+          }
+          diagnostics.pigeonTriangleBudget = 7 * diagnostics.sourceTriangles + flocks.reduce((sum, f) => sum + f.birds.length * (f.meshes[0].geometry.index?.count || f.meshes[0].geometry.attributes.position.count) / 3, 0);
+        }
+      }
+      return running;
+    },
+    reset,
+    revealInstant() { running = true; elapsed = 12; applyReveal(); animateBirds(.13); },
+    dispose() {
+      group.removeFromParent();
+      const geoms = new Set(), mats = new Set();
+      group.traverse(n => { if (n.geometry) geoms.add(n.geometry); if (n.material) (Array.isArray(n.material) ? n.material : [n.material]).forEach(m => mats.add(m)); });
+      geoms.forEach(g => g.dispose()); mats.forEach(m => m.dispose());
+    }
+  };
+}

@@ -1,0 +1,25 @@
+Pigeon — kenchoo
+https://sketchfab.com/3d-models/pigeon-ddd5ef4a94eb4159937a9de25c45697c
+https://sketchfab.com/kenchoo
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The author credits the underlying model "Pigeon #1" by ₦₥₵ ฿₵:
+https://skfb.ly/oQsJv
+Creative Commons Attribution 4.0 International.
+
+Retrieved original Sketchfab glTF distribution from the publicly available mirror:
+https://github.com/water-melonie/Dating-Sim/tree/5b66a1389ab54bc43d3680925e23b6b427bfd03f/assets/models/pigeon
+The mirror's scene.gltf asset.extras and license.txt both identify the same author,
+source model and CC BY 4.0 license. The original source page identifies the
+underlying Pigeon #1 model and its CC BY 4.0 attribution.
+
+Changes for HUMAN FARM Chapter 01 (2026-12-07): original glTF JSON, geometry,
+skeleton, animation and original texture bytes packed into one GLB container.
+No geometry or texture simplification or generative modification was performed.
+Runtime scaling, instance placement and gaze animation may be applied by the game.
+
+SHA-256 pigeon.glb:
+63ecd644ee5ed01abbd74d737525bc32355364ca822e8099a89ac524911f3ada
+File size: 1,533,444 bytes. Triangles: 6,928. Materials: 1.
+Embedded PNG textures: 2. Animation: "Animation", 7.458333 seconds.

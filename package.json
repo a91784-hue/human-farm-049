@@ -1,0 +1,9 @@
+{
+  "name": "human-farm-chapter-01",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "python -m http.server 8049"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "source": "pigeon.glb",
+  "sourceTriangles": 6928,
+  "sourceVertices": 4145,
+  "sourceUvChannelsIdentical": true,
+  "method": "Official Three.js r180 SimplifyModifier; source mesh edge collapses, UVs and material retained; silhouette projections use posed original geometry.",
+  "results": [
+    {
+      "level": "medium",
+      "triangles": 2804,
+      "vertices": 2081,
+      "bounds": {
+        "min": [
+          -0.056537020951509476,
+          -2.91903350449485e-12,
+          -0.21412135660648346
+        ],
+        "max": [
+          0.056537024676799774,
+          0.3100000023841858,
+          0.21412090957164764
+        ]
+      },
+      "silhouetteIoU128px": [
+        0.99341,
+        0.99592,
+        0.9982,
+        0.99383,
+        0.99203,
+        0.99661,
+        0.9991,
+        0.99767
+      ],
+      "minSilhouetteIoU": 0.99203
+    },
+    {
+      "level": "far",
+      "triangles": 1627,
+      "vertices": 1362,
+      "bounds": {
+        "min": [
+          -0.05622626096010208,
+          -2.91903350449485e-12,
+          -0.21412135660648346
+        ],
+        "max": [
+          0.05617106333374977,
+          0.30981868505477905,
+          0.21386516094207764
+        ]
+      },
+      "silhouetteIoU128px": [
+        0.97926,
+        0.98549,
+        0.99506,
+        0.98655,
+        0.97324,
+        0.98872,
+        0.99638,
+        0.99302
+      ],
+      "minSilhouetteIoU": 0.97324
+    }
+  ]
+}

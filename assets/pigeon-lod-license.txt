@@ -1,0 +1,34 @@
+Pigeon distance LOD derivatives — CHAPTER 01
+
+Original: Pigeon by kenchoo, including the credited underlying Pigeon #1 model,
+CC BY 4.0.
+See pigeon-license.txt for the original source and full attribution.
+The original pigeon.glb is unchanged.
+
+Derivatives: pigeon-lod-medium.json and pigeon-lod-far.json.
+These contain the original skinned mesh's bind-pose vertices, transformed into
+metres and reduced with Three.js r180 SimplifyModifier (MIT). They are not
+procedural replacement models or image cards. Original feather baseColor and
+roughness textures remain shared with the unmodified full model.
+
+Modifications: baked skin bind pose and node transforms, normalized standing
+height to 0.31m, removed unused skin/morph attributes from distant rigid copies,
+collapsed mesh edges to 2,804 / 1,627 triangles, retained texture coordinates.
+Original UV0/1/2/3 arrays were verified identical; runtime reuses reduced UV0
+for those corresponding material channels. Near birds retain the complete rig.
+
+Runtime material adjustment: source photographic self-emission disabled on all
+pigeons so the models respond to actual facility lights. Source textures remain
+unchanged. Near birds receive additive neck movement; far birds use rigid turns.
+
+Geometry-only verification: pigeon-lod-report.json contains eight 128px
+silhouette overlap checks against the original posed mesh. This does not replace
+an in-game review of lighting, texture fidelity, or frame time.
+
+Reproduction: node tools/create-pigeon-lod.mjs
+Simplifier source (Three.js r180, MIT):
+https://github.com/mrdoob/three.js/blob/r180/examples/jsm/modifiers/SimplifyModifier.js
+Vendored copy: tools/vendor/SimplifyModifier.js (only imports adapted locally).
+Three.js license: ../LICENSE-three.txt
+Derivative pigeon geometry remains attributed under CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
