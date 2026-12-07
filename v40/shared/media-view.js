@@ -39,7 +39,7 @@ export function createMediaView({cctv, farm, camera, document: doc = document}) 
     const panel=screen==='device'?$('device-screen'):screen==='archive'?$('archive-screen'):null;
     overlayId=panel?(screen==='archive'?'archive049':cctv.selected):null;
     const video=overlayId?feeds.getVideoElement(overlayId):null, info=overlayId?feeds.getStatus(overlayId):null;
-    if(panel){
+    if(panel&&shell.parentElement!==panel){
       panel.insertBefore(shell,panel.querySelector('.terminal-copy'));
       panel.insertBefore(status,panel.querySelector('.terminal-copy'));
       panel.insertBefore(actions,panel.querySelector('.terminal-copy'));

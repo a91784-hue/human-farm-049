@@ -2,27 +2,27 @@ import * as THREE from 'room-module-2';
 import { GLTFLoader } from 'room-module-23';
 import { RoomEnvironment } from 'room-module-24';
 import { RectAreaLightUniformsLib } from 'room-module-25';
-import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js?v=20261207.40';
-import { createHorrorCameraMotion } from '../shared/camera.js?v=20261207.40';
-import { createSceneProfiler } from '../shared/performance.js?v=20261207.40';
-import { readProgress,writeProgress } from '../shared/progress.js?v=20261207.40';
-import { createChapter02 } from '../chapter02/scene.js?v=20261207.40';
-import { createCorridorState } from '../chapter02/state.js?v=20261207.40';
+import { createGamePipeline,freezeStaticObjects,disableUnusedLight } from '../shared/rendering.js?v=20261207.41';
+import { createHorrorCameraMotion } from '../shared/camera.js?v=20261207.41';
+import { createSceneProfiler } from '../shared/performance.js?v=20261207.41';
+import { readProgress,writeProgress } from '../shared/progress.js?v=20261207.41';
+import { createChapter02 } from '../chapter02/scene.js?v=20261207.41';
+import { createCorridorState } from '../chapter02/state.js?v=20261207.41';
 import { createCurtainController } from '../../src/room-module-5.js';
 import { mergeStaticModel } from '../../src/room-module-21.js';
-import { buildArchitecture } from '../chapter02/architecture.js?v=20261207.40';
-import { createFacility } from './facility.js?v=20261207.40';
-import { createChapterAudio } from './audio.js?v=20261207.40';
-import { createChapterState } from './state.js?v=20261207.40';
-import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.40';
-import { createChapter03 } from '../chapter03/scene.js?v=20261207.40';
-import { createCCTV } from '../chapter03/cctv.js?v=20261207.40';
-import { createControlRoomState } from '../chapter03/state.js?v=20261207.40';
-import { optimizeModelTextures } from '../shared/resources.js?v=20261207.40';
-import { createFarmState } from '../chapter04/state.js?v=20261207.40';
-import { createChapter04 } from '../chapter04/scene.js?v=20261207.40';
-import { createMediaView } from '../shared/media-view.js?v=20261207.40';
-import { createFlashlight } from '../shared/flashlight.js?v=20261207.40';
+import { buildArchitecture } from '../chapter02/architecture.js?v=20261207.41';
+import { createFacility } from './facility.js?v=20261207.41';
+import { createChapterAudio } from './audio.js?v=20261207.41';
+import { createChapterState } from './state.js?v=20261207.41';
+import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.41';
+import { createChapter03 } from '../chapter03/scene.js?v=20261207.41';
+import { createCCTV } from '../chapter03/cctv.js?v=20261207.41';
+import { createControlRoomState } from '../chapter03/state.js?v=20261207.41';
+import { optimizeModelTextures } from '../shared/resources.js?v=20261207.41';
+import { createFarmState } from '../chapter04/state.js?v=20261207.41';
+import { createChapter04 } from '../chapter04/scene.js?v=20261207.41';
+import { createMediaView } from '../shared/media-view.js?v=20261207.41';
+import { createFlashlight } from '../shared/flashlight.js?v=20261207.41';
 
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
 const dev=params.get('dev')==='1',review=params.get('review')==='facility';
@@ -254,7 +254,7 @@ function updatePrompt(){
   if(activeChapter===4){
     const actions=farmStory.availableActions;
     for(const [id,anchor,name,range] of [['reveal-door','revealDoor','관찰문 열기',1.9],['feeding-apparatus','feedingPanel','급여 장치 확인',1.9],['emergency-lever','lever','비상 레버 당기기',1.9],['cell049','cell049','049 표찰 확인',2.3]]){
-      if(actions.includes(id)&&targetAt(farm.anchors[anchor],range,.5)){interactable=id;label=name;break;}
+      if(actions.includes(id)&&targetAt(farm.anchors[anchor],range,.7)){interactable=id;label=name;break;}
     }
   }else if(activeChapter===3){
     for(const [id,name] of [['monitor','모니터 확인'],['archive','이전 기록 확인'],['unlock','출입 장치 조작']])if(targetAt(controlRoom.anchors[id],id==='unlock'?1.85:2,.55)){interactable=id;label=name;break;}
