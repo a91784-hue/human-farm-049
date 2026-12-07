@@ -23,7 +23,7 @@ test('control booth retains a collision-safe central route and opens the next pa
   room.reset();assert.equal(room.exitDoor.amount,0);room.dispose();assert.equal(scene.children.length,0);
 });
 
-test('CCTV uses one target, restores renderer and source visibility, and stops entirely away from the monitor',async()=>{
+test('CCTV caches 20 seconds of unchanged 049, caps dirty refreshes, and restores renderer/source state',async()=>{
   const scene=new THREE.Scene(),room=createChapter03(scene),oldTarget={name:'main'},viewport=new THREE.Vector4(0,0,1920,1080),scissor=viewport.clone();
   let renderTarget=oldTarget,scissorTest=true,renderCount=0,restores=0;
   const renderer={autoClear:false,shadowMap:{autoUpdate:true,needsUpdate:true},
@@ -37,13 +37,24 @@ test('CCTV uses one target, restores renderer and source visibility, and stops e
   assert.equal(renderTarget,oldTarget);assert.deepEqual(viewport.toArray(),[0,0,1920,1080]);assert.equal(renderer.autoClear,false);
   assert.equal(renderer.shadowMap.needsUpdate,true);assert.equal(scissorTest,true);assert.equal(scene.userData.capture,false);assert.ok(room.screenMeshes.every(screen=>screen.visible));
   for(let i=0;i<100;i++)cctv.update(.01,{active:true,viewing:false});assert.equal(renderCount,4);
-  for(let i=0;i<100;i++)cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,2);
-  cctv.setFeed('archive049');for(let i=0;i<100;i++)cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,2);
-  cctv.setFeed('047');cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,2);
-  cctv.setFeed('049');cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,3);
-  cctv.update(.016,{active:false,viewing:true});assert.equal(cctv.diagnostics.viewing,false);assert.equal(restores,renderCount);
-  cctv.release();assert.equal(cctv.diagnostics.renderTargets,0);cctv.update(1,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,3);
-  assert.equal(cctv.resume(),true);cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,4);assert.equal(cctv.diagnostics.renderTargets,1);
+  for(let i=0;i<2000;i++)cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,1);
+  assert.equal(room.screens[0].mesh.material.map,cctv.target.texture);
+  assert.equal(cctv.diagnostics.unchangedFramesSkipped,1999);
+  cctv.invalidate();cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,2);
+  for(let i=0;i<40;i++)cctv.update(.01,{active:true,viewing:true,sourceDirty:true});assert.equal(cctv.diagnostics.liveCaptures,2);
+  for(let i=0;i<10;i++)cctv.update(.01,{active:true,viewing:true,sourceDirty:true});assert.equal(cctv.diagnostics.liveCaptures,3);
+  for(let i=0;i<200;i++)cctv.update(.01,{active:true,viewing:true,sourceDirty:true});assert.equal(cctv.diagnostics.liveCaptures,7);
+  for(let i=0;i<100;i++)cctv.update(.01,{active:false,viewing:true,sourceDirty:true});assert.equal(cctv.diagnostics.liveCaptures,7);
+  assert.equal(cctv.diagnostics.viewing,false);assert.equal(restores,renderCount);
+  cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,8);
+  cctv.setFeed('archive049');for(let i=0;i<100;i++)cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,8);
+  cctv.setFeed('047');cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,8);
+  cctv.setFeed('049');cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,9);
+  for(let i=0;i<100;i++)cctv.update(.01,{active:true,viewing:false});
+  assert.equal(room.screens[0].mesh.material.map,cctv.stillTexture);
+  cctv.update(.01,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,10);
+  cctv.release();assert.equal(cctv.diagnostics.renderTargets,0);cctv.update(1,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,10);
+  assert.equal(cctv.resume(),true);cctv.update(.016,{active:true,viewing:true});assert.equal(cctv.diagnostics.liveCaptures,11);assert.equal(cctv.diagnostics.renderTargets,1);
   cctv.dispose();room.dispose();
 });
 

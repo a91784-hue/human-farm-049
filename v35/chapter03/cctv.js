@@ -9,7 +9,9 @@ export const CCTV_FEEDS = Object.freeze([
 
 // Four authored camera positions in the real apartment set, captured once to
 // one still atlas. The uniform units intentionally share the facility's room
-// layout. A SINGLE 512x288 target updates the selected live monitor at <=2 Hz.
+// layout. A SINGLE 512x288 target refreshes 049 on opening/selection or explicit
+// source invalidation, capped at 2 Hz. The vacant room stays unchanged during
+// CH3, so its previous GPU image is reused without rerendering the apartment.
 // No hidden per-monitor scenes, extra shadow maps, video decoders, or readbacks
 // occur in the interactive frame loop.
 export function createCCTV({renderer,scene,screens=[],screenMeshes=[],beforeCapture=null,onCapture=null}={}){
@@ -28,9 +30,10 @@ export function createCCTV({renderer,scene,screens=[],screenMeshes=[],beforeCapt
   stillTexture.generateMipmaps=false;stillTexture.minFilter=THREE.LinearFilter;stillTexture.magFilter=THREE.LinearFilter;
   const originals=new Map(displays.map(display=>[display.mesh,{uv:display.mesh.geometry.attributes.uv.array.slice(),map:display.mesh.material.map,color:display.mesh.material.color.clone()}]));
   const snapshots=new Map(),scratchViewport=new THREE.Vector4(),scratchScissor=new THREE.Vector4();
-  let selected='049',prepared=false,preparing=false,disposed=false,released=false,wasViewing=false,budget=0;
+  let selected='049',prepared=false,preparing=false,disposed=false,released=false,wasViewing=false,budget=.5,refreshPending=true;
   const diagnostics={width:512,height:288,renderTargets:1,maxLiveHz:2,liveCaptures:0,bootCaptures:0,
     readbacks:0,recursiveScreensHidden:displays.length,active:false,viewing:false,lastCaptureMs:0,totalCaptureMs:0,
+    refreshMode:'on-open-or-source-change',invalidations:0,unchangedFramesSkipped:0,
     colorBytes:512*288*4,stillAtlasBytes:1024*576*4,source:'Actual game room geometry; authored camera positions; fictional surveillance timestamps'};
   const canonical=id=>id==='own'?'049':id==='archive'?'archive049':CCTV_FEEDS.some(feed=>feed.id===id)?id:'049';
   const metadata=id=>CCTV_FEEDS.find(feed=>feed.id===canonical(id));
@@ -104,16 +107,23 @@ export function createCCTV({renderer,scene,screens=[],screenMeshes=[],beforeCapt
         prepared=true;showStills();return true;
       }finally{preparing=false;}
     },
-    setFeed(id){selected=canonical(id);budget=.5;showStills();return metadata(selected);},
+    setFeed(id){selected=canonical(id);refreshPending=true;showStills();return metadata(selected);},
+    invalidate(){if(disposed)return false;refreshPending=true;diagnostics.invalidations++;return true;},
     getFeed(id=selected){return metadata(id);},
     getStillURL(id=selected){return snapshots.get(canonical(id))||null;},
-    update(dt,{active=false,viewing=false}={}){
+    update(dt,{active=false,viewing=false,sourceDirty=false}={}){
+      budget=Math.min(.5,budget+Math.max(0,Math.min(dt,.1)));
+      if(sourceDirty){refreshPending=true;diagnostics.invalidations++;}
       const live=!!active&&!!viewing&&selected==='049'&&prepared&&!preparing&&!released&&!disposed;
       diagnostics.active=!!active;diagnostics.viewing=live;
-      if(!live){if(wasViewing)showStills();wasViewing=false;budget=0;return false;}
-      if(!wasViewing)budget=.5;else budget+=Math.max(0,Math.min(dt,.1));wasViewing=true;
-      if(budget<.5)return false;budget=0;
-      const result=capture(metadata(selected));if(result)for(const display of displays)if(display.primary)applyLive(display);
+      if(!live){if(wasViewing)showStills();wasViewing=false;return false;}
+      if(!wasViewing)refreshPending=true;wasViewing=true;
+      if(!refreshPending){diagnostics.unchangedFramesSkipped++;return false;}
+      if(budget<.5)return false;
+      const result=capture(metadata(selected));if(result){
+        budget=0;refreshPending=false;
+        for(const display of displays)if(display.primary)applyLive(display);
+      }
       return result;
     },
     release(){if(released)return;showStills();target.dispose();released=true;diagnostics.renderTargets=0;diagnostics.viewing=false;},
@@ -121,7 +131,7 @@ export function createCCTV({renderer,scene,screens=[],screenMeshes=[],beforeCapt
       if(disposed)return false;
       // Three.js recreates the disposed target's GPU attachments lazily when
       // setRenderTarget() next uses this same descriptor; no second target.
-      released=false;wasViewing=false;budget=0;diagnostics.renderTargets=1;return true;
+      released=false;wasViewing=false;budget=.5;refreshPending=true;diagnostics.renderTargets=1;return true;
     },
     dispose(){
       if(disposed)return;this.release();disposed=true;stillTexture.dispose();snapshots.clear();

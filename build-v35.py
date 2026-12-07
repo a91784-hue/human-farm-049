@@ -15,7 +15,7 @@ class IdCollector(HTMLParser):
 
 
 root = Path(__file__).resolve().parent
-version = '20261207.36'
+version = '20261207.37'
 fragment = (root / 'v35/chapter01/ui.html').read_text(encoding='utf-8')
 collector = IdCollector()
 collector.feed(fragment)
@@ -54,3 +54,4 @@ html = f'''<!doctype html>
 '''
 (root / 'chapter03.html').write_text(html, encoding='utf-8')
 print(f'Built chapter03.html (CHAPTER 01-03); {len(collector.ids)} unique UI IDs.')
+

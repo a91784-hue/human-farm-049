@@ -16,7 +16,7 @@ import { createChapterAudio } from './audio.js?v=20261207.36';
 import { createChapterState } from './state.js?v=20261207.36';
 import { readSettings,writeSettings } from '../shared/settings.js?v=20261207.36';
 import { createChapter03 } from '../chapter03/scene.js?v=20261207.36';
-import { createCCTV } from '../chapter03/cctv.js?v=20261207.36';
+import { createCCTV } from '../chapter03/cctv.js?v=20261207.37';
 import { createControlRoomState } from '../chapter03/state.js?v=20261207.36';
 import { optimizeModelTextures } from '../shared/resources.js?v=20261207.36';
 
@@ -161,7 +161,7 @@ async function loadModels(){
   const manifest=await response.json(),loader=new GLTFLoader(),cache=new Map();
   for(const item of manifest){
     $('load-detail').textContent='원룸을 준비하고 있습니다.';
-    let gltf=cache.get(item.file);if(!gltf){gltf=await loader.loadAsync(new URL('../../assets/'+item.file.split('/').pop(),import.meta.url).href);diagnostic.textureBudget??=[];diagnostic.textureBudget.push(optimizeModelTextures(gltf.scene,{maxSize:2048}));cache.set(item.file,gltf);}
+    let gltf=cache.get(item.file);if(!gltf){gltf=await loader.loadAsync(new URL('../../assets/'+item.file.split('/').pop(),import.meta.url).href);diagnostic.textureBudget??=[];const background=['wardrobe','fridge','props','shoe-pair','bottle','kitchen'].includes(item.id);diagnostic.textureBudget.push({asset:item.id,...optimizeModelTextures(gltf.scene,{maxSize:background?1024:2048})});cache.set(item.file,gltf);}
     const source=gltf.scene.clone(true),group=new THREE.Group();group.name=item.id;group.add(source);
     if(item.normalize){source.updateMatrixWorld(true);const b=new THREE.Box3().setFromObject(source),factor=item.normalize.height/b.getSize(new THREE.Vector3()).y;source.scale.setScalar(factor);source.position.set(-(b.min.x+b.max.x)*.5*factor,-b.min.y*factor,-(b.min.z+b.max.z)*.5*factor);}
     group.position.fromArray(item.position||[0,0,0]);group.rotation.set(...(item.rotation||[0,0,0]));group.scale.setScalar(item.scale||1);
@@ -316,7 +316,7 @@ function processControlEvents(events){for(const event of events){
   if(event==='monitor-049'||event.startsWith('camera-')){
     const feed=controlStory.feed;cctv.resume();cctv.setFeed(feed);controlRoom.setFeed(feed);audio.play('key',controlRoom.anchors.monitor.toArray());
     if(cctv.getStillURL(feed)){$('device-image').src=cctv.getStillURL(feed);$('device-image').hidden=false;}
-    $('device-title').textContent='OBSERVATION / '+feed;$('device-feed').textContent='CAM '+feed+' · '+(feed==='049'?'LIVE':'LOCAL RECORD');
+    $('device-title').textContent='OBSERVATION / '+feed;$('device-feed').textContent='CAM '+feed+' · '+(feed==='049'?'현재 영상':'LOCAL RECORD');
     $('device-copy').textContent=feed==='049'?'내가 있던 방이다. 침대와 커튼까지 그대로다.':feed==='047'?'047 · 생활 구역 / 반응 기록 없음':'048 · 생활 구역 / 음성 신호 종료';
     showDevice('device-screen');
   }
