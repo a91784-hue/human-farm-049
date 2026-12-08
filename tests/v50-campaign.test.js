@@ -52,7 +52,7 @@ test('CH02 holding W immediately after the 048 handle never requires returning t
   assert.ok(state.update(step,{position:[0,1.47,-16],controlDoorOpen:true}).includes('chapter02-complete'));
 });
 
-test('CH02 still requires two physical handle actions, and pause cannot create proximity credits',()=>{
+test('CH02 optional 048 encounter remains interactive, and pause cannot create proximity credits',()=>{
   const state=createCorridorState();state.update(step,corridorInput([0,1.47,-3.1]));
   tick(state,8,{position:[0,1.47,-4],lookingAt048:true});
   assert.equal(state.stage,'door048-help');assert.equal(state.canOpenControl,false,'aiming alone cannot replace the handle');
@@ -60,7 +60,6 @@ test('CH02 still requires two physical handle actions, and pause cannot create p
   state.setPaused(true);walk(state,[0,1.47,-4],[0,1.47,-13.4]);state.setPaused(false);
   tick(state,12,{position:[0,1.47,-13.4]});
   assert.equal(state.canOpenControl,false,'paused traversal must not invent a camera encounter');
-  assert.equal(state.interact('control-door').length,0);
   walk(state,[0,1.47,-13.4],[0,1.47,-8.3]);
   tick(state,12,{position:[0,1.47,-8.3],adultRetreated:true});
   assert.equal(state.canOpenControl,true);assert.equal(state.complete,false);

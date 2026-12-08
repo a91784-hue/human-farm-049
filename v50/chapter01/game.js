@@ -7,7 +7,7 @@ import { createHorrorCameraMotion } from '../shared/camera.js?v=20261208.50';
 import { createSceneProfiler } from '../shared/performance.js?v=20261208.50';
 import { readProgress,writeProgress } from '../shared/progress.js?v=20261208.50';
 import { createChapter02 } from '../chapter02/scene.js?v=20261208.50';
-import { createCorridorState } from '../chapter02/state.js?v=20261208.50';
+import { createCorridorState } from '../chapter02/state.js?v=20261208.52';
 import { createCurtainController } from '../../src/room-module-5.js';
 import { mergeStaticModel } from '../../src/room-module-21.js';
 import { buildArchitecture } from '../chapter02/architecture.js?v=20261208.50';
@@ -392,7 +392,7 @@ function updatePrompt(){
     for(const [id,name] of [['monitor','모니터 확인'],['archive','이전 기록 확인'],['unlock','출입 장치 조작']])if(targetAt(controlRoom.anchors[id],id==='unlock'?1.85:2,.55)){interactable=id;label=name;break;}
   }else if(activeChapter===2){
     if(targetAt(corridor.anchors.door048,1.8,.45)){interactable='door048';label='손잡이 당기기';}
-    else if(targetAt(corridor.anchors.controlDoor,2,.5)){interactable='control-door';label='관제실 문 열기';}
+    else if(!corridor.controlDoor.open&&doorAt(corridor.anchors.controlDoor,2)){interactable='control-door';label='관제실 문 열기';}
   }else{
     if(story.phase==='explore'&&targetAt(phonePosition,1.65,.72))interactable='phone';
     else if(story.phase==='explore'&&story.windowReady&&targetAt(windowPosition,1.6,.75))interactable='curtain';
@@ -484,6 +484,10 @@ function processCorridorEvents(events){for(const event of events){
   if(event==='blackout-step-2'){corridor.blackout(2);audio.play('blackout',[0,2,-6]);}
   if(event==='blackout-step-3'){corridor.blackout(3);audio.play('blackout',[0,2,-8]);}
   if(event==='control-ready'){checkpoint('corridor-blackout',2);audio.play('relay',a.controlDoor.toArray());}
+  if(event==='control-route-shortcut'){
+    audio.cancelHelp();$('caption').textContent='';captionUntil=0;corridor.setCCTVTracking(true);
+    if(['observe','stare'].includes(corridor.bird.stage))corridor.bird.setStage('retreat');
+  }
   if(event==='control-unlock'){corridor.controlDoor.setOpen(true);audio.play('control-door',a.controlDoor.toArray());checkpoint('control-open',2);}
   if(event==='control-entered'){audio.cancelHelp();audio.setZone('control');audio.setSceneTension(.25);}
   if(event==='chapter02-complete'){activeChapter=3;controlStory.start();checkpoint('control-enter',3);}

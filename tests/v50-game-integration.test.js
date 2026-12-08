@@ -55,7 +55,7 @@ function fixture(checkpoint=null,chapter=1){
   const counters={starts:0,renders:0,profile:[]};
   function door(){return {group:new THREE.Group(),amount:0,open:false,reset(){this.amount=0;this.open=false;},setOpen(value){this.open=value;},update(){this.amount=Number(this.open);return false;}};}
   const world={group:new THREE.Group(),lights:[],lighting:{fixtures:{}},floorZones:[{minX:-10,maxX:45,minZ:-60,maxZ:7}],floorHeightAt:(x,z)=>z<0?-.13:0,door:door()};
-  const corridor={group:new THREE.Group(),controlDoor:door(),anchors:{door048:new THREE.Vector3(-1.06,1.2,-4.15),controlDoor:new THREE.Vector3(0,1,-15.2),cctv:new THREE.Vector3(-.86,2.24,-9.15)},bird:{setStage(){},arrived:false},diagnostics:{},reset(){this.controlDoor.reset();},setActive(){},setCCTVTracking(){},blackout(){},update(){},setNarrativeBeat(){},try048(){}};
+  const corridor={group:new THREE.Group(),controlDoor:door(),anchors:{door048:new THREE.Vector3(-1.06,1.2,-4.15),controlDoor:new THREE.Vector3(0,1,-15.2),cctv:new THREE.Vector3(-.86,2.24,-9.15)},bird:{setStage(){},arrived:false},diagnostics:{},reset(){this.controlDoor.reset();},setActive(){},setCCTVTracking(){},blackout(){},update(){this.controlDoor.update();},setNarrativeBeat(){},try048(){}};
   const controlRoom={group:new THREE.Group(),passage:new THREE.Group(),exitDoor:door(),anchors:{monitor:new THREE.Vector3(-1.42,1.12,-18.94),archive:new THREE.Vector3(1.35,.84,-18.88),unlock:new THREE.Vector3(.83,1.13,-20.09),exit:new THREE.Vector3(0,1,-22)},diagnostics:{},reset(){this.exitDoor.reset();},setActive(){},setRecordStatus({unlocked}){this.exitDoor.setOpen(unlocked);},setNarrativeBeat(){},setFeed(){},update(){}};
   const farm={group:new THREE.Group(),anchors:Object.fromEntries(Object.entries(FARM_ANCHORS).map(([name,p])=>[name,new THREE.Vector3(...p)])),revealDoor:door(),blockDoor:door(),exitDoor:door(),diagnostics:{},emergency:false,
     reset(){this.revealDoor.reset();this.blockDoor.reset();this.exitDoor.reset();this.emergency=false;},setActive(){},startFeeding(){},startConditioning(){},startAlarm(){},setEmergency(value){this.emergency=value;},openEscape(){this.exitDoor.setOpen(true);},setNarrativeBeat(){},updateVisibility(){},update(){this.revealDoor.update();this.blockDoor.update();this.exitDoor.update();}};
@@ -82,12 +82,12 @@ function fixture(checkpoint=null,chapter=1){
     const originalStart=story.start;story.start=()=>{adapters.counters.starts++;originalStart();};
     threatVisual={reset(){},update(){}};
     controls();
-    globalThis.testRuntime={startGame,toTitle,pause,setScreen,setCamera,updatePrompt,interact,frame,retryContainment,restoreFinal,beginFinalChapter,startFinalEnding,processFarmEvents,processFinalEvents,story,farmStory,finalStory,threat,
+    globalThis.testRuntime={startGame,toTitle,pause,setScreen,setCamera,updatePrompt,interact,frame,retryContainment,restoreFinal,beginFinalChapter,startFinalEnding,processFarmEvents,processFinalEvents,story,corridorStory,farmStory,finalStory,threat,
       deferFinalLoad(){let resolve,reject;adapters.loadGate=new Promise((done,fail)=>{resolve=done;reject=fail;});ensureFinalChapter=()=>adapters.loadGate;return Object.assign(()=>resolve(finalScene),{reject});},
       syncFinalPose(){finalStory.update(.001,{position:camera.position.toArray(),exitDoorOpen:finalScene.exitDoor.amount>.85});},
       syncFarmPose(){farmStory.update(.001,{position:camera.position.toArray(),flashlightOn:flashlight.enabled});},
       get snapshot(){return {running,currentScreen,activeChapter,reviewSession,target:interactable,position:camera.position.toArray(),phase:story.phase,elapsed:story.elapsed,stageTime:story.stageTime,
-        finalStage:finalStory.stage,finalElapsed:finalStory.elapsed,finalDoorOpen:finalScene.exitDoor.open,finalPaused:finalStory.paused,finalEvents:finalEventLog,
+        corridorStage:corridorStory.stage,controlDoorOpen:corridor.controlDoor.open,finalStage:finalStory.stage,finalElapsed:finalStory.elapsed,finalDoorOpen:finalScene.exitDoor.open,finalPaused:finalStory.paused,finalEvents:finalEventLog,
         farmStage:farmStory.stage,farmElapsed:farmStory.elapsed,escapeOpen:farmStory.escapeOpen,blackout:farmStory.blackout,flashlight:flashlight.enabled,emergency:farm.emergency,gateOpen:farm.exitDoor.open,barrierOpen:farm.blockDoor.open,
         threat:threat.diagnostics,keys:[...keys],directionPending:director.pending};}
     };
@@ -208,4 +208,32 @@ test('V50 stale Continue preparation failure is discarded after return to title'
   const f=fixture('street-enter',5),pending=f.runtime.deferFinalLoad();const starting=f.runtime.startGame(true);
   await flush();f.runtime.toTitle();pending.reject(Error('Obsolete scene preparation failed'));await assert.doesNotReject(starting);
   assert.equal(f.runtime.snapshot.currentScreen,'title-screen');assert.equal(readProgress(f.storage).checkpoint,'street-enter');
+});
+
+
+test('V52 visible control-door prompt opens on E even when 048 was skipped and still requires physical crossing',async()=>{
+  const f=fixture('corridor-enter',2);await f.runtime.startGame(true);
+  f.runtime.setCamera([0,1.47,-14.13],[0,1.35,-15.2]);f.advance(.1);
+  assert.equal(f.runtime.snapshot.target,'control-door');
+  assert.equal(f.runtime.snapshot.controlDoorOpen,false);
+  f.key('KeyE');
+  assert.equal(f.runtime.snapshot.controlDoorOpen,true);
+  assert.equal(f.runtime.snapshot.corridorStage,'control-opening');
+  assert.equal(f.runtime.snapshot.activeChapter,2);
+  assert.equal(readProgress(f.storage).checkpoint,'control-open');
+  assert.ok(f.calls.some(c=>c.name==='cancelHelp'));
+  f.advance(.1);assert.equal(f.runtime.snapshot.target,null,'Open door must not offer a misleading locked interaction');
+  f.runtime.setCamera([0,1.47,-16.1],[0,1.3,-18]);f.advance(.1);
+  assert.equal(f.runtime.snapshot.activeChapter,3);
+  assert.equal(readProgress(f.storage).checkpoint,'control-enter');
+});
+
+test('V52 control door face accepts a nearby low handle aim while rejecting ceiling and backward views',async()=>{
+  const f=fixture('adult-seen',2);await f.runtime.startGame(true);
+  f.runtime.setCamera([.35,1.47,-14.75],[.42,.7,-15.2]);f.advance(.1);
+  assert.equal(f.runtime.snapshot.target,'control-door');
+  f.runtime.setCamera([.35,1.47,-14.75],[.42,3,-15.2]);f.runtime.updatePrompt();assert.equal(f.runtime.snapshot.target,null);
+  f.runtime.setCamera([.35,1.47,-14.75],[0,1.47,-12]);f.runtime.updatePrompt();assert.equal(f.runtime.snapshot.target,null);
+  f.runtime.setCamera([.35,1.47,-14.75],[.42,.7,-15.2]);f.runtime.updatePrompt();f.key('KeyE');
+  assert.equal(f.runtime.snapshot.controlDoorOpen,true,'Restored bird-watching state must not relock the physical door');
 });

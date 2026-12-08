@@ -56,13 +56,20 @@ export function createCorridorState(){
       if(target==='door048'&&distance(anchors.door048)<=1.8&&['discovery','door048-knocking','door048-help'].includes(stage)){
         doorAttempt=true;seen048=true;emit('door048-attempt',events);
       }
-      if(target==='control-door'&&stage==='control-ready'&&canOpenControl&&distance(anchors.control)<=2){
-        checkpoint='control-open';transition('control-opening');emit('control-unlock',events);
+      // The control-room handle is a physical exit, not a checklist reward.
+      // A player who passed 048 or restored beside the exit can still choose it.
+      // The host cancels pending help/visual cues on the shortcut event; ordinary
+      // investigation retains the full sequence and reaches control-ready first.
+      const nearControl=distance(anchors.control)<=2&&lastPosition[1]>=.4&&lastPosition[1]<=2.3;
+      if(target==='control-door'&&stage!=='approach'&&stage!=='control-opening'&&nearControl){
+        if(stage!=='control-ready')emit('control-route-shortcut',events);
+        canOpenControl=true;checkpoint='control-open';transition('control-opening');emit('control-unlock',events);
       }
       return events;
     },
     update(dt,input={}){
-      const events=[];if(paused||complete||!Number.isFinite(dt)||dt<=0||!poseValid(input?.position))return events;
+      const events=[];if(paused||complete||!Number.isFinite(dt)||dt<=0)return events;
+      if(!poseValid(input?.position)){lastPosition=null;return events;}
       const [x,,z]=input.position;
       const inCorridor=Math.abs(x)<=1.35&&z<=-.75&&z>=-15.7;
       const inAlcove=x>=1.1&&x<=2.25&&z>=-10.8&&z<=-9.2;
