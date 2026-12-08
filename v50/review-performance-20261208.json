@@ -1,0 +1,150 @@
+{
+  "date": "2026-12-08",
+  "timezone": "Asia/Seoul",
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "method": "Public in-app browser; 3 seconds warmup and 12 seconds fixed-camera capture per sample. Values transcribed from visible performance JSON. Not a complete route benchmark.",
+  "rtx4060Verified": false,
+  "finalFootageConnected": false,
+  "viewport": [
+    1920,
+    1080
+  ],
+  "fov": 56,
+  "samples": [
+    {
+      "version": "20261208.50",
+      "scene": "stairs",
+      "preset": "high",
+      "renderSize": [
+        1920,
+        1080
+      ],
+      "camera": [
+        12.6,
+        1.469187413642839,
+        -49
+      ],
+      "fps": 38.864944318493244,
+      "frameMeanMs": 25.7301282051282,
+      "p95Ms": 29.3,
+      "p99Ms": 37.5,
+      "maxMs": 50.1,
+      "onePercentLowFps": 23.073373327179972,
+      "over50Ms": 1,
+      "over100Ms": 0,
+      "samples": 468,
+      "cpuMeanMs": 0.8974358990915821,
+      "gpuMeanMs": 14.403044122844847,
+      "drawCalls": 13,
+      "triangles": 2468,
+      "passMeanMs": {
+        "scene": 11.490884577586215,
+        "toneFilm": 1.6644483038793103,
+        "fxaa": 1.2477112413793112
+      }
+    },
+    {
+      "version": "20261208.50",
+      "scene": "street",
+      "preset": "high",
+      "renderSize": [
+        1920,
+        1080
+      ],
+      "camera": [
+        25.218020000000035,
+        5.06967391994505,
+        -49
+      ],
+      "fps": 32.00545339673462,
+      "frameMeanMs": 31.244675324675317,
+      "p95Ms": 41.7,
+      "p99Ms": 54.2,
+      "maxMs": 83.4,
+      "onePercentLowFps": 14.529604068288217,
+      "over50Ms": 8,
+      "over100Ms": 0,
+      "samples": 385,
+      "cpuMeanMs": 1.282077923378387,
+      "gpuMeanMs": 21.003291584210537,
+      "drawCalls": 31,
+      "triangles": 81792,
+      "passMeanMs": {
+        "scene": 17.405945452631588,
+        "toneFilm": 1.556615076315789,
+        "fxaa": 2.040731055263161
+      }
+    },
+    {
+      "version": "20261208.51",
+      "scene": "street",
+      "preset": "high",
+      "renderSize": [
+        1920,
+        1080
+      ],
+      "camera": [
+        25,
+        5.070690005276261,
+        -49
+      ],
+      "fps": 34.33319788029821,
+      "frameMeanMs": 29.126328502415465,
+      "p95Ms": 37.6,
+      "p99Ms": 45.8,
+      "maxMs": 58.3,
+      "onePercentLowFps": 20.695364238410722,
+      "over50Ms": 1,
+      "over100Ms": 0,
+      "samples": 414,
+      "cpuMeanMs": 1.2775362348498929,
+      "gpuMeanMs": 18.69196940731707,
+      "drawCalls": 31,
+      "triangles": 82996,
+      "passMeanMs": {
+        "scene": 15.408320968369823,
+        "toneFilm": 1.5103587931873488,
+        "fxaa": 1.7727616146341458
+      }
+    },
+    {
+      "version": "20261208.51",
+      "scene": "street",
+      "preset": "medium",
+      "renderSize": [
+        1280,
+        720
+      ],
+      "camera": [
+        25,
+        5.0709286602104235,
+        -49
+      ],
+      "fps": 57.10670462680849,
+      "frameMeanMs": 17.511078717201176,
+      "p95Ms": 20.9,
+      "p99Ms": 25,
+      "maxMs": 25.1,
+      "onePercentLowFps": 39.93154592128378,
+      "over50Ms": 0,
+      "over100Ms": 0,
+      "samples": 686,
+      "cpuMeanMs": 1.1951895048597463,
+      "gpuMeanMs": 8.418118995601176,
+      "drawCalls": 31,
+      "triangles": 82996,
+      "passMeanMs": {
+        "scene": 7.095465706744865,
+        "toneFilm": 0.6222894589442821,
+        "fxaa": 0.7003638299120238
+      }
+    }
+  ],
+  "limits": [
+    "No final actor footage/voice decoding cost",
+    "No native pointer-lock latency measurement",
+    "No 10-minute clean-run duration claim",
+    "CPU scope and GPU passes do not equal total browser frame cost",
+    "Street camera differs by 0.218m across revisions; no controlled percentage improvement claim"
+  ]
+}
