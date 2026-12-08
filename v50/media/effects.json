@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "description": "Optional licensed effect replacements. Paths resolve relative to this file; blank/default entries are omitted. Example clips: {\"exterior-door\":\"effects/exterior-door.ogg\"}.",
+  "clips": {}
+}

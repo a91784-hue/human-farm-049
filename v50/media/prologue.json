@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "url": "",
+  "audio": true,
+  "volume": 0.65,
+  "loadTimeoutMs": 6000,
+  "stallTimeoutMs": 8000,
+  "temporaryDurationSeconds": 36,
+  "status": "고품질 MP4 교체 전 임시 연출. 실제 거리 영상이나 인물 연기를 제공하는 완성 영상이 아닙니다.",
+  "requestedFormat": "MP4 / H.264 / yuv420p / AAC stereo",
+  "requestedResolution": [1920,1080],
+  "requestedFPS": 24,
+  "requestedDurationSeconds": [30,40],
+  "note": "url에 상대 경로 또는 CORS 허용 HTTPS 영상 주소를 입력합니다. 실제 영상 재생 중 임시 프롤로그 효과음은 중복 재생하지 않습니다."
+}

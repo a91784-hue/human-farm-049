@@ -1,0 +1,18 @@
+.ending-screen{position:fixed;inset:0;z-index:86;isolation:isolate;overflow:hidden;color:#c5cec1;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.ending-screen[hidden],.ending-screen [hidden]{display:none!important}
+.ending-fallback-view{position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 50%,#06100810 50%);background-size:100% 4px;box-shadow:inset 0 0 12vw #0007}
+.ending-stamp,.ending-channel{position:absolute;top:5vh;font:clamp(10px,1.3vw,16px)/1.4 monospace;letter-spacing:.11em;color:#b4c4b3;text-shadow:1px 2px 3px #000}
+.ending-stamp{left:5vw}.ending-channel{right:5vw}
+.ending-frame{position:absolute;inset:14vh 17vw;border:1px solid #a9c0a322;clip-path:polygon(0 0,7% 0,7% .3%,.2% .3%,.2% 9%,0 9%,0 0,100% 0,100% 9%,99.8% 9%,99.8% .3%,93% .3%,93% 0,100% 0,100% 100%,93% 100%,93% 99.7%,99.8% 99.7%,99.8% 91%,100% 91%,100% 100%,0 100%,0 91%,.2% 91%,.2% 99.7%,7% 99.7%,7% 100%,0 100%)}
+.ending-video,.ending-blackout{position:absolute;inset:0;width:100%;height:100%;background:#000}.ending-video{object-fit:contain}
+.ending-title-card{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#020303;text-align:center}
+.ending-title{font-family:"Batang","Noto Serif KR",serif;font-weight:400;letter-spacing:.18em;font-size:clamp(36px,5vw,68px);margin:0 0 35px;animation:ending-title-in 1.1s both}
+.ending-motto{font-size:clamp(13px,1.3vw,18px);letter-spacing:.12em;color:#98564f;animation:ending-title-in 1.5s .25s both}
+.ending-controls{position:absolute;right:5vw;bottom:4vh;display:flex;gap:24px;z-index:5}
+.ending-controls button{border:0;border-bottom:1px solid #71807055;color:#b4bcae;background:#04070466;padding:10px 3px;font:12px "Malgun Gothic",sans-serif;cursor:pointer;min-height:40px}
+.ending-controls button:hover,.ending-controls button:focus-visible{color:#f0eee2;border-color:#c6ccb9}.ending-controls button:focus-visible{outline:1px solid #b6bcaf;outline-offset:5px}
+.ending-notice{position:absolute;left:0;right:0;bottom:12vh;z-index:5;padding:12px;text-align:center;background:#0009;color:#b9c3b5;font-size:12px}
+.ending-screen[data-paused="true"] .ending-title,.ending-screen[data-paused="true"] .ending-motto{animation-play-state:paused}
+@keyframes ending-title-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ending-screen *{animation:none!important;transition:none!important}}
+@media(max-width:620px){.ending-stamp{max-width:55vw}.ending-channel{font-size:10px}.ending-controls{gap:18px;right:6vw}}

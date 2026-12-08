@@ -1,0 +1,17 @@
+{
+  "renderedAt": "2026-12-08",
+  "engine": "Windows.Media.SpeechSynthesis.SpeechSynthesizer",
+  "voice": "Microsoft Heami (ko-KR)",
+  "assetKind": "temporary system-synthesized dialogue; NOT a human recording",
+  "displayedLine": "049번. 외부 환경 적응 실험 개시.",
+  "spokenLine": "공사구 번. 외부 환경 적응 실험 개시.",
+  "rate": "-6%",
+  "pitch": "-1st",
+  "file": "exterior-v50.wav",
+  "durationSeconds": 4.207,
+  "sampleRate": 16000,
+  "channels": 1,
+  "sampleWidthBytes": 2,
+  "peakPCM16": 21321,
+  "licensingNote": "Locally rendered temporary output only. No voice engine binaries redistributed. Replace with commissioned actor recording before final release."
+}

@@ -1,0 +1,24 @@
+.prologue-screen{position:fixed;inset:0;z-index:85;overflow:hidden;background:#030505;color:#deded3;isolation:isolate;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.prologue-screen[hidden]{display:none!important}
+.prologue-memory{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(ellipse at 48% 44%,#121716 0,#070b0a 43%,#020303 80%)}
+.prologue-screen[data-stage="abduction"] .prologue-memory,.prologue-screen[data-stage="blackout"] .prologue-memory{background:#000}
+.prologue-screen[data-stage="register"] .prologue-memory{background:#030805}
+.prologue-card{position:relative;z-index:3;max-width:740px;width:calc(100% - 72px);text-align:center;padding:28px;white-space:pre-line;text-shadow:0 2px 20px #000}
+.prologue-eyebrow{font:11px monospace;letter-spacing:.18em;color:#858f87;margin:0 0 32px}
+.prologue-line{font-size:clamp(17px,2vw,25px);font-weight:400;line-height:2;letter-spacing:.035em;margin:0;animation:prologue-text-in .9s ease-out both}
+.prologue-screen[data-stage="title"] .prologue-line{font-family:"Batang","Noto Serif KR",serif;font-size:clamp(38px,5vw,72px);letter-spacing:.16em;line-height:1.6}
+.prologue-screen[data-stage="register"] .prologue-card{position:absolute;left:6vw;bottom:17vh;width:auto;max-width:75vw;text-align:left;background:rgba(0,7,4,.76);border-left:1px solid #91a38c55;padding:20px 25px}
+.prologue-screen[data-stage="register"] .prologue-line{font:clamp(16px,2vw,23px)/1.9 monospace;color:#b7c9b3}
+.prologue-motive{font-size:13px;letter-spacing:.12em;color:#929b90;margin:32px 0 0;animation:prologue-text-in 1.5s 1s both}
+.prologue-cctv{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(.83) brightness(.5) contrast(1.12);transform:scale(1.025)}
+.prologue-cctv-stamp{position:absolute;top:7vh;left:6vw;font:clamp(10px,1.3vw,16px) monospace;letter-spacing:.12em;color:#8eaa92;text-shadow:1px 1px #000}
+.prologue-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.prologue-controls{position:absolute;z-index:5;right:5vw;bottom:4vh;display:flex;gap:24px;align-items:center}
+.prologue-controls button{border:0;border-bottom:1px solid #79807866;background:rgba(3,5,4,.55);padding:11px 3px;color:#b3b9af;font:12px "Malgun Gothic",sans-serif;letter-spacing:.07em;min-height:40px;cursor:pointer}
+.prologue-controls button:hover,.prologue-controls button:focus-visible{color:#f0eee2;border-color:#d5d8c9}
+.prologue-controls button:focus-visible{outline:1px solid #b6bcaf;outline-offset:5px}
+.prologue-notice{position:absolute;left:0;right:0;bottom:13vh;z-index:5;text-align:center;color:#b4bcaf;font-size:12px;line-height:1.8;padding:10px 20px;background:rgba(0,0,0,.48)}
+.prologue-screen[data-paused="true"] .prologue-line,.prologue-screen[data-paused="true"] .prologue-motive{animation-play-state:paused}
+@keyframes prologue-text-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.prologue-screen *{animation:none!important;transition:none!important}}
+@media(max-width:620px){.prologue-card{width:calc(100% - 36px);padding:14px}.prologue-screen[data-stage="register"] .prologue-card{left:5vw;bottom:25vh}.prologue-controls{bottom:5vh;right:6vw}}

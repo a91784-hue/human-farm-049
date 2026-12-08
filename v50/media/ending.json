@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "url": "",
+  "audio": true,
+  "volume": 0.65,
+  "loadTimeoutMs": 6000,
+  "stallTimeoutMs": 8000,
+  "maxVideoSeconds": 45,
+  "description": "Empty URL uses the real 3D alley from one external CCTV camera. To replace, set url to ending.mp4 relative to v50/media/. Supply 10-12 seconds of CCTV footage, the exact PA line, silence and blackout; the game appends its title and book credits. No human substitute is included in the temporary scene."
+}

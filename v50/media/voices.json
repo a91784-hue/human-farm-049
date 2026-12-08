@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Voice URLs resolve relative to v50/media/. Use voices/YoonseoOutside.wav or an absolute HTTPS URL. Empty entries retain temporary PA or caption-only actor lines. Optional recordings decode on relevant zone entry or first use.",
+  "voices": {
+    "observer1": "",
+    "help": "",
+    "feeding": "",
+    "deviation": "",
+    "YoonseoWake": "",
+    "YoonseoDoor": "",
+    "YoonseoPhone": "",
+    "YoonseoEscape": "",
+    "YoonseoRecords": "",
+    "YoonseoThreat": "",
+    "YoonseoKeepMoving": "",
+    "YoonseoEscapeNow": "",
+    "YoonseoOutside": "",
+    "observerExterior": ""
+  }
+}

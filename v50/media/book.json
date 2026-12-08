@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "cover": {
+    "src": "",
+    "alt": "원작 도서 비둘기 새끼를 본 적이 있는가 표지"
+  },
+  "status": "표지와 최종 홍보 디자인 미제공. 텍스트 소개와 실제 판매처 링크를 사용합니다.",
+  "note": "cover.src는 이 book.json 폴더(v50/media/) 기준 상대 경로 또는 HTTPS 주소입니다. 예: book-cover.webp. 실제 표지 파일이 준비된 뒤 입력합니다."
+}

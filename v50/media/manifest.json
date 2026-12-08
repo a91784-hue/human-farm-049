@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "build": "V5.0 empty-human-video review",
+  "note": "인물 영상은 승인된 빈 검수 상태입니다. URL을 넣기 전에는 기존 실제 공간 스틸 또는 빈 관찰실을 유지합니다.",
+  "maxActive": 1,
+  "feeds": [
+    {"id":"049","label":"049 거주 공간 관찰","url":"","loop":true,"autoplay":true,"startTimestamp":"2026.12.07 06:49:18","placement":"chapter03 selected monitor","requestedResolution":[1280,720],"requestedFPS":15,"requestedSeconds":[8,12]},
+    {"id":"047","label":"047 생활 관찰 기록","url":"","loop":true,"autoplay":true,"startTimestamp":"2026.12.07 06:49:18","placement":"chapter03 monitor channel 047","requestedResolution":[1280,720],"requestedFPS":15,"requestedSeconds":[10,14]},
+    {"id":"048","label":"048 생활 관찰 기록","url":"","loop":true,"autoplay":true,"startTimestamp":"2026.12.07 06:49:18","placement":"chapter03 monitor channel 048","requestedResolution":[1280,720],"requestedFPS":15,"requestedSeconds":[10,14]},
+    {"id":"archive049","label":"049 전날 수면 기록","url":"","loop":true,"autoplay":true,"startTimestamp":"2026.12.06 23:17:08","placement":"chapter03 archive monitor","requestedResolution":[1280,720],"requestedFPS":15,"requestedSeconds":[10,14]},
+    {"id":"feeding","label":"급여 장면","url":"","loop":true,"autoplay":true,"placement":"chapter04 cell 049 recessed observation window","requestedResolution":[720,960],"requestedFPS":15,"requestedSeconds":[8,12],"viewConstraint":"고정 카메라·깊은 관찰창의 정면 구도에 한정. 시점·조명 합성 검수 전에는 표시하지 않음."},
+    {"id":"conditioning","label":"조건화 관찰 장면","url":"","loop":true,"autoplay":true,"placement":"chapter04 cell 050 recessed observation window","requestedResolution":[720,960],"requestedFPS":15,"requestedSeconds":[8,12],"viewConstraint":"고정 카메라·깊은 관찰창의 정면 구도에 한정. 시점·조명 합성 검수 전에는 표시하지 않음."}
+  ]
+}
