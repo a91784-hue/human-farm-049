@@ -169,7 +169,7 @@ function openCurtainInstant(){if(!curtain.open)curtain.toggle();for(let i=0;i<10
 // shaders during the prologue/calm CH04 route, and keep it invisible until entry.
 async function ensureFinalChapter(){
   if(finalPromise)return finalPromise;if(finalScene)return finalScene;
-  finalPromise=(async()=>{const started=performance.now();const {createChapter05}=await import('../chapter05/scene.js?v=20261208.50');
+  finalPromise=(async()=>{const started=performance.now();const {createChapter05}=await import('../chapter05/scene.js?v=20261208.51');
     finalScene=createChapter05(scene,{materials:sceneMaterials,models,sharedLight:facility.lights.find(l=>l.isRectAreaLight),createPigeonActor:facility.createActor,flockGeometry:facility.group.getObjectByName('adult_pigeons_rank_7')});
     world.floorZones.push(...finalScene.floorZones);colliders.push(...finalScene.colliders);
     await renderer.compileAsync(finalScene.group,camera,scene);diagnostic.chapter05PreparationMs=performance.now()-started;return finalScene;
@@ -675,7 +675,7 @@ function controls(){
     $('dev-room').onclick=()=>{reviewSession=true;audio.reset();resetWorld();story.restore('awake');running=true;$('dev-drag').checked=true;setCamera([-.03,1.55,1.85],[.65,.9,4.65]);$('blackout').style.opacity='0';setScreen(null);};
     $('dev-fov').onchange=e=>{cameraMotion.setFov(Number(e.target.value));camera.fov=Number(e.target.value);camera.updateProjectionMatrix();dirty=true;};
     $('dev-ao').checked=pipeline.ao.enabled;$('dev-ao').onchange=e=>{pipeline.setAO(e.target.checked);resize();};
-    $('perf-capture').onclick=()=>{reviewSession=true;$('perf-result').hidden=true;profiler.startCapture({label:'v50-chapter'+activeChapter+'-'+(facility.group.visible?'facility':'room-or-corridor'),warmup:3,seconds:12});};
+    $('perf-capture').onclick=()=>{reviewSession=true;$('perf-result').hidden=true;profiler.startCapture({label:'v50-chapter'+activeChapter+'-'+(activeChapter===5?(camera.position.x<24.15?'stairs':'street'):activeChapter===4?'farm':activeChapter===3?'control':activeChapter===2?'corridor':facility.group.visible?'facility':'room'),warmup:3,seconds:12});};
     $('perf-compare').onclick=()=>{reviewSession=true;$('perf-result').hidden=true;profiler.startComparison({label:'v50-chapter'+activeChapter+'-comparison',warmup:3,seconds:8,includeFilm:true});};
     $('perf-download').onclick=()=>profiler.download();
     $('perf-route').onclick=()=>{reviewSession=true;$('perf-result').hidden=true;profiler.startCapture({label:'v50-active-route',warmup:1,seconds:20,freeze:false});};

@@ -56,3 +56,24 @@ test('external CCTV sightline is in front of the facade and camera housing, not 
  const ray=new THREE.Raycaster(from,to.clone().sub(from).normalize(),.02,length-.05);const hits=ray.intersectObject(scene.group,true);
  assert.deepEqual(hits.map(h=>({distance:h.distance,name:h.object.name})),[]);scene.dispose();
 });
+
+
+test('street retains source PBR maps and bakes contact variation without mutating source materials',()=>{
+ const maps=Object.fromEntries(['map','normalMap','roughnessMap','aoMap'].map(k=>[k,new THREE.Texture()]));
+ const source=new THREE.MeshStandardMaterial({...maps,color:'#ffffff'}),scene=createChapter05(new THREE.Scene(),{materials:{wallMaterial:source}});
+ const floor=scene.streetRoot.getObjectByName('surface_granular_asphalt_merged');
+ for(const[k,t]of Object.entries(maps))assert.equal(floor.material[k],t);
+ assert.equal(source.vertexColors,false);assert.equal(source.normalScale.x,1);
+ const color=floor.geometry.attributes.color.array;assert.ok(Math.max(...color)-Math.min(...color)>.15);
+ assert.equal(floor.material.vertexColors,true);assert.ok(floor.material.normalScale.x>.5);
+ scene.dispose();for(const t of Object.values(maps))t.dispose();source.dispose();
+});
+
+test('near windows are spatial recesses with visible glass behind the surrounding wall',()=>{
+ const scene=createChapter05(new THREE.Scene());scene.group.updateMatrixWorld(true);
+ const ray=new THREE.Raycaster(new THREE.Vector3(25.28,6.45,-50),new THREE.Vector3(0,0,-1),.01,3);
+ const glass=ray.intersectObject(scene.streetRoot,true)[0];assert.ok(glass.object.material.name.includes('window_'));
+ ray.ray.origin.x=26.1;const wall=ray.intersectObject(scene.streetRoot,true)[0];
+ assert.equal(wall.object.material.name,'surface_aged_ivory_render');assert.ok(glass.distance-wall.distance>.1);
+ scene.dispose();
+});
