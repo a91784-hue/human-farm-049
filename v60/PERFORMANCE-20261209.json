@@ -1,0 +1,100 @@
+{
+  "version": "20261209.60",
+  "date": "2026-12-09",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "renderer": "ANGLE Intel UHD Graphics 0x0000A788 Direct3D11",
+  "requestedRTX4060Verified": false,
+  "ao": false,
+  "film": true,
+  "fxaa": true,
+  "method": "12 second fixed-camera samples after warmup; control CCTV used a 20 second active-record capture. Short local browser samples, not a continuous playthrough or target-hardware certification.",
+  "gpuScope": "Main scene and postprocessing only. Auxiliary CCTV GPU work excluded; full rAF intervals and draw counters include it.",
+  "captures": [
+    {
+      "scene": "observation",
+      "revision": "before final glass simplification and eye shader adjustment",
+      "seconds": 12.0095,
+      "fps": 35.7463505470023,
+      "frameP95Ms": 29.3,
+      "frameP99Ms": 33.4,
+      "onePercentLowFps": 23.073373327179194,
+      "stallsOver50Ms": 1,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 1.6406976752502973,
+      "gpuMeanMs": 25.64252573239434,
+      "drawCalls": 43,
+      "triangles": 607421
+    },
+    {
+      "scene": "control-cctv-active",
+      "revision": "native CCTV capture with improved room exposure",
+      "seconds": 20.0188,
+      "fps": 41.222913152405,
+      "frameP95Ms": 37.5,
+      "frameP99Ms": 58.4,
+      "onePercentLowFps": 14.122077514514293,
+      "stallsOver50Ms": 19,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 1.4870460041354412,
+      "gpuMeanMs": 20.853279668696725,
+      "meanDrawCalls": 29.04721549636804,
+      "maxDrawCalls": 68,
+      "maxTriangles": 293541
+    },
+    {
+      "scene": "farm-before-glass-change",
+      "revision": "prior to lightweight glass and dark hooded adult adjustment",
+      "seconds": 12.0382,
+      "fps": 26.85053203832001,
+      "frameP95Ms": 66.6,
+      "frameP99Ms": 83.4,
+      "onePercentLowFps": 10.90512540894255,
+      "stallsOver50Ms": 23,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 1.9824074072602353,
+      "gpuMeanMs": 33.47289475,
+      "drawCalls": 37,
+      "triangles": 158617
+    },
+    {
+      "scene": "farm",
+      "revision": "lightweight glass and dark hooded adults",
+      "seconds": 12.0298,
+      "fps": 33.017811367086715,
+      "frameP95Ms": 37.5,
+      "frameP99Ms": 54.1,
+      "onePercentLowFps": 16.842105263157638,
+      "stallsOver50Ms": 6,
+      "stallsOver100Ms": 0,
+      "cpuMeanMs": 2.024623114709279,
+      "gpuMeanMs": 27.51231318020305,
+      "drawCalls": 38,
+      "triangles": 159961
+    },
+    {
+      "scene": "room",
+      "revision": "final source, flashlight-enabled developer room view",
+      "seconds": 12,
+      "fps": 34.77178423236514,
+      "frameP95Ms": 45.8,
+      "frameP99Ms": 91.6,
+      "onePercentLowFps": 10.438413361168942,
+      "stallsOver50Ms": 18,
+      "stallsOver100Ms": 1,
+      "cpuMeanMs": 1.6577565628759616,
+      "gpuMeanMs": 23.47992366348448,
+      "drawCalls": 40,
+      "triangles": 244703
+    }
+  ],
+  "limitations": [
+    "Different GPU from user target; no 60FPS claim.",
+    "Cinematic subjective fear and 8–12 minute duration require outside playtesting.",
+    "Current browser control disconnected before additional corridor/street profiling; existing samples retained.",
+    "Pointer lock and audio listening quality are not verified by DOM or screenshots."
+  ],
+  "captureScope": "Before the added MakeHuman faces, identity scene, corridor subjects, lens control and final typography integration (.61). These samples do not measure the .61 final build."
+}

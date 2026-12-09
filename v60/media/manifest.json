@@ -1,0 +1,117 @@
+{
+  "version": 2,
+  "build": "V60 built-in 3D cinematics and adult captives",
+  "note": "외부 영상은 선택 사항입니다. URL이 비어 있으면 관제실은 실제 3D 카메라 기록을, 사육 구역 050·051은 성인 실루엣과 게임 내 급여·착석 동작을 사용합니다. 플레이어가 떠난 049호는 비어 있습니다.",
+  "maxActive": 1,
+  "feeds": [
+    {
+      "id": "049",
+      "label": "049 거주 공간 관찰",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "startTimestamp": "2026.12.07 06:49:18",
+      "placement": "chapter03 selected monitor",
+      "requestedResolution": [
+        1280,
+        720
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        8,
+        12
+      ]
+    },
+    {
+      "id": "047",
+      "label": "047 생활 관찰 기록",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "startTimestamp": "2026.12.07 06:49:18",
+      "placement": "chapter03 monitor channel 047",
+      "requestedResolution": [
+        1280,
+        720
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "048",
+      "label": "048 생활 관찰 기록",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "startTimestamp": "2026.12.07 06:49:18",
+      "placement": "chapter03 monitor channel 048",
+      "requestedResolution": [
+        1280,
+        720
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "archive049",
+      "label": "049 전날 수면 기록",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "startTimestamp": "2026.12.06 23:17:08",
+      "placement": "chapter03 archive monitor",
+      "requestedResolution": [
+        1280,
+        720
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        10,
+        14
+      ]
+    },
+    {
+      "id": "feeding",
+      "label": "050 급여",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "placement": "chapter04 cell 050 recessed observation window",
+      "requestedResolution": [
+        720,
+        960
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        8,
+        12
+      ],
+      "viewConstraint": "선택적 교체 영상. 050호 관찰창 정면의 제한된 시점에 맞추고, 주변 유리·조명과 합성 검수 후 적용합니다."
+    },
+    {
+      "id": "conditioning",
+      "label": "051 착석",
+      "url": "",
+      "loop": true,
+      "autoplay": true,
+      "placement": "chapter04 cell 051 recessed observation window",
+      "requestedResolution": [
+        720,
+        960
+      ],
+      "requestedFPS": 15,
+      "requestedSeconds": [
+        8,
+        12
+      ],
+      "viewConstraint": "선택적 교체 영상. 051호 관찰창 정면의 제한된 시점에 맞추고, 주변 유리·조명과 합성 검수 후 적용합니다."
+    }
+  ],
+  "externalVideoRequired": false
+}

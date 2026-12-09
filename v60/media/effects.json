@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "description": "V60 ships all required effects. Pigeon/coo/wing/city/room beds use the existing licensed recordings. Finite wet-basement and mechanical cues are synthesized locally with Web Audio. Optional replacement URLs resolve relative to this file; no external file is required.",
+  "clips": {},
+  "procedural": [
+    "water-drip",
+    "pipe-rattle",
+    "electric-crackle",
+    "glass-scratch",
+    "door",
+    "locked",
+    "gate",
+    "lever",
+    "feed-mechanism",
+    "distant-cough",
+    "breath",
+    "tense-breath",
+    "prologue-title"
+  ],
+  "replacementExample": {
+    "glass-scratch": "effects/glass-scratch.ogg"
+  },
+  "provenance": "Procedural cough and breathing are sound design, not human field recordings. Existing field recording credits: ../../chapter01/assets/audio/CREDITS.md."
+}

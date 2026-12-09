@@ -1,0 +1,38 @@
+.prologue-screen{position:fixed;inset:0;z-index:85;overflow:hidden;background:transparent;color:#d4d3c7;isolation:isolate;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+.prologue-screen[hidden],.prologue-screen [hidden]{display:none!important}
+.prologue-memory{position:absolute;inset:0;background:linear-gradient(#000 0 4.5%,transparent 4.5% 95.5%,#000 95.5%);box-shadow:inset 0 0 12vw #0008;pointer-events:none}
+.prologue-screen[data-mode="preparing"]{background:#000}
+.prologue-screen[data-shot="blackout"] .prologue-memory,.prologue-screen[data-shot="title"] .prologue-memory{background:#020303}
+.prologue-card{position:absolute;z-index:3;left:15%;right:15%;bottom:12vh;text-align:center;white-space:pre-line;text-shadow:0 2px 4px #000,0 1px 15px #000;margin:0}
+.prologue-eyebrow{display:none}
+.prologue-line{font-size:clamp(15px,1.45vw,21px);font-weight:400;line-height:1.65;letter-spacing:.015em;margin:0;animation:prologue-text-in .3s ease-out both}
+.prologue-screen[data-stage="title"] .prologue-card{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.prologue-screen[data-stage="title"] .prologue-line{font-family:"Batang","Noto Serif KR",serif;font-size:clamp(38px,5vw,72px);letter-spacing:.18em;line-height:1.7;text-shadow:0 1px 1px #84786655}
+.prologue-motive{font:10px monospace;letter-spacing:.6em;color:#77776c;margin:18px 0 0;animation:prologue-text-in 1s .2s both}
+.prologue-cctv{display:none}
+.prologue-cctv-stamp{position:absolute;top:8vh;left:5vw;font:clamp(10px,1.1vw,15px) monospace;letter-spacing:.12em;color:#9aa18f;text-shadow:1px 1px #000}
+.prologue-screen[data-shot="room"] .prologue-memory:after{content:"";position:absolute;inset:4.5% 0;background:linear-gradient(transparent 50%,#050a0528 50%);background-size:100% 4px;opacity:.55}
+.prologue-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.prologue-controls{position:absolute;z-index:5;right:4vw;bottom:3vh;display:flex;gap:24px;align-items:center}
+.prologue-controls button{border:0;border-bottom:1px solid #79807855;background:#03050466;padding:9px 3px;color:#aaa99f;font:11px "Malgun Gothic",sans-serif;letter-spacing:.07em;min-height:38px;cursor:pointer}
+.prologue-controls button:hover,.prologue-controls button:focus-visible{color:#f0eee2;border-color:#d5d8c9}
+.prologue-controls button:focus-visible{outline:1px solid #b6bcaf;outline-offset:5px}
+.prologue-notice{position:absolute;left:0;right:0;bottom:19vh;z-index:5;text-align:center;color:#b4bcaf;font-size:12px;line-height:1.8;padding:10px 20px;background:#0008}
+.prologue-screen[data-paused="true"] .prologue-line,.prologue-screen[data-paused="true"] .prologue-motive{animation-play-state:paused}
+@keyframes prologue-text-in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.prologue-screen *{animation:none!important;transition:none!important}}
+@media(max-width:620px){.prologue-card{left:8%;right:8%;bottom:16vh}.prologue-controls{bottom:4vh;right:6vw}}
+
+/* Shared Korean film typography. HF fonts are loaded by the main UI stylesheet. */
+.prologue-screen{font-family:var(--film-serif,"HF Serif","Batang",serif);color:#dbd7c7}
+.prologue-memory{box-shadow:inset 0 0 12vw #0009}
+.prologue-line{font-family:var(--film-serif,"HF Serif","Batang",serif);font-size:clamp(16px,1.3vw,20px);font-weight:400;line-height:1.85;letter-spacing:.035em;color:#e0dccc;text-shadow:0 2px 5px #000,0 0 18px #000}
+.prologue-card{bottom:12vh}
+.prologue-screen[data-stage="title"] .prologue-line{font-family:var(--film-title,"HF Title","Batang",serif);font-weight:800;font-size:clamp(42px,5.8vw,86px);letter-spacing:.07em;line-height:1.5;color:#d9d4c4;text-shadow:none;transform:scaleY(1.08);-webkit-mask-image:url("../assets/ui/title-wear.svg");mask-image:url("../assets/ui/title-wear.svg");mask-mode:luminance;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.prologue-motive{display:none}
+.prologue-controls{gap:28px;right:4vw;bottom:3.3vh}
+.prologue-controls button{background:none;border:0;font-family:var(--film-serif,"HF Serif","Batang",serif);font-size:11px;letter-spacing:.06em;color:#9b9d88;min-height:42px;padding:10px 0;text-shadow:0 1px 6px #000}
+.prologue-controls button:hover,.prologue-controls button:focus-visible{color:#dfdcc8}
+.prologue-notice{font-family:var(--film-serif,"HF Serif","Batang",serif);background:none;font-size:12px;color:#b8bea7;text-shadow:0 1px 5px #000,0 0 15px #000}
+.prologue-cctv-stamp{color:#929b83;font-size:clamp(10px,.9vw,13px);letter-spacing:.08em}
+@media(max-width:620px){.prologue-line{font-size:15px}.prologue-screen[data-stage="title"] .prologue-line{font-size:clamp(32px,8vw,47px);letter-spacing:.03em}.prologue-card{left:8%;right:8%;bottom:15vh}}

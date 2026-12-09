@@ -1,0 +1,22 @@
+[
+  {
+    "file": "feeding-v40.wav",
+    "durationSeconds": 2.911,
+    "sampleRate": 16000,
+    "channels": 1,
+    "sampleWidthBytes": 2,
+    "peak": 0.569092,
+    "rms": 0.081296,
+    "sha256": "155073096c4e0cdaf4a94e2b2d78ff28cd6c20978d0db799f065152d036b47cd"
+  },
+  {
+    "file": "deviation-v40.wav",
+    "durationSeconds": 3.317438,
+    "sampleRate": 16000,
+    "channels": 1,
+    "sampleWidthBytes": 2,
+    "peak": 0.649872,
+    "rms": 0.0811,
+    "sha256": "7b288090ae9773094c98125976120c9584c0f2f515e14304b5b20dc8a4a0f656"
+  }
+]

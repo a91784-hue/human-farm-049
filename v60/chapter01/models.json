@@ -1,0 +1,361 @@
+[
+  {
+    "id": "bed",
+    "file": "single-bed.glb",
+    "title": "싱글 침구 · 1.08 × 1.986m",
+    "position": [
+      1.08,
+      0,
+      4.45
+    ],
+    "scale": 1,
+    "collider": {
+      "id": "single-bed",
+      "minX": 0.283,
+      "maxX": 1.741,
+      "minZ": 3.095,
+      "maxZ": 5.487
+    },
+    "credit": {
+      "author": "thethieme",
+      "url": "https://sketchfab.com/3d-models/a2b2645701c94fa49e65661806219c6b",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Adapted double bed to 1.08m single mattress by rebuilding only central width and headboard; retained side cloth folds, height, length and original texture bytes. Kept one original pillow. Removed external shelves. See single-bed.mesh-report.json."
+    }
+  },
+  {
+    "id": "curtain",
+    "file": "curtain.glb",
+    "title": "주름 커튼 · 두 패널",
+    "credit": {
+      "author": "milaink",
+      "url": "https://sketchfab.com/3d-models/curtain-6f0e27c3b4734b99ae6ed051899a1453",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Extracted original authored closed cloth shape; converted to GLB and metre units; two copies, colour adjusted. Opens by rail translation and lateral gathering, not cloth simulation. Original has no fabric textures."
+    }
+  },
+  {
+    "id": "desk",
+    "file": "furniture/office-desk.glb",
+    "title": "책상 · 모니터 · 키보드",
+    "credit": {
+      "author": "Shaheer Patel",
+      "url": "https://sketchfab.com/3d-models/computer-table-setup-433ba7db64084594817dea0b2901c203",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Removed original 103,832-triangle mouse; pruned unused data; flattened original static transforms; uniform metre scaling to table top 0.75m; rotated desk to face +Z. Original remaining geometry, normals and materials retained. No generated geometry. Original chair supplied separately. Baked static transforms into existing vertices and merged by original material; no triangle reduction."
+    },
+    "position": [
+      -1.31,
+      0,
+      4.66
+    ],
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "collider": {
+      "id": "desk",
+      "minX": -1.724,
+      "maxX": -0.896,
+      "minZ": 3.968,
+      "maxZ": 5.383
+    }
+  },
+  {
+    "id": "chair",
+    "file": "furniture/modern_arm_chair_01.glb",
+    "title": "목재 · 가죽 의자",
+    "credit": {
+      "author": "Vibrant Nordic",
+      "url": "https://polyhaven.com/a/modern_arm_chair_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Exact mirror GLB bytes, no local geometry or image changes. Mirror converted official 1K glTF package to GLB with Blender; see POLYHAVEN-MIRROR-NOTICE.md. Uniform scale 0.84 to a compact 0.689m wide, 0.859m tall chair; retained original geometry and all 1K PBR images. Triangle intersection check found no overlap with the desk or keyboard shelf."
+    },
+    "position": [
+      -0.85,
+      0,
+      4.55
+    ],
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "scale": 0.84,
+    "collider": {
+      "id": "chair",
+      "minX": -1.196,
+      "maxX": -0.366,
+      "minZ": 4.208,
+      "maxZ": 4.898
+    }
+  },
+  {
+    "id": "wardrobe",
+    "file": "furniture/wardrobe-saintkastiell-main.glb",
+    "title": "현관 옆 옷장",
+    "credit": {
+      "author": "saintkastiell",
+      "url": "https://sketchfab.com/3d-models/wardrobe-25122-ede879655ff444a2831dde070370b20c",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Selected complete original main wardrobe subtree 295 (77 original meshes), excluding the perpendicular dressing-table wing. Baked original static node transforms and normals; retained source UVs/materials. Uniform scale 0.8006156733847355 to 2.08 m height, centered X/Z and grounded Y. Merged by material into five primitives and omitted unused animation clips. No replacement geometry, generated surfaces or textures."
+    },
+    "position": [
+      -1.49,
+      0,
+      2.65
+    ],
+    "rotation": [
+      0,
+      1.5707963267948966,
+      0
+    ],
+    "collider": {
+      "id": "wardrobe",
+      "minX": -1.73,
+      "maxX": -1.25,
+      "minZ": 1.957,
+      "maxZ": 3.343
+    }
+  },
+  {
+    "id": "fridge",
+    "file": "furniture/fridge-exterior-nokillnando.glb",
+    "title": "냉장고 · 원본 분홍색 디자인",
+    "credit": {
+      "author": "Red Fox / nokillnando (https://sketchfab.com/nokillnando)",
+      "url": "https://sketchfab.com/3d-models/fridge-df9a8f7f4b5a4dd3b6bcad6a8bdc1ad2",
+      "license": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Closed-door exterior derivative: retained original body, door skins, handles, rubber seals and hinges only; removed occluded interior meshes, materials and images; rotated both authored door pivots -90 degrees around parent Y to close. Verified all 1048576 decoded pixels of FridgeBody baseColor image are the identical opaque sRGB [255,144,135], and replaced only that uniform map with the equivalent linear PBR baseColor factor. Geometry attributes, normals, UVs and remaining image bytes copied unchanged. No synthetic geometry, repainting or texture resampling. Retained geometry and image bytes passed 59 direct SHA256 comparisons."
+    },
+    "normalize": {
+      "height": 1.66
+    },
+    "position": [
+      1.36,
+      -0.13,
+      0.46
+    ],
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "collider": {
+      "id": "fridge",
+      "minX": 0.992,
+      "maxX": 1.728,
+      "minZ": 0.081,
+      "maxZ": 0.839
+    }
+  },
+  {
+    "id": "lamp",
+    "file": "furniture/desk_lamp_arm_01.glb",
+    "title": "관절형 책상 램프",
+    "credit": {
+      "author": "Kuutti Siitonen; Yann Kervran",
+      "url": "https://polyhaven.com/a/desk_lamp_arm_01",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Exact mirror GLB bytes, no local geometry or image changes. Mirror converted official 1K glTF package to GLB with Blender; see POLYHAVEN-MIRROR-NOTICE.md."
+    },
+    "position": [
+      -1.4,
+      0.75,
+      5.23
+    ],
+    "rotation": [
+      0,
+      -3.141592653589793,
+      0
+    ],
+    "scale": 0.78,
+    "light": {
+      "position": [
+        -1.396335,
+        1.2925747236,
+        5.3678309218
+      ],
+      "target": [
+        -1.2,
+        0.75,
+        5.1
+      ],
+      "color": "#ffd5a1",
+      "intensity": 9,
+      "distance": 3,
+      "angle": 0.95,
+      "shadow": true
+    }
+  },
+  {
+    "id": "props",
+    "file": "furniture/shoes-issa-sneaker.glb",
+    "title": "현관 운동화",
+    "credit": {
+      "author": "Issa (holdmydrink)",
+      "url": "https://sketchfab.com/3d-models/generic-sneakers-5-shoes-4315ca048b954be7abaca9fa1dfee785",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Converted ten source-derived OBJ meshes to GLB. Restored glTF UV convention (v=1-OBJ.v), rotated Z-up coordinates/normals to Y-up (x,z,-y), retained 270mm source shoe length, original indices, PBR material factors, texture transforms and five exact source JPEG images. No generated visible geometry. Mirror had selected one original shoe and excluded other shoes/foot/floor."
+    },
+    "position": [
+      -0.63,
+      -0.129,
+      0.48
+    ],
+    "rotation": [
+      0,
+      -0.06,
+      0
+    ]
+  },
+  {
+    "id": "shoe-pair",
+    "file": "furniture/shoes-issa-sneaker.glb",
+    "title": "현관 운동화 · 원본 복제",
+    "credit": {
+      "author": "Issa (holdmydrink)",
+      "url": "https://sketchfab.com/3d-models/generic-sneakers-5-shoes-4315ca048b954be7abaca9fa1dfee785",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "changes": "Converted ten source-derived OBJ meshes to GLB. Restored glTF UV convention (v=1-OBJ.v), rotated Z-up coordinates/normals to Y-up (x,z,-y), retained 270mm source shoe length, original indices, PBR material factors, texture transforms and five exact source JPEG images. No generated visible geometry. Mirror had selected one original shoe and excluded other shoes/foot/floor."
+    },
+    "position": [
+      -0.8,
+      -0.129,
+      0.47
+    ],
+    "rotation": [
+      0,
+      0.06,
+      0
+    ]
+  },
+  {
+    "id": "notebook",
+    "file": "furniture/props-binder-notebook.glb",
+    "title": "책상 위 바인더 노트",
+    "credit": {
+      "author": "DaDrood",
+      "url": "https://polyhaven.com/a/binder_notebook",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed actual Poly Haven 1K glTF, binary and three JPEGs into GLB; selected original closed notebook mesh only; removed open variant; grounded and centered XZ using translation. Original geometry, UVs, normals, PBR materials and image bytes retained. No generated geometry, repainting or resampling."
+    },
+    "position": [
+      -1.12,
+      0.752,
+      4.12
+    ],
+    "rotation": [
+      0,
+      -0.1,
+      0
+    ]
+  },
+  {
+    "id": "notebook-stacked",
+    "file": "furniture/props-binder-notebook.glb",
+    "title": "바인더 노트 · 원본 복제",
+    "credit": {
+      "author": "DaDrood",
+      "url": "https://polyhaven.com/a/binder_notebook",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Packed actual Poly Haven 1K glTF, binary and three JPEGs into GLB; selected original closed notebook mesh only; removed open variant; grounded and centered XZ using translation. Original geometry, UVs, normals, PBR materials and image bytes retained. No generated geometry, repainting or resampling."
+    },
+    "position": [
+      -1.13,
+      0.778,
+      4.14
+    ],
+    "rotation": [
+      0,
+      0.08,
+      0
+    ]
+  },
+  {
+    "id": "mug",
+    "file": "furniture/props-mug.glb",
+    "title": "책상 위 머그 · 무지 제품 모델",
+    "credit": {
+      "author": "TheMark Studio",
+      "url": "https://github.com/themarkstudio/free-3d-mockup-templates/blob/main/models/mug.glb",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "None. Exact original GLB bytes downloaded from the creator repository."
+    },
+    "position": [
+      -1.12,
+      0.752,
+      5.1
+    ],
+    "rotation": [
+      0,
+      0.2,
+      0
+    ]
+  },
+  {
+    "id": "bottle",
+    "file": "furniture/props-water-bottle.glb",
+    "title": "주방 텀블러 · 무지 제품 모델",
+    "credit": {
+      "author": "TheMark Studio",
+      "url": "https://github.com/themarkstudio/free-3d-mockup-templates/blob/main/models/water-bottle.glb",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "None. Exact original GLB bytes downloaded from the creator repository."
+    },
+    "position": [
+      1.35,
+      0.858,
+      2.62
+    ]
+  },
+  {
+    "id": "kitchen",
+    "file": "furniture/kitchen-unit.glb",
+    "title": "싱크 · 수전 · 주방 수납장",
+    "position": [
+      1.39,
+      0,
+      1.94
+    ],
+    "rotation": [
+      0,
+      -1.5707963267948966,
+      0
+    ],
+    "collider": {
+      "id": "kitchen",
+      "minX": 1.035,
+      "maxX": 1.745,
+      "minZ": 0.913,
+      "maxZ": 2.967
+    },
+    "credit": {
+      "author": "fthylmaz · HippoStance",
+      "url": "https://sketchfab.com/3d-models/kitchen-cabinet-and-counter-329017048ba140d4b5700483a4c121a1",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "sources": [
+        {
+          "label": "싱크 원본",
+          "url": "https://sketchfab.com/3d-models/kitchen-sink-504248ed68e3480a807aced6f002b2d5"
+        }
+      ],
+      "changes": "Combined original counter by fthylmaz and original sink by HippoStance. Uniformly scaled counter to 0.86m top; retained sink scale; cut 764 × 445mm opening in countertop and intersecting internal partitions using original mesh, interpolated original UVs/normals, merged by material. Sink rim seated at the actual countertop. No replacement box furniture."
+    }
+  }
+]

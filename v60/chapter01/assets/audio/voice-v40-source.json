@@ -1,0 +1,21 @@
+{
+  "renderedAt": "2026-12-07",
+  "engine": "Windows.Media.SpeechSynthesis.SpeechSynthesizer",
+  "voice": "Microsoft Heami (ko-KR)",
+  "assetKind": "temporary system-synthesized dialogue; NOT a human recording",
+  "rate": "-6%",
+  "pitch": "-1st",
+  "clips": [
+    {
+      "file": "feeding-v40.wav",
+      "displayedLine": "정기 급여를 시작합니다.",
+      "spokenLine": "정기 급여를 시작합니다."
+    },
+    {
+      "file": "deviation-v40.wav",
+      "displayedLine": "049번. 지정 구역 이탈.",
+      "spokenLine": "공사구 번. 지정 구역 이탈."
+    }
+  ],
+  "licensingNote": "Locally rendered output only; no speech engine binaries redistributed. Replace with commissioned human performances for final release."
+}
