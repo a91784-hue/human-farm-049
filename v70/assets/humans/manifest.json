@@ -1,0 +1,95 @@
+{
+  "author": "Rocketbox Studios",
+  "copyright": "Copyright (c) 2020 Microsoft",
+  "license": "MIT",
+  "conversion": "codepawl GLB; official neutral walk basis retarget",
+  "files": [
+    {
+      "file": "adult-female.glb",
+      "bytes": 2028540,
+      "sha256": "30b58e581e219ec6c17af1a33aedfcfa846869fdb4bab1564ee6322edc1140d8",
+      "source": "https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb/resolve/main/objects/medical-female-01/medical-female-01.glb",
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "skinJoints": [
+        80
+      ],
+      "images": 5,
+      "animations": []
+    },
+    {
+      "file": "adult-male.glb",
+      "bytes": 1808020,
+      "sha256": "95e954f7e98b2ed54bf9bbb6a832b9f5d6a2c31722553eb5f757fd1c54b217b1",
+      "source": "https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb/resolve/main/objects/medical-male-01/medical-male-01.glb",
+      "extensions": [
+        "EXT_meshopt_compression",
+        "EXT_texture_webp",
+        "KHR_mesh_quantization"
+      ],
+      "meshes": 1,
+      "skinJoints": [
+        80
+      ],
+      "images": 5,
+      "animations": []
+    },
+    {
+      "file": "idle.glb",
+      "bytes": 152212,
+      "sha256": "30eee3d2e31cb39aeaf3b82a8a60f014bcb56e50cdd5fabaad9239d596906a40",
+      "source": "https://huggingface.co/datasets/codepawl/rocketbox-motions-glb/resolve/main/engine/m-idle-breathe-01/m-idle-breathe-01.glb",
+      "extensions": [],
+      "meshes": 0,
+      "skinJoints": [],
+      "images": 0,
+      "animations": [
+        "idle-breathe"
+      ]
+    },
+    {
+      "file": "sit-down.glb",
+      "bytes": 148944,
+      "sha256": "3808c7020a6dfe3261df3329ae06ea53ca43292a063b3b0a5b8afddfbb45ea07",
+      "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xyz/m_sit_down_chair_01.max.fbx",
+      "extensions": [],
+      "meshes": 0,
+      "skinJoints": [],
+      "images": 0,
+      "animations": [
+        "sit-down"
+      ]
+    },
+    {
+      "file": "sit.glb",
+      "bytes": 416632,
+      "sha256": "5d2dc5c73e7e6dec60a0ddacf18f57f2fd29c872d30ed9609e1c4698bc33cd0a",
+      "source": "https://huggingface.co/datasets/codepawl/rocketbox-motions-glb/resolve/main/engine/m-sit-chair-breathe-01/m-sit-chair-breathe-01.glb",
+      "extensions": [],
+      "meshes": 0,
+      "skinJoints": [],
+      "images": 0,
+      "animations": [
+        "sit-breathe"
+      ]
+    },
+    {
+      "file": "walk.glb",
+      "bytes": 77552,
+      "sha256": "c204d33f1e88e542eb5ee1069b082a21d6f4647b3576a3afaa46d50da9125931",
+      "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral.max.fbx",
+      "extensions": [],
+      "meshes": 0,
+      "skinJoints": [],
+      "images": 0,
+      "animations": [
+        "walk"
+      ]
+    }
+  ],
+  "totalTransferBytes": 4631900
+}

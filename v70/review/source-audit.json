@@ -1,0 +1,56 @@
+{
+  "build": "V70",
+  "entry": "human-farm-next.html",
+  "localReferences": 238,
+  "javascriptFiles": 40,
+  "htmlIds": 152,
+  "staticDomLookups": 94,
+  "importMapModules": 25,
+  "hostModuleLinks": {
+    "declarations": 38,
+    "failures": []
+  },
+  "stateAPIs": {
+    "story": 17,
+    "corridorStory": 12,
+    "controlStory": 17,
+    "farmStory": 24,
+    "finalStory": 21
+  },
+  "glbFilesValidated": 6,
+  "humanAssetIds": [
+    "adult-male",
+    "adult-female",
+    "idle",
+    "walk",
+    "sit",
+    "sit-down"
+  ],
+  "configuredVoices": 45,
+  "emptyOptionalVideoURLs": 8,
+  "bookCoverConfigured": false,
+  "oldVersionsUnmodified": true,
+  "tests": {
+    "files": [
+      "tests/v70-048-visibility.test.js",
+      "tests/v70-cell.test.js",
+      "tests/v70-corridor-subject-collision.test.js",
+      "tests/v70-decay.test.js",
+      "tests/v70-farm-progression.test.js",
+      "tests/v70-flashlight.test.js",
+      "tests/v70-human-assets.test.js",
+      "tests/v70-locomotion.test.js"
+    ],
+    "returnCode": 0,
+    "total": 46,
+    "passed": 46,
+    "failed": 0,
+    "durationMs": 1049.4299
+  },
+  "errors": [],
+  "warnings": [],
+  "limits": [
+    "Local reference and source/API audit only; HTTP responses not fetched.",
+    "No GPU/FPS, visual quality or full-campaign timing claims."
+  ]
+}

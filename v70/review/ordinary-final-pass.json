@@ -1,0 +1,1094 @@
+{
+  "diagnostics": {
+    "calls": 28,
+    "cctv": {
+      "active": true,
+      "bootCaptures": 4,
+      "colorBytes": 589824,
+      "height": 288,
+      "invalidations": 0,
+      "lastCaptureMs": 3.799999952316284,
+      "liveCaptures": 68,
+      "maxLiveHz": 6,
+      "mediaError": null,
+      "mediaManifest": "http://127.0.0.1:8049/v70/media/manifest.json",
+      "readbacks": 4,
+      "recursiveScreensHidden": 5,
+      "refreshMode": "selected-native-shot-only-6hz",
+      "renderTargets": 0,
+      "screenEffects": "Local monitor shader only: restrained grain, scanlines, 1Hz timestamp canvas.",
+      "source": "Selected real 3D surveillance shot; static secondary monitors; optional MP4 override",
+      "stillAtlasBytes": 2359296,
+      "totalCaptureMs": 2976.100000023842,
+      "unchangedFramesSkipped": 0,
+      "video": {
+        "activeDecoders": 0,
+        "emptyFeeds": 6,
+        "failures": 0,
+        "loadingPolicy": "Lazy viewed channels only; muted playback; pause every offscreen/background feed.",
+        "maxActive": 1,
+        "pauses": 0,
+        "sourceChanges": 12,
+        "successfulStarts": 0,
+        "texturePolicy": "One VideoTexture per loaded feed; linear sampling, no mipmaps, no scene render/readback per frame.",
+        "videoElements": 0,
+        "videoTextures": 0,
+        "visibleIds": []
+      },
+      "viewing": false,
+      "width": 512
+    },
+    "cell": {
+      "authoredTriangles": 20045,
+      "drawCalls": 5,
+      "frameTriangles": 1688,
+      "newTextures": 0,
+      "sourceBedMeshes": [
+        "SingleBed_Pillows_Low_Nordli_Fabrics_0",
+        "SingleBed_Sheet_Low_Nordli_Fabrics_0",
+        "SingleBed_Comforter_Low_Nordli_Fabrics_0"
+      ],
+      "sourceGeometryModified": false,
+      "sourceImagesModified": false,
+      "sourceTableMeshes": [
+        "office-desk_1"
+      ]
+    },
+    "chapter": 5,
+    "control": {
+      "actualFurniture": [
+        "desk",
+        "desk",
+        "chair",
+        "chair",
+        "notebook",
+        "notebook",
+        "mug"
+      ],
+      "dimensionsMeters": {
+        "control": [
+          4.6,
+          2.55,
+          5
+        ],
+        "passage": [
+          1.44,
+          2.3,
+          5.4
+        ]
+      },
+      "furnitureDrawCalls": 15,
+      "furnitureTriangles": 66284,
+      "graphicalApproval": false,
+      "liveRenderTargets": 1,
+      "materialSources": "Existing scanned wall PBR maps; licensed office desk/keyboard/display, chair, notebook and mug GLBs",
+      "newLights": 0,
+      "screenCount": 5,
+      "sharedLights": 1,
+      "staticDrawCalls": 22,
+      "triangles": 7888
+    },
+    "controlEvents": [
+      {
+        "event": "control-entered",
+        "time": 0.1
+      },
+      {
+        "event": "archive-start",
+        "time": 9.52
+      },
+      {
+        "event": "archive-finished",
+        "time": 13.57
+      },
+      {
+        "event": "passage-unlock",
+        "time": 27.04
+      },
+      {
+        "event": "passage-entered",
+        "time": 41.44
+      },
+      {
+        "event": "chapter03-complete",
+        "time": 45.44
+      },
+      {
+        "event": "farm-enter",
+        "time": 45.44
+      }
+    ],
+    "corridor": {
+      "actualFurniture": [],
+      "darkBoundaryZ": -11.7,
+      "darkZones": 4,
+      "dimensionsMeters": {
+        "controlRoom": [
+          4.6,
+          2.55,
+          5
+        ],
+        "corridor": [
+          2.2,
+          2.55,
+          15.2
+        ]
+      },
+      "externalControlRoom": true,
+      "graphicalApproval": false,
+      "lighting": "One unshadowed elongated area approximation plus emissive fixture geometry; no per-fixture lights",
+      "lights": 1,
+      "materialSources": "Existing Poly Haven scanned wall maps reused for painted concrete and rough epoxy; licensed studio furniture GLBs",
+      "pigeonAsset": "Actual source rig via facility.createActor; no proxy",
+      "shadowedLights": 0,
+      "staticDrawCalls": 26,
+      "subject048Aperture": {
+        "center": [
+          -1.055,
+          1.42,
+          -4.15
+        ],
+        "height": 0.22,
+        "lockedDoor": true,
+        "physicalShutter": true,
+        "width": 0.54
+      },
+      "triangles": 18656
+    },
+    "ending": {
+      "active": false,
+      "elapsed": 14.5,
+      "mode": "fallback"
+    },
+    "events": [
+      {
+        "event": "corridor-entered",
+        "time": 0.06
+      },
+      {
+        "event": "door048-discovered",
+        "time": 2.3
+      },
+      {
+        "event": "door048-knock",
+        "time": 2.3
+      },
+      {
+        "event": "door048-help",
+        "time": 3.89
+      },
+      {
+        "event": "subject-047-discovered",
+        "time": 6.17
+      },
+      {
+        "event": "subject-048-appeared",
+        "time": 7.15
+      },
+      {
+        "event": "subject-048-help-1",
+        "time": 7.54
+      },
+      {
+        "event": "door048-attempt",
+        "time": 7.64
+      },
+      {
+        "event": "door048-help-stop",
+        "time": 7.7
+      },
+      {
+        "event": "door048-coo",
+        "time": 9.24
+      },
+      {
+        "event": "subject-048-help-2",
+        "time": 9.91
+      },
+      {
+        "event": "subject-048-help-3",
+        "time": 13.02
+      },
+      {
+        "event": "subject-048-withdrawn",
+        "time": 16.9
+      },
+      {
+        "event": "subject-distant-appeared",
+        "time": 19.22
+      },
+      {
+        "event": "subject-distant-observed",
+        "time": 19.43
+      },
+      {
+        "event": "subject-distant-vanished",
+        "time": 19.59
+      },
+      {
+        "event": "door047-discovered",
+        "time": 19.75
+      },
+      {
+        "event": "cctv-track",
+        "time": 19.75
+      },
+      {
+        "event": "subject-047-turned",
+        "time": 20.8
+      },
+      {
+        "event": "cctv-settled",
+        "time": 22.61
+      },
+      {
+        "event": "adult-appeared",
+        "time": 22.68
+      },
+      {
+        "event": "adult-observed",
+        "time": 22.68
+      },
+      {
+        "event": "adult-retreat",
+        "time": 24.2
+      },
+      {
+        "event": "rear-door-slam",
+        "time": 41.99
+      },
+      {
+        "event": "corridor-blackout",
+        "time": 42.4
+      },
+      {
+        "event": "blackout-step-2",
+        "time": 42.89
+      },
+      {
+        "event": "blackout-step-3",
+        "time": 43.43
+      },
+      {
+        "event": "corridor-power-return",
+        "time": 44.09
+      },
+      {
+        "event": "control-ready",
+        "time": 44.09
+      },
+      {
+        "event": "control-unlock",
+        "time": 46.98
+      },
+      {
+        "event": "control-entered",
+        "time": 55.65
+      },
+      {
+        "event": "chapter02-complete",
+        "time": 55.65
+      }
+    ],
+    "facility": {
+      "activeSkeletons": 1,
+      "animationsAvailable": [
+        "Animation"
+      ],
+      "architectureDrawCalls": 12,
+      "bakedFarPose": true,
+      "birdDrawCalls": 16,
+      "dimensionsMeters": [
+        44,
+        18,
+        44
+      ],
+      "distantMatrixUploads": 135,
+      "farAnimation": "15 instanced batches at 4 Hz only during 10–12s staggered attention, frozen before/after; no distant skeletons.",
+      "flockSettled": true,
+      "hiddenUpdatesSkipped": 3541,
+      "lodStatus": "Source-derived edge collapses; original albedo; 8m / 16m row distance thresholds, 0.5m hysteresis.",
+      "lodTriangles": [
+        2804,
+        1627,
+        1182
+      ],
+      "materialAdaptation": "Original emissive contribution disabled. Hero/rail retain original PBR maps; distant stands retain feather albedo with constant roughness.",
+      "nearAnimation": "Original adult rig and blink; sampled fixed stare with short catch-up head turns, asymmetric deformed eye sockets, damp wax/feather shading. Feet remain planted.",
+      "nearRigHeadTurn": true,
+      "note": "Geometry budgets are not measured FPS. Runtime technical validation is not visual acceptance.",
+      "observer": {
+        "blink": {
+          "affectedEyeVertices": 379,
+          "available": true,
+          "durationSeconds": 0.208333,
+          "source": "Original GLB weights animation",
+          "target": 0,
+          "vertexDeltaThreshold": 0.00001
+        },
+        "blinkAmount": 0,
+        "blinks": 3,
+        "cameraDistanceMeters": 6.008,
+        "chestBone": "Chicken_Chest_01_02SHJnt_52",
+        "headBone": "Chicken_Neck_01_03SHJnt_48",
+        "heightMeters": 0.31,
+        "neckBone": "Chicken_Neck_01_02SHJnt_49",
+        "organicAppearance": {
+          "extraDrawCalls": 0,
+          "extraLights": 0,
+          "extraTextures": 0,
+          "geometry": [
+            {
+              "authoredBlinkPreserved": true,
+              "extraTriangles": 0,
+              "eyeVertices": 398,
+              "faceVertices": 1009,
+              "maxSourceDisplacement": 0.020043348337799645,
+              "sourceTriangles": 6928,
+              "sourceVertices": 4145
+            }
+          ],
+          "materials": 1,
+          "meshes": 1,
+          "style": "original adult mesh; altered sockets and damp wax/feather response"
+        },
+        "pitchRadians": -0.003,
+        "position": [
+          0.19,
+          1.247,
+          6.035
+        ],
+        "saccades": 26,
+        "yawRadians": -0.06
+      },
+      "pigeonCount": 329,
+      "pigeonSizeMeters": [
+        0.1130740438438637,
+        0.31,
+        0.42824268357297335
+      ],
+      "pigeonTriangleBudget": 420376,
+      "realParallax": true,
+      "revealSeconds": 20.262,
+      "revealStage": "revealed",
+      "sourceTriangles": 6928,
+      "status": "awaiting-visual-review",
+      "visualApproval": false
+    },
+    "farm": {
+      "actualFurniture": [
+        "bed",
+        "desk",
+        "notebook",
+        "mug",
+        "kitchen",
+        "bed"
+      ],
+      "authoredTriangles": 48012,
+      "containmentShield": {
+        "maxX": 0.76,
+        "maxY": 1.95,
+        "maxZ": -43.97,
+        "minX": 0.12,
+        "minY": -0.13,
+        "minZ": -44.12
+      },
+      "darkUnits": 14,
+      "escapeGuidance": {
+        "extraStaticDraws": 1,
+        "extraTriangles": 252,
+        "leftDetourX": -0.43,
+        "leverPosition": [
+          0.67,
+          1.06,
+          -44.8
+        ],
+        "newColliders": 0,
+        "newLights": 0,
+        "screenOverlay": false,
+        "source": "existing emergency emissive strips and real lever grip"
+      },
+      "furnitureDrawCalls": 17,
+      "furnitureTriangles": 196964,
+      "graphicalApproval": false,
+      "hallVisible": true,
+      "hiddenUpdatesSkipped": 0,
+      "humanMediaStatus": "built-in-3d-adult-silhouettes",
+      "humanProxies": 0,
+      "humans": {
+        "adultCount": 2,
+        "collisionBodies": 0,
+        "externalVideoReplacementOptional": true,
+        "farHiddenUntilAssetReview": true,
+        "farInstances": 0,
+        "farMergedAdults": 0,
+        "hiddenUpdatesSkipped": 2957,
+        "maxUpdateHz": 12,
+        "nearRigs": 2,
+        "newLights": 0,
+        "phase": "still",
+        "poseUpdates": 772,
+        "recordedSitTransition": true,
+        "seatAnchors": [
+          [
+            -7.1000000000000005,
+            0,
+            -34
+          ],
+          [
+            -6.95,
+            0,
+            -37.6
+          ]
+        ],
+        "shadowCasters": 0,
+        "source": "Two complete Rocketbox adults with recorded motion",
+        "trianglesPerAdult": 7581,
+        "visibleNear": 0
+      },
+      "instancedDrawCalls": 15,
+      "layoutMeters": {
+        "height": 12.4,
+        "length": 39.7,
+        "width": 31.6
+      },
+      "levels": 3,
+      "lightingBanks": [
+        0,
+        0,
+        0
+      ],
+      "nearInteriorCullDistances": {
+        "hide": 12,
+        "show": 11
+      },
+      "nearInteriorCullingChecks": 943,
+      "nearInteriorVisibility": {
+        "unit049": false,
+        "unit050": false
+      },
+      "newLights": 0,
+      "pigeonAssetStatus": "shared actual adult LOD geometry",
+      "pigeonCount": 40,
+      "pigeonMatrixUploads": 6,
+      "pigeonTriangles": 47280,
+      "portalCulling": true,
+      "removedNearDecor": [
+        "049:chair",
+        "049:wardrobe",
+        "049:fridge",
+        "050:chair",
+        "050:wardrobe"
+      ],
+      "seatSupports": {
+        "chairs": 2,
+        "drawCalls": 2,
+        "newGeometry": 0,
+        "newTextures": 0,
+        "rawFloorY": 0.0003815953677985817,
+        "rawSeatY": 0.5367559650340821,
+        "seats": [
+          {
+            "floorY": 0,
+            "id": "050",
+            "position": [
+              -7.1002,
+              0,
+              -34.0002
+            ],
+            "scale": 0.8203225673772503,
+            "seatY": 0.44,
+            "yaw": 1.5707963267948966
+          },
+          {
+            "floorY": 0,
+            "id": "051",
+            "position": [
+              -6.9502,
+              0,
+              -37.6002
+            ],
+            "scale": 0.857609956803489,
+            "seatY": 0.46,
+            "yaw": 1.5707963267948966
+          }
+        ],
+        "triangles": 17832
+      },
+      "sharedLights": 1,
+      "staticDrawCalls": 38,
+      "unitCount": 72,
+      "videoMounts": 2
+    },
+    "farmEvents": [
+      {
+        "event": "farm-threshold",
+        "time": 0.05
+      },
+      {
+        "event": "reveal-door-open",
+        "time": 0.16
+      },
+      {
+        "event": "farm-revealed",
+        "time": 5.58
+      },
+      {
+        "event": "feeding-route-entered",
+        "time": 8.89
+      },
+      {
+        "event": "feeding-start",
+        "time": 8.89
+      },
+      {
+        "event": "feeding-midpoint",
+        "time": 12.95
+      },
+      {
+        "event": "feeding-complete",
+        "time": 16.91
+      },
+      {
+        "event": "conditioning-cue",
+        "time": 16.91
+      },
+      {
+        "event": "security-detected",
+        "time": 19.77
+      },
+      {
+        "event": "rear-barrier-close",
+        "time": 30.55
+      },
+      {
+        "event": "farm-blackout",
+        "time": 31.74
+      },
+      {
+        "event": "flashlight-used",
+        "time": 31.84
+      },
+      {
+        "event": "emergency-power",
+        "time": 32.11
+      },
+      {
+        "event": "escape-gate-open",
+        "time": 33.56
+      },
+      {
+        "event": "stair-entered",
+        "time": 53.89
+      },
+      {
+        "event": "chapter04-complete",
+        "time": 60.88
+      }
+    ],
+    "final": {
+      "activeSkeletons": 1,
+      "actualAssets": [
+        "shoe-pair"
+      ],
+      "alleyLengthMeters": 19,
+      "attentionComplete": true,
+      "authoredTriangles": 34648,
+      "detailVisible": false,
+      "footageStatus": "in-engine exterior and observer staging; optional video override",
+      "graphicalApproval": false,
+      "hiddenUpdatesSkipped": 0,
+      "humanModels": 0,
+      "instancedDrawCalls": 1,
+      "materialSources": "Existing licensed scanned wall PBR and original adult pigeon asset; dimensional 3D architectural assemblies",
+      "morningMix": 1,
+      "nearObserver": {
+        "authoredWalkingClip": false,
+        "blinkAmount": 0,
+        "bounds": "Conservative original geometry bounds with 4cm head/gait margin; no per-frame vertex scan.",
+        "feetGroundHeight": 4.65,
+        "gait": "Analytic two-bone IK on original hip/knee/ankle chains; planted feet remain fixed in world space during stance.",
+        "heightMeters": 0.31,
+        "legLengthsMeters": [
+          {
+            "lower": 0.03605388544860504,
+            "side": "left",
+            "upper": 0.04586237964426889
+          },
+          {
+            "lower": 0.037689454287070635,
+            "side": "right",
+            "upper": 0.047623183548499266
+          }
+        ],
+        "maxReachExcessMeters": 0,
+        "maxStanceFootErrorMeters": 0,
+        "organicAppearance": {
+          "extraDrawCalls": 0,
+          "extraLights": 0,
+          "extraTextures": 0,
+          "geometry": [
+            {
+              "authoredBlinkPreserved": true,
+              "extraTriangles": 0,
+              "eyeVertices": 398,
+              "faceVertices": 1009,
+              "maxSourceDisplacement": 0.020043348337799645,
+              "sourceTriangles": 6928,
+              "sourceVertices": 4145
+            }
+          ],
+          "materials": 1,
+          "meshes": 1,
+          "style": "original adult mesh; altered sockets and damp wax/feather response"
+        },
+        "originalBlinkMorph": true,
+        "phase": "idle",
+        "pitchRadians": 0.06631204909005672,
+        "saccades": 32,
+        "source": "assets/pigeon.glb / kenchoo / original adult topology and rig; V60 selective facial deformation",
+        "sourceAnimation": "Stationary idle and single right-foot lift; not used as a walk cycle.",
+        "steps": 0,
+        "yawRadians": -1.024791086968659
+      },
+      "newLights": 0,
+      "pigeonCount": 37,
+      "pigeonMatrixUploads": 10,
+      "shadowPasses": 0,
+      "sharedLights": 1,
+      "stairsRiseMeters": 3.6,
+      "stairsRisers": 24,
+      "staticDrawCalls": 34,
+      "visibilityTransitions": 3,
+      "visibleStreet": true
+    },
+    "finalEvents": [
+      {
+        "event": "final-stairs",
+        "time": 0.1
+      },
+      {
+        "event": "surface-door-open",
+        "time": 16.26
+      },
+      {
+        "event": "street-entered",
+        "time": 22.7
+      },
+      {
+        "event": "relief",
+        "time": 23.16
+      },
+      {
+        "event": "pigeons-noticed",
+        "time": 26.52
+      },
+      {
+        "event": "pigeons-attention",
+        "time": 26.52
+      },
+      {
+        "event": "city-silence",
+        "time": 28.74
+      },
+      {
+        "event": "ending-request",
+        "time": 31.32
+      },
+      {
+        "event": "chapter05-complete",
+        "time": 31.32
+      }
+    ],
+    "finalState": {
+      "approachTime": 0,
+      "attentionStarted": true,
+      "checkpoint": "chapter05-complete",
+      "citySilent": true,
+      "complete": true,
+      "doorRequested": true,
+      "elapsed": 31.32499999999989,
+      "endingRequested": true,
+      "farRouteTime": 0,
+      "noticeTime": 0.7583999999999652,
+      "stage": "complete",
+      "stageTime": 0,
+      "streetEntered": true
+    },
+    "flashlight": {
+      "active": true,
+      "additionalLights": 0,
+      "cookieMapCountStable": true,
+      "cookieMode": "broad low-peak asymmetric reflector",
+      "cookiePeak": 0.63,
+      "cookieSize": [
+        128,
+        128
+      ],
+      "disposed": false,
+      "distance": 9.5,
+      "enabled": false,
+      "exposureModified": false,
+      "focusDistance": null,
+      "intensity": 0,
+      "lightName": "ceiling_static_shadow_support",
+      "materialShaderModified": false,
+      "maxIntensity": 9,
+      "nearSurfaceGain": 1,
+      "note": "Restricted spotlight flux, optional focus-distance dimming and one constant cookie sample. No exposure/material radiance clamp, extra light or realtime shadow pass. Performance and visual quality require actual browser measurement. Unshadowed light can spill through thin walls; zone visibility must occlude unrelated rooms.",
+      "raycastsPerFrame": 0,
+      "reusesExistingLight": true,
+      "shadowCasting": false,
+      "toggles": 0,
+      "updates": 3809
+    },
+    "identity": {
+      "active": false,
+      "anatomicalTagSide": "left",
+      "callbacks": 0,
+      "collisionBodies": 0,
+      "durationSeconds": 11.4,
+      "elapsed": 0,
+      "newLights": 0,
+      "propDrawCalls": 3,
+      "renderTargets": 0,
+      "seen": false,
+      "shadowCasters": 0,
+      "source": "Optional mirror-side 3D view of player 049",
+      "subject": "049"
+    },
+    "locomotion": {
+      "blocked": false,
+      "contacts": 147,
+      "doorRecoveries": 0,
+      "droppedTime": 0,
+      "grounded": true,
+      "height": 1.65,
+      "lastBlocker": null,
+      "physicsEngine": false,
+      "radius": 0.22,
+      "speed": 0,
+      "stepUps": 480,
+      "substeps": 13634,
+      "sweepTests": 452471,
+      "trapped": false
+    },
+    "media": {
+      "configured": 0,
+      "externalHumanFootageConfigured": false,
+      "externalHumanFootageOptional": true,
+      "farmVisibleFeed": null,
+      "nativeHumans": true
+    },
+    "narrative": [
+      {
+        "chapter": 1,
+        "id": "wake-memory",
+        "time": 8.14
+      },
+      {
+        "chapter": 1,
+        "id": "observed-escape",
+        "time": 34.05
+      },
+      {
+        "chapter": 2,
+        "id": "voice-cut-off",
+        "time": 48.41
+      },
+      {
+        "chapter": 2,
+        "id": "camera-follows",
+        "time": 59
+      },
+      {
+        "chapter": 2,
+        "id": "keep-moving",
+        "time": 80.61
+      },
+      {
+        "chapter": 3,
+        "id": "before-waking",
+        "time": 105.53
+      },
+      {
+        "chapter": 3,
+        "id": "opened-passage",
+        "time": 119.03
+      },
+      {
+        "chapter": 4,
+        "id": "people-waiting",
+        "time": 149.83
+      },
+      {
+        "chapter": 4,
+        "id": "blackout-move",
+        "time": 169.66
+      }
+    ],
+    "observer": "built-in Microsoft Heami Korean synthesis",
+    "phase": "complete",
+    "position": [
+      26.5,
+      9.8,
+      -50.85
+    ],
+    "profiling": {
+      "calls": 28,
+      "cpuMs": null,
+      "fps": null,
+      "frameP95": null,
+      "frameP99": null,
+      "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "gpuMs": null,
+      "gpuScope": "Main pipeline only; auxiliary CCTV GPU work excluded",
+      "gpuSupported": true,
+      "onePercentLowFps": null,
+      "phase": "idle",
+      "resolution": [
+        1280,
+        720
+      ],
+      "scene": "street",
+      "sceneCosts": {
+        "current": {
+          "cpuSubmissionMs": null,
+          "drawCalls": null,
+          "fps": null,
+          "frameMs": null,
+          "gpuMs": null,
+          "name": "street",
+          "passCpuMs": {},
+          "passGpuMs": {},
+          "submittedTriangles": null
+        },
+        "history": {},
+        "scope": "Current measurement stage, or live samples since reset; history combines repeated visits and includes the current visit."
+      },
+      "stage": "idle",
+      "stallsOver100Ms": 0,
+      "stallsOver50Ms": 0,
+      "targetPassed": false,
+      "triangles": 82216
+    },
+    "soundscape": {
+      "autonomous": 5,
+      "blocked": true,
+      "cancelled": 3,
+      "chapter": 5,
+      "disposed": false,
+      "dropped": 0,
+      "effects": 0,
+      "effectsPlayed": 3,
+      "enabled": true,
+      "humanPlayed": 3,
+      "humans": 0,
+      "nextAt": null,
+      "paused": false,
+      "quietUntil": null,
+      "recentClips": [
+        "key",
+        "HumanPlea03",
+        "HumanPlea01"
+      ],
+      "scheduled": 0,
+      "selectedMonitor": null,
+      "time": 228.98869999999528,
+      "zone": "surface"
+    },
+    "subjects": {
+      "actorCollisionRadius": 0.22,
+      "actorSources": [
+        {
+          "contactShadow": "one cached alpha plane, no shadow map",
+          "drawCalls": 5,
+          "eyeHeight": 1.5870491316832251,
+          "feedingAnimation": "recorded approach, stand-to-sit and seated breathing; no fabricated hand-to-mouth clip",
+          "fullBodyAsset": true,
+          "headHeight": 1.7,
+          "id": "047",
+          "leftEarTagCenter": [
+            0.0772915798286089,
+            1.5620491316832252,
+            -0.01116128404676675
+          ],
+          "leftEarTagLocal": [
+            6.720370981272936,
+            -3.325569839119183,
+            8.777309544831155
+          ],
+          "license": "MIT",
+          "newLights": 0,
+          "proceduralBody": false,
+          "recordedClips": [
+            "idle",
+            "walk",
+            "sit",
+            "sit-down"
+          ],
+          "source": "Microsoft Rocketbox adult-male",
+          "tagSide": "anatomical-left",
+          "triangles": 7581,
+          "uniform": "source white clinical clothes, worn tint",
+          "variant": "adult-male"
+        },
+        {
+          "contactShadow": "one cached alpha plane, no shadow map",
+          "drawCalls": 5,
+          "eyeHeight": 1.5870491316832251,
+          "feedingAnimation": "recorded approach, stand-to-sit and seated breathing; no fabricated hand-to-mouth clip",
+          "fullBodyAsset": true,
+          "headHeight": 1.7,
+          "id": "048",
+          "leftEarTagCenter": [
+            0.07729157982860801,
+            1.5620491316832252,
+            -0.011161284046766529
+          ],
+          "leftEarTagLocal": [
+            6.720370981272936,
+            -3.3255698391191686,
+            8.777309544831041
+          ],
+          "license": "MIT",
+          "newLights": 0,
+          "proceduralBody": false,
+          "recordedClips": [
+            "idle",
+            "walk",
+            "sit",
+            "sit-down"
+          ],
+          "source": "Microsoft Rocketbox adult-male",
+          "tagSide": "anatomical-left",
+          "triangles": 7581,
+          "uniform": "source white clinical clothes, worn tint",
+          "variant": "adult-male"
+        },
+        {
+          "contactShadow": "one cached alpha plane, no shadow map",
+          "drawCalls": 5,
+          "eyeHeight": 1.587049131683226,
+          "feedingAnimation": "recorded approach, stand-to-sit and seated breathing; no fabricated hand-to-mouth clip",
+          "fullBodyAsset": true,
+          "headHeight": 1.7,
+          "id": "046",
+          "leftEarTagCenter": [
+            0.07729157982860746,
+            1.562049131683226,
+            -0.01116128404676786
+          ],
+          "leftEarTagLocal": [
+            6.720370981272993,
+            -3.325569839119453,
+            8.777309544831056
+          ],
+          "license": "MIT",
+          "newLights": 0,
+          "proceduralBody": false,
+          "recordedClips": [
+            "idle",
+            "walk",
+            "sit",
+            "sit-down"
+          ],
+          "source": "Microsoft Rocketbox adult-male",
+          "tagSide": "anatomical-left",
+          "triangles": 7581,
+          "uniform": "source white clinical clothes, worn tint",
+          "variant": "adult-male"
+        }
+      ],
+      "actors": 3,
+      "additionalLights": 0,
+      "animationHz": 8,
+      "blocksProgress": false,
+      "doorPhase": "gone",
+      "farPhase": "gone",
+      "shadowedActors": 0,
+      "slitUsesRealAperture": true,
+      "solidAdultBodies": 2,
+      "ticks": 444
+    },
+    "textureBudget": {
+      "afterEstimatedMiB": 224,
+      "beforeEstimatedMiB": 224,
+      "note": "Estimated RGBA8+mip texture storage, not measured VRAM",
+      "resizedTextures": 0,
+      "savedEstimatedMiB": 0
+    },
+    "threat": {
+      "active": false,
+      "beamActive": false,
+      "continuousExposureSeconds": 0,
+      "elapsed": 0,
+      "exposure": 0,
+      "extraLights": 0,
+      "failAfterContinuousSeconds": 5.5,
+      "failed": false,
+      "graceSeconds": 3,
+      "offIntervalSeconds": 3,
+      "phaseTime": 0,
+      "retryCheckpoint": "farm-blackout",
+      "retryPosition": [
+        0,
+        1.47,
+        -43
+      ],
+      "safe": true,
+      "sensorPhase": "inactive",
+      "shield": {
+        "maxX": 0.76,
+        "maxY": 1.95,
+        "maxZ": -43.97,
+        "minX": 0.12,
+        "minY": -0.13,
+        "minZ": -44.12
+      },
+      "source": [
+        0.68,
+        2.5,
+        -47.6
+      ],
+      "warning": false,
+      "zone": {
+        "maxX": 0.78,
+        "maxZ": -41.8,
+        "minX": -0.78,
+        "minZ": -46.9
+      }
+    },
+    "time": 31,
+    "triangles": 82216,
+    "video": {
+      "activeDecoders": 0,
+      "emptyFeeds": 6,
+      "failures": 0,
+      "loadingPolicy": "Lazy viewed channels only; muted playback; pause every offscreen/background feed.",
+      "maxActive": 1,
+      "pauses": 0,
+      "sourceChanges": 12,
+      "successfulStarts": 0,
+      "texturePolicy": "One VideoTexture per loaded feed; linear sampling, no mipmaps, no scene render/readback per frame.",
+      "videoElements": 0,
+      "videoTextures": 0,
+      "visibleIds": []
+    }
+  },
+  "endingVisible": true,
+  "links": [
+    {
+      "href": "https://product.kyobobook.co.kr/detail/S000222085358",
+      "text": "교보문고"
+    },
+    {
+      "href": "https://aladin.kr/p/7hCFk",
+      "text": "알라딘"
+    },
+    {
+      "href": "https://www.yes24.com/product/goods/202614619",
+      "text": "YES24"
+    }
+  ]
+}

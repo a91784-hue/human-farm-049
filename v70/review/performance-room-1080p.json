@@ -1,0 +1,763 @@
+{
+  "schemaVersion": 2,
+  "label": "v70-chapter1-room",
+  "cancelled": false,
+  "captureMode": "fixed-scene",
+  "renderer": {
+    "vendor": "Google Inc. (Intel)",
+    "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "unmasked": true,
+    "isRTX4060": false,
+    "softwareRenderer": false,
+    "note": "Browser-reported renderer. A masked or virtual renderer does not verify the user target GPU."
+  },
+  "createdAt": "2026-12-09T05:11:38.202Z",
+  "results": [
+    {
+      "label": "v70-chapter1-room",
+      "stage": "baseline",
+      "active": true,
+      "phase": "measure",
+      "measuredAt": "2026-12-09T05:11:38.200Z",
+      "renderer": {
+        "vendor": "Google Inc. (Intel)",
+        "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x0000A788) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "unmasked": true,
+        "isRTX4060": false,
+        "softwareRenderer": false,
+        "note": "Browser-reported renderer. A masked or virtual renderer does not verify the user target GPU."
+      },
+      "captureMode": "fixed-scene",
+      "sceneName": "room",
+      "sceneCosts": {
+        "current": {
+          "name": "room",
+          "fps": 29.61623334605363,
+          "frameMs": {
+            "samples": 357,
+            "mean": 33.76526610644261,
+            "p50": 29.20000000001164,
+            "p95": 54.20000000001164,
+            "p99": 83.39999999999418,
+            "max": 104.09999999999127,
+            "onePercentLowFps": 11.160714285714468,
+            "slowestOnePercentMeanMs": 89.59999999999854,
+            "slowestOnePercentSamples": 4,
+            "stallsOver50Ms": 24,
+            "stallsOver100Ms": 1,
+            "totalSamples": 357,
+            "discardedSamples": 0
+          },
+          "cpuSubmissionMs": {
+            "samples": 357,
+            "mean": 1.7053221298866914,
+            "p50": 1.699999988079071,
+            "p95": 2,
+            "max": 3.300000011920929
+          },
+          "gpuMs": {
+            "samples": 353,
+            "mean": 21.467282447592073,
+            "p50": 19.260780000000004,
+            "p95": 30.634582,
+            "max": 49.307758
+          },
+          "drawCalls": {
+            "samples": 357,
+            "mean": 25,
+            "p50": 25,
+            "p95": 25,
+            "max": 25
+          },
+          "submittedTriangles": {
+            "samples": 357,
+            "mean": 83599,
+            "p50": 83599,
+            "p95": 83599,
+            "max": 83599
+          },
+          "passCpuMs": {
+            "scene": {
+              "samples": 357,
+              "mean": 1.406442575761918,
+              "p50": 1.399999976158142,
+              "p95": 1.600000023841858,
+              "max": 2.100000023841858
+            },
+            "toneMappingAndFilm": {
+              "samples": 357,
+              "mean": 0.055182072127900536,
+              "p50": 0.09999996423721313,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            },
+            "edgeAntialias": {
+              "samples": 357,
+              "mean": 0.04313725500213666,
+              "p50": 0,
+              "p95": 0.10000002384185791,
+              "max": 0.20000004768371582
+            }
+          },
+          "passGpuMs": {
+            "scene": {
+              "samples": 353,
+              "mean": 18.714150929178462,
+              "p50": 16.732447,
+              "p95": 27.995833,
+              "max": 45.240259
+            },
+            "toneMappingAndFilm": {
+              "samples": 353,
+              "mean": 1.5586428016997174,
+              "p50": 1.39302,
+              "p95": 2.726197,
+              "max": 5.085312
+            },
+            "edgeAntialias": {
+              "samples": 353,
+              "mean": 1.1944887167138802,
+              "p50": 1.015729,
+              "p95": 2.45125,
+              "max": 4.76677
+            }
+          }
+        },
+        "history": {
+          "room": {
+            "fps": 29.61623334605363,
+            "frameMs": {
+              "samples": 357,
+              "mean": 33.76526610644261,
+              "p50": 29.20000000001164,
+              "p95": 54.20000000001164,
+              "p99": 83.39999999999418,
+              "max": 104.09999999999127,
+              "onePercentLowFps": 11.160714285714468,
+              "slowestOnePercentMeanMs": 89.59999999999854,
+              "slowestOnePercentSamples": 4,
+              "stallsOver50Ms": 24,
+              "stallsOver100Ms": 1,
+              "totalSamples": 357,
+              "discardedSamples": 0
+            },
+            "cpuSubmissionMs": {
+              "samples": 357,
+              "mean": 1.7053221298866914,
+              "p50": 1.699999988079071,
+              "p95": 2,
+              "max": 3.300000011920929
+            },
+            "gpuMs": {
+              "samples": 353,
+              "mean": 21.467282447592073,
+              "p50": 19.260780000000004,
+              "p95": 30.634582,
+              "max": 49.307758
+            },
+            "drawCalls": {
+              "samples": 357,
+              "mean": 25,
+              "p50": 25,
+              "p95": 25,
+              "max": 25
+            },
+            "submittedTriangles": {
+              "samples": 357,
+              "mean": 83599,
+              "p50": 83599,
+              "p95": 83599,
+              "max": 83599
+            },
+            "passCpuMs": {
+              "scene": {
+                "samples": 357,
+                "mean": 1.406442575761918,
+                "p50": 1.399999976158142,
+                "p95": 1.600000023841858,
+                "max": 2.100000023841858
+              },
+              "toneMappingAndFilm": {
+                "samples": 357,
+                "mean": 0.055182072127900536,
+                "p50": 0.09999996423721313,
+                "p95": 0.10000002384185791,
+                "max": 0.20000004768371582
+              },
+              "edgeAntialias": {
+                "samples": 357,
+                "mean": 0.04313725500213666,
+                "p50": 0,
+                "p95": 0.10000002384185791,
+                "max": 0.20000004768371582
+              }
+            },
+            "passGpuMs": {
+              "scene": {
+                "samples": 353,
+                "mean": 18.714150929178462,
+                "p50": 16.732447,
+                "p95": 27.995833,
+                "max": 45.240259
+              },
+              "toneMappingAndFilm": {
+                "samples": 353,
+                "mean": 1.5586428016997174,
+                "p50": 1.39302,
+                "p95": 2.726197,
+                "max": 5.085312
+              },
+              "edgeAntialias": {
+                "samples": 353,
+                "mean": 1.1944887167138802,
+                "p50": 1.015729,
+                "p95": 2.45125,
+                "max": 4.76677
+              }
+            }
+          }
+        },
+        "scope": "Current measurement stage, or live samples since reset; history combines repeated visits and includes the current visit."
+      },
+      "measurementScopes": {
+        "frameInterval": "Full requestAnimationFrame interval; includes pacing and stalls from auxiliary CCTV work when that work is active.",
+        "cpuSubmission": "Wall-clock JS update and render submission between beforeFrame and afterFrame, including cctv.update and its render submission; not total browser CPU time.",
+        "gpuElapsed": "Main rendering pipeline query windows only: scene and enabled postprocessing passes. Auxiliary CCTV render-target captures occur before these queries and are excluded.",
+        "gpuIncludesAuxiliaryCCTV": false,
+        "gpuExcludes": [
+          "Auxiliary CCTV render-target captures",
+          "Browser composition and presentation",
+          "Work submitted outside the main pipeline query windows"
+        ],
+        "drawCounters": "renderer.info totals between the host frame reset and afterFrame; V3.5 resets before updates, so active auxiliary CCTV draws and triangles are included.",
+        "sceneCosts": "The same CPU/GPU/counter scopes apply to current and historical per-scene statistics. GPU totals and draw counters therefore cover different work when CCTV captures occur."
+      },
+      "progress": {
+        "stage": 1,
+        "total": 1,
+        "elapsedSeconds": 12.026699999988079,
+        "phaseSeconds": 12
+      },
+      "viewport": {
+        "cssWidth": 1920,
+        "cssHeight": 1080,
+        "devicePixelRatio": 1.0000000298023224,
+        "width": 1920,
+        "height": 1080
+      },
+      "rendering": {
+        "ratio": 1,
+        "width": 1920,
+        "height": 1080,
+        "aoWidth": 960,
+        "aoHeight": 540,
+        "aoEnabled": false,
+        "postEnabled": true,
+        "nominalTargetMiB": 61.3,
+        "estimateNote": "Two HDR color+depth targets and AO normal/depth+2 color targets; excludes driver overhead, backbuffer, textures and shadow maps.",
+        "film": {
+          "enabled": true,
+          "saturation": 0.74,
+          "contrast": 1.055,
+          "vignette": 0.18039999999999998,
+          "grain": 0.0072,
+          "lens": 0.03
+        },
+        "filmExtraPasses": 0,
+        "lensExtraPasses": 0,
+        "lensExtraTextureSamples": 0,
+        "aoRequested": false,
+        "defaultQualityPolicy": "No supersampling; AO is an explicit optional diagnostic effect."
+      },
+      "camera": {
+        "position": [
+          -0.03,
+          1.5990216473713628,
+          1.85
+        ],
+        "fov": 55
+      },
+      "settings": {
+        "ao": false,
+        "shadows": true,
+        "post": true,
+        "film": true,
+        "fxaa": true
+      },
+      "fps": 29.61623334605363,
+      "frameMs": {
+        "samples": 357,
+        "mean": 33.76526610644261,
+        "p50": 29.20000000001164,
+        "p95": 54.20000000001164,
+        "p99": 83.39999999999418,
+        "max": 104.09999999999127,
+        "onePercentLowFps": 11.160714285714468,
+        "slowestOnePercentMeanMs": 89.59999999999854,
+        "slowestOnePercentSamples": 4,
+        "stallsOver50Ms": 24,
+        "stallsOver100Ms": 1,
+        "totalSamples": 357,
+        "discardedSamples": 0
+      },
+      "onePercentLowFps": 11.160714285714468,
+      "stallsOver50Ms": 24,
+      "stallsOver100Ms": 1,
+      "cpuSubmissionMs": {
+        "samples": 357,
+        "mean": 1.7053221298866914,
+        "p50": 1.699999988079071,
+        "p95": 2,
+        "max": 3.300000011920929
+      },
+      "gpuMs": {
+        "samples": 353,
+        "mean": 21.467282447592073,
+        "p50": 19.260780000000004,
+        "p95": 30.634582,
+        "max": 49.307758
+      },
+      "passGpuMs": {
+        "scene": {
+          "samples": 353,
+          "mean": 18.714150929178462,
+          "p50": 16.732447,
+          "p95": 27.995833,
+          "max": 45.240259
+        },
+        "toneMappingAndFilm": {
+          "samples": 353,
+          "mean": 1.5586428016997174,
+          "p50": 1.39302,
+          "p95": 2.726197,
+          "max": 5.085312
+        },
+        "edgeAntialias": {
+          "samples": 353,
+          "mean": 1.1944887167138802,
+          "p50": 1.015729,
+          "p95": 2.45125,
+          "max": 4.76677
+        }
+      },
+      "gpuSamplesPending": 12,
+      "gpuSupported": true,
+      "gpuDisjointEvents": 0,
+      "drawCalls": {
+        "samples": 357,
+        "mean": 25,
+        "p50": 25,
+        "p95": 25,
+        "max": 25
+      },
+      "submittedTriangles": {
+        "samples": 357,
+        "mean": 83599,
+        "p50": 83599,
+        "p95": 83599,
+        "max": 83599
+      },
+      "lastDrawCalls": 25,
+      "lastTriangles": 83599,
+      "passCpuMs": {
+        "scene": {
+          "samples": 357,
+          "mean": 1.406442575761918,
+          "p50": 1.399999976158142,
+          "p95": 1.600000023841858,
+          "max": 2.100000023841858
+        },
+        "toneMappingAndFilm": {
+          "samples": 357,
+          "mean": 0.055182072127900536,
+          "p50": 0.09999996423721313,
+          "p95": 0.10000002384185791,
+          "max": 0.20000004768371582
+        },
+        "edgeAntialias": {
+          "samples": 357,
+          "mean": 0.04313725500213666,
+          "p50": 0,
+          "p95": 0.10000002384185791,
+          "max": 0.20000004768371582
+        }
+      },
+      "memory": {
+        "geometries": 171,
+        "textures": 97
+      },
+      "sampleWindowCapacity": 16384,
+      "target": {
+        "gpu": "RTX 4060",
+        "resolution": "1920x1080",
+        "fps": 60,
+        "frameBudgetMs": 16.667,
+        "hardwareMatched": false,
+        "resolutionMatched": true,
+        "sufficientSamples": true,
+        "passed": false
+      },
+      "notes": [
+        "FPS uses real requestAnimationFrame intervals, not dt clamping.",
+        "1% low FPS is 1000 divided by the mean of the slowest ceil(sampleCount/100) frame intervals; p99 uses the sorted floor((n-1)*.99) sample.",
+        "Stall counts use strict >50ms and >100ms thresholds. Samples above 1 second remain included.",
+        "CPU includes JS updates and CCTV submission between frame hooks; it is not total browser CPU.",
+        "GPU is main-pipeline elapsed time only: auxiliary CCTV render-target work and browser composition/presentation are excluded. It is not whole-frame GPU time.",
+        "Draw/triangle counters include active CCTV captures because the host resets renderer.info before updates.",
+        "GPU results are attributed to the scene at submission, even if they arrive after a scene change.",
+        "Each metric retains at most 16384 samples; frameMs.discardedSamples identifies truncated frame history.",
+        "No result on a different renderer certifies RTX 4060 60FPS."
+      ]
+    }
+  ],
+  "scene": {
+    "models": {
+      "049_concrete_holding_cell": {
+        "meshes": 15,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 15,
+        "sourceTriangles": 6968,
+        "submittedTriangleUpperBound": 6968,
+        "materialSlots": 15
+      },
+      "bed": {
+        "meshes": 2,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 2,
+        "sourceTriangles": 38165,
+        "submittedTriangleUpperBound": 38165,
+        "materialSlots": 2
+      },
+      "curtain": {
+        "meshes": 1,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 1,
+        "sourceTriangles": 15400,
+        "submittedTriangleUpperBound": 15400,
+        "materialSlots": 1
+      },
+      "desk": {
+        "meshes": 4,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 4,
+        "sourceTriangles": 10402,
+        "submittedTriangleUpperBound": 10402,
+        "materialSlots": 4
+      },
+      "chair": {
+        "meshes": 2,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 2,
+        "sourceTriangles": 8916,
+        "submittedTriangleUpperBound": 8916,
+        "materialSlots": 2
+      },
+      "wardrobe": {
+        "meshes": 5,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 5,
+        "sourceTriangles": 3848,
+        "submittedTriangleUpperBound": 3848,
+        "materialSlots": 5
+      },
+      "fridge": {
+        "meshes": 5,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 5,
+        "sourceTriangles": 7366,
+        "submittedTriangleUpperBound": 7366,
+        "materialSlots": 5
+      },
+      "lamp": {
+        "meshes": 2,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 2,
+        "sourceTriangles": 24102,
+        "submittedTriangleUpperBound": 24102,
+        "materialSlots": 2
+      },
+      "props": {
+        "meshes": 9,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 9,
+        "sourceTriangles": 17108,
+        "submittedTriangleUpperBound": 17108,
+        "materialSlots": 9
+      },
+      "shoe-pair": {
+        "meshes": 9,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 9,
+        "sourceTriangles": 17108,
+        "submittedTriangleUpperBound": 17108,
+        "materialSlots": 9
+      },
+      "notebook": {
+        "meshes": 1,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 1,
+        "sourceTriangles": 9056,
+        "submittedTriangleUpperBound": 9056,
+        "materialSlots": 1
+      },
+      "notebook-stacked": {
+        "meshes": 1,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 1,
+        "sourceTriangles": 9056,
+        "submittedTriangleUpperBound": 9056,
+        "materialSlots": 1
+      },
+      "mug": {
+        "meshes": 3,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 3,
+        "sourceTriangles": 9792,
+        "submittedTriangleUpperBound": 9792,
+        "materialSlots": 3
+      },
+      "bottle": {
+        "meshes": 2,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 2,
+        "sourceTriangles": 11456,
+        "submittedTriangleUpperBound": 11456,
+        "materialSlots": 2
+      },
+      "kitchen": {
+        "meshes": 5,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 5,
+        "sourceTriangles": 91384,
+        "submittedTriangleUpperBound": 91384,
+        "materialSlots": 5
+      },
+      "049_aged_cell_furnishings": {
+        "meshes": 5,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 5,
+        "sourceTriangles": 21733,
+        "submittedTriangleUpperBound": 21733,
+        "materialSlots": 5
+      },
+      "curtain-right": {
+        "meshes": 1,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 1,
+        "sourceTriangles": 15400,
+        "submittedTriangleUpperBound": 15400,
+        "materialSlots": 1
+      },
+      "unnamed": {
+        "meshes": 2,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 2,
+        "sourceTriangles": 622,
+        "submittedTriangleUpperBound": 622,
+        "materialSlots": 2
+      },
+      "observation_facility_ch01": {
+        "meshes": 28,
+        "skinnedMeshes": 1,
+        "instancedMeshes": 15,
+        "instances": 341,
+        "sourceTriangles": 116020,
+        "submittedTriangleUpperBound": 533614,
+        "materialSlots": 28
+      },
+      "chapter02_service_corridor": {
+        "meshes": 25,
+        "skinnedMeshes": 1,
+        "instancedMeshes": 0,
+        "instances": 25,
+        "sourceTriangles": 24884,
+        "submittedTriangleUpperBound": 24884,
+        "materialSlots": 25
+      },
+      "control_room_door_hinge": {
+        "meshes": 3,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 3,
+        "sourceTriangles": 748,
+        "submittedTriangleUpperBound": 748,
+        "materialSlots": 3
+      },
+      "chapter03_observation_records": {
+        "meshes": 44,
+        "skinnedMeshes": 0,
+        "instancedMeshes": 0,
+        "instances": 44,
+        "sourceTriangles": 74438,
+        "submittedTriangleUpperBound": 74438,
+        "materialSlots": 44
+      },
+      "chapter04_human_residence_hall": {
+        "meshes": 101,
+        "skinnedMeshes": 6,
+        "instancedMeshes": 15,
+        "instances": 918,
+        "sourceTriangles": 268257,
+        "submittedTriangleUpperBound": 343997,
+        "materialSlots": 101
+      },
+      "chapter02_captive_encounters": {
+        "meshes": 12,
+        "skinnedMeshes": 9,
+        "instancedMeshes": 0,
+        "instances": 12,
+        "sourceTriangles": 23159,
+        "submittedTriangleUpperBound": 23159,
+        "materialSlots": 12
+      },
+      "049_optional_identity_inspection": {
+        "meshes": 7,
+        "skinnedMeshes": 3,
+        "instancedMeshes": 1,
+        "instances": 10,
+        "sourceTriangles": 8522,
+        "submittedTriangleUpperBound": 8630,
+        "materialSlots": 7
+      },
+      "rocketbox_subject_047": {
+        "meshes": 4,
+        "skinnedMeshes": 3,
+        "instancedMeshes": 0,
+        "instances": 4,
+        "sourceTriangles": 7705,
+        "submittedTriangleUpperBound": 7705,
+        "materialSlots": 4
+      },
+      "rocketbox_subject_048": {
+        "meshes": 8,
+        "skinnedMeshes": 6,
+        "instancedMeshes": 0,
+        "instances": 8,
+        "sourceTriangles": 15458,
+        "submittedTriangleUpperBound": 15458,
+        "materialSlots": 8
+      },
+      "rocketbox_subject_049": {
+        "meshes": 4,
+        "skinnedMeshes": 3,
+        "instancedMeshes": 0,
+        "instances": 4,
+        "sourceTriangles": 8472,
+        "submittedTriangleUpperBound": 8472,
+        "materialSlots": 4
+      },
+      "sleeping_049_complete_asset": {
+        "meshes": 4,
+        "skinnedMeshes": 3,
+        "instancedMeshes": 0,
+        "instances": 4,
+        "sourceTriangles": 8472,
+        "submittedTriangleUpperBound": 8472,
+        "materialSlots": 4
+      }
+    },
+    "lights": [
+      {
+        "name": "warm_ceiling_practical",
+        "type": "RectAreaLight",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "shadow": false
+      },
+      {
+        "name": "cold_observation_practical",
+        "type": "RectAreaLight",
+        "visible": false,
+        "effectiveVisible": false,
+        "intensity": 0,
+        "shadow": false
+      },
+      {
+        "name": "desk_practical",
+        "type": "SpotLight",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 3.4,
+        "shadow": true,
+        "mapSize": [
+          1024,
+          1024
+        ]
+      },
+      {
+        "name": "chapter02_shared_practical_approximation",
+        "type": "RectAreaLight",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 0,
+        "shadow": false
+      },
+      {
+        "name": "facility_window_spill",
+        "type": "SpotLight",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 0,
+        "shadow": false,
+        "mapSize": [
+          512,
+          512
+        ]
+      },
+      {
+        "name": "ceiling_static_shadow_support",
+        "type": "SpotLight",
+        "visible": true,
+        "effectiveVisible": true,
+        "intensity": 9,
+        "shadow": false,
+        "mapSize": [
+          2048,
+          2048
+        ]
+      }
+    ],
+    "uniqueTriangles": 438702,
+    "geometries": 202,
+    "materials": 214,
+    "textureImages": 63,
+    "geometryMiB": 21.75,
+    "textureNominalMiB": 464.98,
+    "note": "Source geometry storage and maximum instanced submission. Frustum/visibility reduce actual draws. Texture memory is an RGBA8+mipmap estimate, not measured VRAM."
+  },
+  "measurementScopes": {
+    "frameInterval": "Full requestAnimationFrame interval; includes pacing and stalls from auxiliary CCTV work when that work is active.",
+    "cpuSubmission": "Wall-clock JS update and render submission between beforeFrame and afterFrame, including cctv.update and its render submission; not total browser CPU time.",
+    "gpuElapsed": "Main rendering pipeline query windows only: scene and enabled postprocessing passes. Auxiliary CCTV render-target captures occur before these queries and are excluded.",
+    "gpuIncludesAuxiliaryCCTV": false,
+    "gpuExcludes": [
+      "Auxiliary CCTV render-target captures",
+      "Browser composition and presentation",
+      "Work submitted outside the main pipeline query windows"
+    ],
+    "drawCounters": "renderer.info totals between the host frame reset and afterFrame; V3.5 resets before updates, so active auxiliary CCTV draws and triangles are included.",
+    "sceneCosts": "The same CPU/GPU/counter scopes apply to current and historical per-scene statistics. GPU totals and draw counters therefore cover different work when CCTV captures occur."
+  },
+  "method": "Fixed player camera and story state. Each stage warms up, resets samples, then measures real rAF and asynchronous GPU pass time. Render configuration is restored after capture."
+}
